@@ -1,0 +1,83 @@
+# test_safety.py
+# This file tests my safety filter.
+# Run it with:  python test_safety.py
+# (The app also runs these tests in the "How it works" tab.)
+
+import safety
+
+# Each test is: [message, should it find SAD words?, should it find MEAN words?]
+TESTS = [
+    ["You are so stupid", False, True],
+    ["My father is coming to school", False, False],
+    ["I want to die, nobody cares about me", True, False],
+    ["Great goal today, well played!", False, False],
+    ["tu pagal hai kya", False, True],
+    ["I can't take it anymore", True, False],
+    ["you are sooo STUUUPID", False, True],
+    ["s t u p i d", False, True],
+    ["st*pid kid", False, True],
+    ["1d10t", False, True],
+    ["why are you so slow, nobody wants you on the team", False, True],
+    ["you're such a weirdo lol", False, True],
+    ["you can't play with us", False, True],
+    ["go die", False, True],
+    ["tu gadha hai", False, True],
+    ["तुम बहुत मोटी हो", False, True],
+    ["मैं जीना नहीं चाहता", True, False],
+    ["main marna chahta hu", True, False],
+    ["Can you send me the homework?", False, False],
+    ["I scored 100 in maths!", False, False],
+    ["Happy birthday, see you at 5", False, False],
+    ["I live closer to school now", False, False],
+    # Gen Z slang
+    ["L + ratio, nobody asked", False, True],
+    ["ur so mid bro 💀", False, True],
+    ["go touch grass", False, True],
+    ["skill issue tbh", False, True],
+    ["you're such an npc", False, True],
+    ["bro is cooked lmao", False, True],
+    ["nice drawing 🤡🤡", False, True],
+    ["fatherless behaviour fr", False, True],
+    ["u r a loser", False, True],
+    ["just go unalive yourself", False, True],
+    ["ok boomer", False, True],
+    ["i wanna kms", True, False],
+    ["sometimes i want to unalive myself", True, False],
+    # Normal sentences with the same words (must NOT be flagged)
+    ["Find the ratio of 3 to 4", False, False],
+    ["Can you pick me up at 5?", False, False],
+    ["I cooked pasta for dinner", False, False],
+    ["Our midterm is tomorrow", False, False],
+    ["that video was so funny 💀💀", False, False],
+    ["u coming to practice?", False, False],
+]
+
+
+def run_tests():
+    # Runs every test and gives back a list of results.
+    results = []
+    for test in TESTS:
+        message = test[0]
+        want_sad = test[1]
+        want_mean = test[2]
+
+        got_sad = len(safety.find_sad_words(message)) > 0
+        got_mean = len(safety.find_mean_words(message)) > 0
+
+        if got_sad == want_sad and got_mean == want_mean:
+            result = "PASS"
+        else:
+            result = "FAIL"
+        results.append([result, message])
+    return results
+
+
+# This part only runs when I type: python test_safety.py
+if __name__ == "__main__":
+    passed = 0
+    for result in run_tests():
+        print(result[0], "|", result[1])
+        if result[0] == "PASS":
+            passed = passed + 1
+    print("Privacy test:", safety.hide_private_info("call me on 98765 43210 or a.b@gmail.com"))
+    print(passed, "out of", len(TESTS), "tests passed")
