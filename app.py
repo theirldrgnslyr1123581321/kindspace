@@ -73,6 +73,37 @@ BADGES = [
 ]
 
 
+# ---------- Saving the streak on THIS device ----------
+# I save the streak in a "cookie": a tiny note that the browser keeps on this
+# phone or laptop. It is NOT saved on any server, and only the number is saved
+# (never your messages). So when you come back tomorrow, your badges are still there.
+
+def load_streak():
+    # Reads the saved streak from the cookie. If there is none, start at 0.
+    saved = st.context.cookies.get("kindspace_streak", "0")
+    try:
+        number = int(saved)
+    except Exception:
+        number = 0
+    if number < 0:
+        number = 0
+    return number
+
+
+def save_streak():
+    # Writes the streak into the cookie with a tiny bit of JavaScript.
+    # max-age = how long to keep it, in seconds (31536000 seconds = 1 year).
+    number = str(st.session_state["streak"])
+    st.html("<script>document.cookie = 'kindspace_streak=" + number
+            + "; max-age=31536000; path=/; SameSite=Lax';</script>",
+            unsafe_allow_javascript=True)
+
+
+def reset_streak():
+    # Runs when "Reset my streak" is clicked (handy before a demo)
+    st.session_state["streak"] = 0
+
+
 def show_badges():
     # Shows the badges in the sidebar. Badges you don't have yet are grey.
     streak = st.session_state["streak"]
@@ -431,7 +462,7 @@ def how_it_works_tab(api_key):
             edge [color="#E07A2E" penwidth=2]
             "Your message"
             "1. Safety filter\\n(on my laptop)" [fillcolor="#FCE3CC" color="#B5541A"]
-            "2. Gemini AI\\n(understands meaning)" [fillcolor="#1E2A44" color="#1E2A44" fontcolor="#FBF8F2"]
+            "2. Gemini AI\\n(understands meaning)" [fillcolor="#2A3858" color="#F2A65A" penwidth=3 fontcolor="#FBF8F2"]
             "3. Safety filter\\nchecks the AI" [fillcolor="#FCE3CC" color="#B5541A"]
             "Your message" -> "1. Safety filter\\n(on my laptop)" -> "2. Gemini AI\\n(understands meaning)" -> "3. Safety filter\\nchecks the AI" -> "Kind answer"
         }
@@ -483,10 +514,12 @@ def how_it_works_tab(api_key):
 icon_file = os.path.join(os.path.dirname(__file__), "icon.png")
 st.set_page_config(page_title="KindSpace", page_icon=icon_file)
 ui.load_style()
+ui.night_sky()   # the floating lights in the background
 
-# st.session_state remembers things while the app is open (it is NOT saved).
+# st.session_state remembers things while the app is open.
+# When the app opens, I load the streak that was saved on this device.
 if "streak" not in st.session_state:
-    st.session_state["streak"] = 0
+    st.session_state["streak"] = load_streak()
 
 # ---------- Getting the API key ----------
 # I keep my key in a file called api_key.txt (next to app.py),
@@ -517,13 +550,18 @@ with st.sidebar:
         st.caption("🔑 API key loaded")
     st.metric("🌱 Kindness streak", st.session_state["streak"])
     show_badges()
+    if st.session_state["streak"] > 0:
+        st.button("↺ Reset my streak", on_click=reset_streak, type="tertiary")
 
     # A line, so the info below doesn't look like more badges
     st.divider()
-    st.caption("🛡️ Nothing you type is saved.")
+    st.caption("🛡️ Nothing you type is saved. Your streak is saved only on this device.")
     if "model" in st.session_state:
         st.caption("🤖 AI model: " + st.session_state["model"])
     st.caption("Made for SparkX 2026 · Theme J2: KindSpace")
+
+    # Save the streak on this device (it runs every time, so it's always up to date)
+    save_streak()
 
 # ---------- The header ----------
 if api_key != "":

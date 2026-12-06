@@ -1,4 +1,6 @@
-/* style.css - makes my app look nice */
+/* style.css - "KindSpace Night"
+   A slowly moving sunset sky, floating kindness lights, and glass cards.
+   (The old cream look is saved in the day_look_backup folder.) */
 
 /* Fonts from Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;700&display=swap');
@@ -13,10 +15,146 @@ h1, h2, h3, .hero-title, .card-title {
 /* Hide the Streamlit footer */
 footer { visibility: hidden; }
 
-/* ---------- Header ---------- */
+
+/* =========================================================
+   1. THE MOVING SKY (behind everything)
+   ========================================================= */
+
+/* The sky: night at the top, warm sunset at the bottom.
+   It slowly moves up and down, so the colours "breathe". */
+.stApp {
+  background: linear-gradient(180deg, #0A0F27 0%, #141A3E 30%, #2A1F4A 55%, #5A2E4A 78%, #A14E3C 100%);
+  background-size: 100% 160%;
+  animation: sky 40s ease-in-out infinite alternate;
+}
+@keyframes sky {
+  from { background-position: 50% 0%; }
+  to   { background-position: 50% 100%; }
+}
+
+/* Soft glowing clouds of colour that drift around (like an aurora) */
+.stApp::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 70%, rgba(242, 166, 90, 0.35), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(142, 108, 207, 0.30), transparent 35%),
+    radial-gradient(circle at 60% 90%, rgba(224, 122, 46, 0.30), transparent 30%);
+  filter: blur(40px);
+  animation: drift 30s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes drift {
+  from { transform: translate(-3%, 2%) scale(1); }
+  to   { transform: translate(3%, -3%) scale(1.1); }
+}
+
+/* Tiny twinkling stars */
+.stApp::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 25% 40%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 12%, #FFE7C7, transparent),
+    radial-gradient(1px 1px at 85% 45%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 92% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 5% 55%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 62%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 66% 50%, #fff, transparent);
+  animation: twinkle 6s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to   { opacity: 0.9; }
+}
+
+/* Keep the real app ABOVE the sky */
+[data-testid="stAppViewContainer"] { z-index: 1; background: transparent; }
+[data-testid="stMain"] { position: relative; z-index: 1; background: transparent; }
+[data-testid="stHeader"] { background: transparent; }
+
+/* Every part of the page sits on layer 1, and the lights sit on layer 0 (behind it) */
+[data-testid="stElementContainer"] { position: relative; z-index: 1; }
+[data-testid="stElementContainer"]:has(.sky) { z-index: 0; }
+
+/* Floating kindness lights (made in ui.py) */
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.light {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFE2B8 0%, #F2A65A 40%, rgba(242, 166, 90, 0) 70%);
+  animation: rise linear infinite;
+  opacity: 0;
+}
+@keyframes rise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 0.9; }
+  50%  { transform: translate(30px, -55vh); }
+  90%  { opacity: 0.7; }
+  100% { transform: translate(-20px, -110vh); opacity: 0; }
+}
+
+/* Faint speech bubbles floating by (like my logo) */
+.bubble {
+  position: absolute;
+  width: 70px;
+  height: 46px;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 226, 184, 0.25);
+  animation: float-by linear infinite;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -10px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid rgba(255, 226, 184, 0.25);
+}
+@keyframes float-by {
+  from { transform: translate(0, 0) rotate(-4deg); }
+  to   { transform: translate(110vw, -20vh) rotate(4deg); }
+}
+
+/* If someone's computer is set to "reduce motion", stop all the moving parts */
+@media (prefers-reduced-motion: reduce) {
+  .stApp, .stApp::before, .stApp::after, .light, .bubble { animation: none !important; }
+  .light, .bubble { display: none; }
+}
+
+
+/* =========================================================
+   2. GLASS (see-through panels, like frosted glass)
+   ========================================================= */
+
+/* The sidebar */
+[data-testid="stSidebar"] {
+  background: rgba(10, 15, 39, 0.55);
+  backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+
+/* Glass box with cut corners (a bit sci-fi) */
 .hero {
-  background: #1E2A44;
-  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
   padding: 28px 32px;
   display: flex;
   align-items: center;
@@ -33,9 +171,25 @@ footer { visibility: hidden; }
   align-items: center;
   justify-content: center;
   flex: none;
+  box-shadow: 0 0 30px rgba(242, 166, 90, 0.6);
+  animation: glow 3s ease-in-out infinite alternate;
 }
-.hero-title { font-size: 42px; font-weight: 700; color: #FBF8F2; line-height: 1; }
-.hero-tag { font-size: 18px; color: #C9D3E3; margin-top: 6px; }
+@keyframes glow {
+  from { box-shadow: 0 0 18px rgba(242, 166, 90, 0.4); }
+  to   { box-shadow: 0 0 40px rgba(242, 166, 90, 0.8); }
+}
+/* The title has a warm gradient, like a sunset */
+.hero-title {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(90deg, #FFF3E2, #F2A65A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 1px;
+}
+.hero-tag { font-size: 18px; color: #C9D3E3; margin-top: 8px; letter-spacing: 0.5px; }
 .status {
   margin-left: auto;
   font-size: 14px;
@@ -44,51 +198,137 @@ footer { visibility: hidden; }
   border-radius: 20px;
   white-space: nowrap;
 }
-.status-on { background: #DDF3E4; color: #1D6B3A; }
-.status-off { background: #FCE3CC; color: #8A3F12; }
+.status-on  { background: rgba(76, 195, 138, 0.18); color: #8FE3B5; border: 1px solid rgba(76, 195, 138, 0.5); }
+.status-off { background: rgba(242, 166, 90, 0.18); color: #FFC48C; border: 1px solid rgba(242, 166, 90, 0.5); }
+
+/* On phones (narrow screens) the header gets smaller and wraps onto 2 lines */
+@media (max-width: 640px) {
+  .hero { flex-wrap: wrap; padding: 20px; gap: 14px; }
+  .hero-logo { width: 56px; height: 56px; font-size: 32px; border-radius: 16px; }
+  .hero-title { font-size: 34px; }
+  .hero-tag { font-size: 15px; }
+  .status { margin-left: 0; }
+}
 
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .badge {
-  background: #F1EADF;
-  color: #1E2A44;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F3EEE4;
   font-size: 14px;
   font-weight: 700;
   padding: 6px 12px;
   border-radius: 20px;
 }
 
-/* ---------- Tabs ---------- */
-[data-testid="stTabs"] button[role="tab"] p { font-size: 17px; font-weight: 700; }
 
-/* ---------- Buttons and inputs ---------- */
-.stButton > button { border-radius: 16px; font-weight: 700; }
-[data-testid="stTextArea"] textarea { border-radius: 16px; font-size: 17px; }
-[data-testid="stFileUploader"] section { border-radius: 16px; }
+/* =========================================================
+   4. TABS, BUTTONS, BOXES
+   ========================================================= */
 
-/* ---------- Result cards ---------- */
+/* The tab bar: a glass strip with cut ends */
+[data-testid="stTabs"] [role="tablist"] {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  padding: 4px 22px;
+  gap: 6px;
+}
+[data-testid="stTabs"] button[role="tab"] p {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
+  color: #FFC48C;
+  text-shadow: 0 0 12px rgba(242, 166, 90, 0.7);
+}
+
+/* Buttons */
+.stButton > button {
+  border-radius: 16px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.2s;
+}
+.stButton > button:hover {
+  border-color: #F2A65A;
+  box-shadow: 0 0 16px rgba(242, 166, 90, 0.35);
+}
+/* The main orange buttons glow */
+.stButton > button[kind="primary"] {
+  background: linear-gradient(90deg, #E07A2E, #F2A65A);
+  color: #1A1206;
+  border: none;
+  box-shadow: 0 0 22px rgba(242, 166, 90, 0.45);
+}
+.stButton > button[kind="tertiary"] { background: transparent; border: none; box-shadow: none; }
+
+/* Text boxes and the screenshot uploader */
+[data-testid="stTextArea"] textarea,
+[data-testid="stTextInput"] input {
+  border-radius: 16px;
+  font-size: 17px;
+  background: rgba(10, 15, 39, 0.55);
+}
+[data-testid="stFileUploader"] section { border-radius: 16px; background: rgba(10, 15, 39, 0.45); }
+[data-testid="stExpander"] details {
+  background: rgba(10, 15, 39, 0.45);
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================================
+   5. RESULT CARDS (glass with a coloured edge)
+   ========================================================= */
 .card {
   border-radius: 22px;
   padding: 20px 24px;
   margin: 10px 0;
-  border-left: 8px solid;
+  border-left: 6px solid;
+  backdrop-filter: blur(14px);
+  animation: pop 0.4s ease both;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .card-title { font-size: 21px; font-weight: 600; margin-bottom: 6px; }
 .card-text { font-size: 16px; line-height: 1.55; }
-.card-kind  { background: #DDF3E4; border-color: #2E8B57; color: #14432A; }
-.card-warn  { background: #FCE3CC; border-color: #E07A2E; color: #5A2A0C; }
-.card-help  { background: #E3EBFA; border-color: #3B6FD8; color: #172B57; }
-.card-info  { background: #F1EADF; border-color: #8A7A63; color: #3B3226; }
-.card-dark  { background: #1E2A44; border-color: #F2A65A; color: #E8EDF5; }
-.card-dark .card-title { color: #FBF8F2; }
+.card-kind { background: rgba(46, 139, 87, 0.22);  border-color: #4CC38A; color: #E3F7EA; }
+.card-warn { background: rgba(224, 122, 46, 0.22); border-color: #F2A65A; color: #FDEBDA; }
+.card-help { background: rgba(59, 111, 216, 0.30); border-color: #8DB0FF; color: #EEF3FF; }
+.card-info { background: rgba(255, 255, 255, 0.08); border-color: #C9B79C; color: #F1EADF; }
+.card-dark { background: rgba(8, 12, 32, 0.65);    border-color: #F2A65A; color: #E8EDF5; }
+.card-kind .card-title { color: #9FF0C4; }
+.card-warn .card-title { color: #FFC48C; }
+.card-help .card-title { color: #BFD3FF; }
+.card-dark .card-title { color: #FFF3E2; }
 
-.helpline { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #C6D4F2; }
-.helpline b { font-size: 18px; }
+.helpline { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(191, 211, 255, 0.35); }
+.helpline b { font-size: 18px; color: #FFFFFF; }
 
-/* ---------- Game meters ---------- */
-.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-bottom: 14px; }
+
+/* =========================================================
+   6. GAME METERS
+   ========================================================= */
+.meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 18px;
+  padding: 14px 18px;
+}
 .meter-label { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; }
-.meter-bar { height: 14px; background: #E8DFD1; border-radius: 7px; overflow: hidden; }
-.meter-fill { height: 14px; border-radius: 7px; }
+.meter-bar { height: 14px; background: rgba(255, 255, 255, 0.12); border-radius: 7px; overflow: hidden; }
+.meter-fill { height: 14px; border-radius: 7px; box-shadow: 0 0 10px currentColor; }
 
 .year { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 15px; font-weight: 600;
-        color: #B5541A; letter-spacing: 2px; text-transform: uppercase; }
+        color: #FFC48C; letter-spacing: 2px; text-transform: uppercase; }
