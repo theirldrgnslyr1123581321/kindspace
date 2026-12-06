@@ -1,9 +1,12 @@
+# My app's colours: "KindSpace Night"
+# (The old cream look is saved in the day_look_backup folder.)
 [theme]
-base = "light"
-primaryColor = "#E07A2E"
-backgroundColor = "#FBF8F2"
-secondaryBackgroundColor = "#F1EADF"
-textColor = "#1E2A44"
+base = "dark"
+primaryColor = "#F2A65A"
+backgroundColor = "#0E1430"
+secondaryBackgroundColor = "#1A2246"
+textColor = "#F3EEE4"
 
+# Hide Streamlit's "Deploy" button and menu, so it looks like my own app
 [client]
 toolbarMode = "minimal"
