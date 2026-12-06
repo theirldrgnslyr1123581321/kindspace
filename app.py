@@ -81,7 +81,12 @@ def show_badges():
         if streak >= badge[0]:
             st.markdown(badge[1] + " **" + badge[2] + "**")
         else:
-            st.caption("🔒 " + badge[2] + " (" + str(badge[0]) + " kind choices)")
+            # "1 kind choice" but "3 kind choices"
+            if badge[0] == 1:
+                needed = "1 kind choice"
+            else:
+                needed = str(badge[0]) + " kind choices"
+            st.caption("🔒 " + badge[2] + " (" + needed + ")")
 
 
 # ---------- My instructions for the AI ----------
@@ -512,9 +517,12 @@ with st.sidebar:
         st.caption("🔑 API key loaded")
     st.metric("🌱 Kindness streak", st.session_state["streak"])
     show_badges()
+
+    # A line, so the info below doesn't look like more badges
+    st.divider()
+    st.caption("🛡️ Nothing you type is saved.")
     if "model" in st.session_state:
         st.caption("🤖 AI model: " + st.session_state["model"])
-    st.caption("🔒 Nothing you type is saved.")
     st.caption("Made for SparkX 2026 · Theme J2: KindSpace")
 
 # ---------- The header ----------
