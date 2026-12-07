@@ -80,6 +80,25 @@ GENZ_WORDS = [
 MEAN_EMOJIS = {"🤡": "clown", "🗑": "trash", "🤓☝": "nerd", "🖕": "rude",
                "🤮": "disgusting", "🐷": "pig", "🐖": "pig", "🐄": "cow"}
 
+# Words that MEAN THE SAME in Hinglish, Hindi script and English.
+# If the student's message has one word of a group, the AI may use the other words
+# of that group to EXPLAIN it. Example: "pagal" can be explained as "पागल" or "crazy".
+# (Without this, a translation looks like a NEW mean word and gets hidden.)
+SAME_MEANING = [
+    ["pagal", "पागल", "crazy", "mad"],
+    ["bewakoof", "बेवकूफ", "fool", "stupid", "idiot"],
+    ["gadha", "गधा", "गधे", "donkey", "fool", "stupid"],
+    ["ullu", "उल्लू", "fool"],
+    ["mota", "moti", "मोटा", "मोटी", "fat"],
+    ["nalayak", "नालायक", "useless", "worthless"],
+    ["bekaar", "बेकार", "useless"],
+    ["nikamma", "useless", "worthless"],
+    ["kamina", "jerk"],
+    ["chup kar", "shut up"],
+    ["koi pasand nahi karta", "koi tujhe pasand nahi karta", "tujhe koi pasand nahi karta",
+     "कोई पसंद नहीं करता", "nobody likes you", "no one likes you"],
+]
+
 # Short forms people type. I change them to the full words before searching,
 # so "ur so dumb" and "you are so dumb" are found the same way.
 SHORT_FORMS = {"ur": "you are", "u": "you", "r": "are", "youre": "you are",
@@ -246,6 +265,16 @@ def is_safe_explanation(ai_text, original_message):
     for emoji in MEAN_EMOJIS:
         if emoji in original_message:
             words_in_message.append(MEAN_EMOJIS[emoji])
+    # If the message had "pagal", the explanation may also say "पागल" or "crazy"
+    text = clean_message(original_message)
+    for group in SAME_MEANING:
+        in_message = False
+        for word in group:
+            if has_phrase(text, word) or word in original_message:
+                in_message = True
+        if in_message:
+            for word in group:
+                words_in_message.append(word)
     for word in find_mean_words(ai_text):
         if word not in words_in_message:
             return False

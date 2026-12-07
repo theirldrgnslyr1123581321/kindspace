@@ -53,6 +53,35 @@ TESTS = [
 ]
 
 
+# Tests for the AI's EXPLANATIONS.
+# Each test is: [student's message, AI's explanation, should it be shown?]
+# Explaining or translating the student's OWN words is okay. NEW mean words are not.
+EXPLANATION_TESTS = [
+    ["tu itna pagal kyun hai, koi tujhe pasand nahi karta",
+     "They called you 'pagal' (crazy) and said nobody likes you.", True],
+    ["tu itna pagal kyun hai, koi tujhe pasand nahi karta",
+     "उन्होंने तुम्हें पागल कहा और कहा कि कोई तुम्हें पसंद नहीं करता।", True],
+    ["tu gadha hai", "'Gadha' means donkey, a way of calling someone stupid.", True],
+    ["ur so mid bro", "'mid' means boring or not good.", True],
+    # These add NEW mean words, so they must be hidden
+    ["tu itna pagal kyun hai", "They said you are pagal and a loser.", False],
+    ["tu gadha hai", "They called you a donkey and an idiot, so you are ugly.", False],
+    ["Great goal today!", "They called you stupid.", False],
+]
+
+
+def run_explanation_tests():
+    # Runs the explanation tests and gives back a list of results.
+    results = []
+    for test in EXPLANATION_TESTS:
+        got = safety.is_safe_explanation(test[1], test[0])
+        if got == test[2]:
+            results.append(["PASS", test[1]])
+        else:
+            results.append(["FAIL", test[1]])
+    return results
+
+
 def run_tests():
     # Runs every test and gives back a list of results.
     results = []
@@ -81,3 +110,10 @@ if __name__ == "__main__":
             passed = passed + 1
     print("Privacy test:", safety.hide_private_info("call me on 98765 43210 or a.b@gmail.com"))
     print(passed, "out of", len(TESTS), "tests passed")
+
+    passed = 0
+    for result in run_explanation_tests():
+        print(result[0], "|", result[1])
+        if result[0] == "PASS":
+            passed = passed + 1
+    print(passed, "out of", len(EXPLANATION_TESTS), "explanation tests passed")
