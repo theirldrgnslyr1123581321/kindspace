@@ -562,14 +562,36 @@ if backup_key == "":
         backup_key = ""
 st.session_state["backup_key"] = backup_key
 
+# A Groq key: a second AI company, used when Gemini is busy.
+# On my laptop it is in groq_key.txt. Online it is "GROQ_API_KEY" in Secrets.
+groq_key = ""
+groq_file = os.path.join(os.path.dirname(__file__), "groq_key.txt")
+if os.path.exists(groq_file):
+    file = open(groq_file, "r")
+    groq_key = file.read().strip()
+    file.close()
+if groq_key == "PASTE-YOUR-GROQ-KEY-HERE":
+    groq_key = ""
+if groq_key == "":
+    try:
+        groq_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        groq_key = ""
+st.session_state["groq_key"] = groq_key
+
 # The sidebar on the left
 with st.sidebar:
     st.markdown("### 💬 KindSpace")
     if api_key == "":
         api_key = st.text_input("Gemini API key", type="password")
     else:
+        extras = ""
         if backup_key != "":
-            st.caption("🔑 API key loaded (+ backup key)")
+            extras = extras + " + backup key"
+        if groq_key != "":
+            extras = extras + " + Groq"
+        if extras != "":
+            st.caption("🔑 API key loaded (" + extras[3:] + ")")
         else:
             st.caption("🔑 API key loaded")
     st.metric("🌱 Kindness streak", st.session_state["streak"])

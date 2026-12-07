@@ -1,9 +1,11 @@
 # ai_helper.py
-# This file talks to Google's Gemini AI.
-# Both parts of my app use it: the message checker and the Life Online game.
+# This file talks to the AI: Google's Gemini first, and Groq as a backup.
+# All parts of my app use it: the message checker, the Life Online game and the Slang Decoder.
 
+import base64
 import json
 import time
+import requests
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -76,8 +78,45 @@ def make_settings(prompt, temperature, model, fast):
 
 
 def ask_gemini(api_key, question, prompt, temperature=0.3):
-    # Sends a question to Gemini and gives back the answer as a dictionary.
-    # If anything goes wrong, it gives back None (and the app uses its backup).
+    # Asks the AI a question and gives back the answer as a dictionary.
+    # If anything goes wrong, it gives back None (and the app uses its offline backup).
+    #
+    # The order I try things in:
+    #   1. Gemini's fastest model
+    #   2. Groq (a different AI company), if I have a Groq key
+    #   3. Gemini's other models
+    # So if Google's servers are busy, Groq answers instead of making the student wait.
+
+    # A speed log: every step and how long it took (shown in the sidebar)
+    st.session_state["ai_log"] = []
+    start = time.time()
+    groq_key = st.session_state.get("groq_key", "")
+
+    if groq_key == "":
+        answer, errors = try_gemini(api_key, question, prompt, temperature, "all")
+    else:
+        answer, errors = try_gemini(api_key, question, prompt, temperature, "first")
+        if answer is None and len(errors) > 0:
+            log("Gemini is busy, asking Groq")
+            answer, more_errors = ask_groq(groq_key, question, prompt, temperature)
+            errors = errors + more_errors
+        if answer is None and len(errors) > 0:
+            log("Groq didn't work, trying Gemini's other models")
+            answer, more_errors = try_gemini(api_key, question, prompt, temperature, "rest")
+            errors = errors + more_errors
+
+    if answer is not None:
+        st.session_state["ai_time"] = round(time.time() - start, 1)
+        return answer
+    if len(errors) > 0:
+        show_error(errors)
+    return None
+
+
+def try_gemini(api_key, question, prompt, temperature, which):
+    # Tries Gemini with my main key, and my backup key if the main one runs out.
+    # "which" says which models to try: "first", "rest" or "all".
+    # Gives back two things: the answer (or None) and a list of errors.
 
     # I can have a second (backup) key. It is only used when a key reaches its free limit.
     backup_key = st.session_state.get("backup_key", "")
@@ -88,101 +127,175 @@ def ask_gemini(api_key, question, prompt, temperature=0.3):
         else:
             keys = [api_key, backup_key]
 
-    # A speed log: every step and how long it took (shown in the sidebar)
-    st.session_state["ai_log"] = []
-    start = time.time()
-
     all_errors = []
     for key in keys:
         if key == backup_key:
             log("Trying the backup key")
-        answer, errors = try_one_key(key, question, prompt, temperature)
+        answer, errors = try_one_key(key, question, prompt, temperature, which)
         all_errors = all_errors + errors
 
         if answer is not None:
             if key == backup_key:
                 st.session_state["model"] = st.session_state["model"] + " (backup key)"
-            st.session_state["ai_time"] = round(time.time() - start, 1)
-            return answer
+            return answer, []
         if len(errors) == 0:
-            return None   # the AI answered, but in the wrong shape
+            return None, []   # the AI answered, but in the wrong shape
 
         text = "\n".join(errors)
         if "429" not in text and "RESOURCE_EXHAUSTED" not in text:
-            break         # not a "free limit" problem, so another key won't help
+            break             # not a "free limit" problem, so another key won't help
         if key == api_key:
             st.session_state["main_key_tired"] = True
 
-    show_error(all_errors)
-    return None
+    return None, all_errors
 
 
-def try_one_key(api_key, question, prompt, temperature):
-    # Tries all the models with one key.
+# ---------- Groq: my backup AI from a different company ----------
+# Groq's model names (checked in December 2026). If Groq changes them, update this list.
+GROQ_TEXT_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]   # fast and careful with words
+GROQ_PICTURE_MODELS = ["qwen/qwen3.8-27b"]                        # this one can read screenshots
+
+# Groq's models sometimes forget two of my rules, so I remind them at the end.
+GROQ_REMINDER = """
+
+IMPORTANT REMINDERS:
+- Answer in the language the student used. If the message is in English, or is just one
+  slang word or emoji, answer in English. Only answer in Hindi if the message is in Hindi.
+- In "reason" and "feelings", don't TRANSLATE insults into English (for example, don't turn
+  "pagal" into an English insult). Write "they used a Hindi word that means you are silly".
+- For a SCREENSHOT, don't copy the mean words or slang from the picture. Describe them
+  softly, for example "they told Sam to go outside and said he plays badly".
+"""
+
+
+def ask_groq(groq_key, question, prompt, temperature):
+    # Asks Groq the same question. Gives back the answer (or None) and a list of errors.
+
+    # The question is either text, or [picture, text] for a screenshot.
+    if type(question) == list:
+        content = []
+        for part in question:
+            if type(part) == str:
+                content.append({"type": "text", "text": part})
+            else:
+                # Turn the picture into text (base64) so it can be sent to Groq
+                picture = base64.b64encode(part.inline_data.data).decode()
+                url = "data:" + part.inline_data.mime_type + ";base64," + picture
+                content.append({"type": "image_url", "image_url": {"url": url}})
+        models = GROQ_PICTURE_MODELS
+    else:
+        content = question
+        models = GROQ_TEXT_MODELS
+
+    errors = []
+    for model in models:
+        step_start = time.time()
+        body = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": prompt + GROQ_REMINDER},   # my instructions
+                {"role": "user", "content": content},    # the message or screenshot
+            ],
+            "response_format": {"type": "json_object"},  # answer in JSON
+            "temperature": temperature,
+        }
+        # Turn "thinking" down so it answers fast
+        if "gpt-oss" in model:
+            body["reasoning_effort"] = "low"
+        else:
+            body["reasoning_effort"] = "none"
+
+        try:
+            response = requests.post("https://api.groq.com/openai/v1/chat/completions",
+                                     headers={"Authorization": "Bearer " + groq_key},
+                                     json=body, timeout=10)
+            if response.status_code != 200:
+                raise Exception(str(response.status_code) + " " + response.text[:150])
+            text = response.json()["choices"][0]["message"]["content"]
+            answer = json.loads(text)
+            log("Groq " + model + ": OK " + seconds(step_start))
+            st.session_state["model"] = model + " (Groq)"
+            if type(answer) != dict:
+                return None, []
+            return answer, []
+        except Exception as error:
+            message = str(error)
+            log("Groq " + model + ": failed (" + message[:30] + ") " + seconds(step_start))
+            errors.append("Groq " + model + ": " + message[:150])
+
+    return None, errors
+
+
+def try_one_key(api_key, question, prompt, temperature, which="all"):
+    # Tries the Gemini models with one key.
     # Gives back two things: the answer (or None) and a list of errors.
     try:
-        # timeout = 15000 milliseconds (15 seconds). If the internet is slow,
-        # the app stops waiting and uses the offline backup, so it never freezes.
-        # attempts = 1: if a model is busy, don't wait and ask it again (Google's
-        # library would retry 5 times, which wastes ~20 seconds). My loop below
-        # just tries the next model instead.
+        # timeout = 10000 milliseconds (10 seconds) for EACH model. A lite model normally
+        # answers in 1-3 seconds, but sometimes one gets stuck. After 10 seconds I stop
+        # waiting and try the next model. (Google doesn't allow less than 10 seconds.)
+        # attempts = 1: Google's library would quietly retry 5 times, which wastes
+        # ~20 seconds. My own loop below decides when to try again.
         step_start = time.time()
-        settings = types.HttpOptions(timeout=15000, retry_options=types.HttpRetryOptions(attempts=1))
+        settings = types.HttpOptions(timeout=10000, retry_options=types.HttpRetryOptions(attempts=1))
         client = genai.Client(api_key=api_key, http_options=settings)
         models = find_models(client)
+        if which == "first":
+            models = models[:1]    # only the fastest model
+        elif which == "rest":
+            models = models[1:]    # all the others
         log("Getting ready: " + seconds(step_start))
     except Exception as error:
         return None, [str(error)]
 
     all_errors = []      # one line for each model that failed
-    stop_trying = False
+    key_start = time.time()
 
-    # Try each model. If one is busy or out of free uses, try the next one.
-    # If ALL of them fail because they are BUSY, wait 2 seconds and try once more
-    # (busy moments pass quickly).
-    for round_number in [1, 2]:
-        if round_number == 2:
-            if "503" not in "\n".join(all_errors):
-                break   # nothing was just busy, so trying again won't help
-            log("Everything busy, waiting 2 seconds")
-            time.sleep(2)
+    for model in models:
+        # Never keep the student waiting more than about 15 seconds in total.
+        # After that the offline backup answers instead.
+        if time.time() - key_start > 15:
+            log("Taking too long, stopping")
+            break
 
-        for model in models:
+        # Ask this model. If it says "busy" (error 503), wait 1 second and ask
+        # it ONE more time, because busy moments usually pass very quickly.
+        for attempt in [1, 2]:
             step_start = time.time()
             try:
-                try:
-                    settings = make_settings(prompt, temperature, model, fast=True)
-                    response = client.models.generate_content(model=model, contents=question, config=settings)
-                except Exception as error:
-                    if "thinking" not in str(error).lower():
-                        raise error
-                    # This model can't turn thinking down, so ask again normally
-                    log(model + ": can't turn thinking down, asking again")
-                    settings = make_settings(prompt, temperature, model, fast=False)
-                    response = client.models.generate_content(model=model, contents=question, config=settings)
-
-                answer = json.loads(response.text)
+                answer = ask_one_model(client, model, question, prompt, temperature)
                 log(model + ": OK " + seconds(step_start))
                 st.session_state["model"] = model   # remember which model worked
                 if type(answer) != dict:
                     return None, []                 # the answer was in the wrong shape
                 return answer, []
-
             except Exception as error:
                 message = str(error)
-                all_errors.append(model + ": " + message[:150])
                 log(model + ": failed (" + message[:30] + ") " + seconds(step_start))
-                if "API key" in message or "API_KEY" in message:
-                    stop_trying = True   # the key is wrong, no point trying other models
-                    break
-                if "timeout" in message.lower() or "timed out" in message.lower():
-                    stop_trying = True   # the internet is too slow, don't keep waiting
-                    break
+                if "503" in message and attempt == 1:
+                    log(model + ": busy, asking again in 1 second")
+                    time.sleep(1)
+                    continue
+                all_errors.append(model + ": " + message[:150])
+                break
 
-        if stop_trying:
-            break
+        if "API key" in message or "API_KEY" in message:
+            break   # the key is wrong, no point trying other models
 
     return None, all_errors
+
+
+def ask_one_model(client, model, question, prompt, temperature):
+    # Asks ONE model one question. Gives back the answer as a dictionary.
+    try:
+        settings = make_settings(prompt, temperature, model, fast=True)
+        response = client.models.generate_content(model=model, contents=question, config=settings)
+    except Exception as error:
+        if "thinking" not in str(error).lower():
+            raise error
+        # This model can't turn thinking down, so ask again normally
+        settings = make_settings(prompt, temperature, model, fast=False)
+        response = client.models.generate_content(model=model, contents=question, config=settings)
+    return json.loads(response.text)
 
 
 def log(text):
