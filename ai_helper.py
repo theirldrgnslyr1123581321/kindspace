@@ -30,8 +30,19 @@ def find_models(client):
     # Sort so the newest model is first (gemini-3 comes before gemini-2)
     good_models.sort(reverse=True)
 
+    # "Lite" models answer in about 1 second. The big ones can take 10-25 seconds
+    # or be too busy. So I put the lite models at the front of the list.
+    lite_models = []
+    other_models = []
+    for name in good_models:
+        if "lite" in name:
+            lite_models.append(name)
+        else:
+            other_models.append(name)
+    good_models = lite_models + other_models
+
     if len(good_models) == 0:
-        good_models = ["gemini-2.5-flash"]
+        good_models = ["gemini-3.5-flash-lite"]
 
     st.session_state["models"] = good_models
     return good_models

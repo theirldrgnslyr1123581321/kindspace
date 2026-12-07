@@ -156,6 +156,8 @@ in simple words, for example: ("mid" means boring or not good).
 
 Rules:
 - Be gentle. Never use mean words yourself.
+- When you explain slang, use soft words. Do not write phrases like "get a life",
+  "go away", "loser" or "shut up", even to explain (my safety filter hides them).
 - Never give medical advice.
 - If the label is "sad", always say to talk to a trusted adult.
 - Use simple words.
@@ -192,6 +194,8 @@ If the message uses slang, the "reason" MUST explain what it means in simple wor
 
 Rules:
 - Be gentle. Never use mean words yourself. Never tell the student to be mean back.
+- When you explain slang, use soft words. Do not write phrases like "get a life",
+  "go away", "loser" or "shut up", even to explain (my safety filter hides them).
 - The calm reply must never insult anyone.
 - Never give medical advice.
 - If the label is "sad", say to tell a trusted adult RIGHT AWAY.
