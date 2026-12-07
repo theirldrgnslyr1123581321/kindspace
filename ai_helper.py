@@ -77,7 +77,11 @@ def ask_gemini(api_key, question, prompt, temperature=0.3):
     try:
         # timeout = 15000 milliseconds (15 seconds). If the internet is slow,
         # the app stops waiting and uses the offline backup, so it never freezes.
-        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=15000))
+        # attempts = 1: if a model is busy, don't wait and ask it again (Google's
+        # library would retry 5 times, which wastes ~20 seconds). My loop below
+        # just tries the next model instead.
+        settings = types.HttpOptions(timeout=15000, retry_options=types.HttpRetryOptions(attempts=1))
+        client = genai.Client(api_key=api_key, http_options=settings)
         models = find_models(client)
     except Exception as error:
         show_error(str(error))
