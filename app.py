@@ -545,13 +545,33 @@ if api_key == "":
     except Exception:
         api_key = ""   # no Secrets box on my laptop, that's okay
 
+# A second (backup) key. It is only used when the first key reaches its free limit.
+# On my laptop it is in api_key_backup.txt. Online it is "GEMINI_API_KEY_2" in Secrets.
+backup_key = ""
+backup_file = os.path.join(os.path.dirname(__file__), "api_key_backup.txt")
+if os.path.exists(backup_file):
+    file = open(backup_file, "r")
+    backup_key = file.read().strip()
+    file.close()
+if backup_key == "PASTE-YOUR-BACKUP-KEY-HERE":
+    backup_key = ""
+if backup_key == "":
+    try:
+        backup_key = st.secrets["GEMINI_API_KEY_2"]
+    except Exception:
+        backup_key = ""
+st.session_state["backup_key"] = backup_key
+
 # The sidebar on the left
 with st.sidebar:
     st.markdown("### 💬 KindSpace")
     if api_key == "":
         api_key = st.text_input("Gemini API key", type="password")
     else:
-        st.caption("🔑 API key loaded")
+        if backup_key != "":
+            st.caption("🔑 API key loaded (+ backup key)")
+        else:
+            st.caption("🔑 API key loaded")
     st.metric("🌱 Kindness streak", st.session_state["streak"])
     show_badges()
     if st.session_state["streak"] > 0:

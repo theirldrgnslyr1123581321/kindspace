@@ -3,6 +3,7 @@
 # Both parts of my app use it: the message checker and the Life Online game.
 
 import json
+import time
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -24,6 +25,9 @@ def find_models(client):
         if "image" in name or "tts" in name or "audio" in name or "live" in name:
             continue
         if "preview" in name or "exp" in name:
+            continue
+        # Google switched off the gemini-2 models for new users (error 404)
+        if name.startswith("gemini-2") or name.startswith("gemini-1"):
             continue
         good_models.append(name)
 
@@ -74,6 +78,41 @@ def make_settings(prompt, temperature, model, fast):
 def ask_gemini(api_key, question, prompt, temperature=0.3):
     # Sends a question to Gemini and gives back the answer as a dictionary.
     # If anything goes wrong, it gives back None (and the app uses its backup).
+
+    # I can have a second (backup) key. It is only used when a key reaches its free limit.
+    backup_key = st.session_state.get("backup_key", "")
+    keys = [api_key]
+    if backup_key != "" and backup_key != api_key:
+        if st.session_state.get("main_key_tired") == True:
+            keys = [backup_key, api_key]   # main key ran out earlier, so start with the backup
+        else:
+            keys = [api_key, backup_key]
+
+    all_errors = []
+    for key in keys:
+        answer, errors = try_one_key(key, question, prompt, temperature)
+        all_errors = all_errors + errors
+
+        if answer is not None:
+            if key == backup_key:
+                st.session_state["model"] = st.session_state["model"] + " (backup key)"
+            return answer
+        if len(errors) == 0:
+            return None   # the AI answered, but in the wrong shape
+
+        text = "\n".join(errors)
+        if "429" not in text and "RESOURCE_EXHAUSTED" not in text:
+            break         # not a "free limit" problem, so another key won't help
+        if key == api_key:
+            st.session_state["main_key_tired"] = True
+
+    show_error(all_errors)
+    return None
+
+
+def try_one_key(api_key, question, prompt, temperature):
+    # Tries all the models with one key.
+    # Gives back two things: the answer (or None) and a list of errors.
     try:
         # timeout = 15000 milliseconds (15 seconds). If the internet is slow,
         # the app stops waiting and uses the offline backup, so it never freezes.
@@ -84,53 +123,73 @@ def ask_gemini(api_key, question, prompt, temperature=0.3):
         client = genai.Client(api_key=api_key, http_options=settings)
         models = find_models(client)
     except Exception as error:
-        show_error(str(error))
-        return None
+        return None, [str(error)]
 
-    last_error = ""
+    all_errors = []      # one line for each model that failed
+    stop_trying = False
 
     # Try each model. If one is busy or out of free uses, try the next one.
-    for model in models:
-        try:
+    # If ALL of them fail because they are BUSY, wait 2 seconds and try once more
+    # (busy moments pass quickly).
+    for round_number in [1, 2]:
+        if round_number == 2:
+            if "503" not in "\n".join(all_errors):
+                break   # nothing was just busy, so trying again won't help
+            time.sleep(2)
+
+        for model in models:
             try:
-                settings = make_settings(prompt, temperature, model, fast=True)
-                response = client.models.generate_content(model=model, contents=question, config=settings)
+                try:
+                    settings = make_settings(prompt, temperature, model, fast=True)
+                    response = client.models.generate_content(model=model, contents=question, config=settings)
+                except Exception as error:
+                    if "thinking" not in str(error).lower():
+                        raise error
+                    # This model can't turn thinking down, so ask again normally
+                    settings = make_settings(prompt, temperature, model, fast=False)
+                    response = client.models.generate_content(model=model, contents=question, config=settings)
+
+                answer = json.loads(response.text)
+                st.session_state["model"] = model   # remember which model worked
+                if type(answer) != dict:
+                    return None, []                 # the answer was in the wrong shape
+                return answer, []
+
             except Exception as error:
-                if "thinking" not in str(error).lower():
-                    raise error
-                # This model can't turn thinking down, so ask again normally
-                settings = make_settings(prompt, temperature, model, fast=False)
-                response = client.models.generate_content(model=model, contents=question, config=settings)
+                message = str(error)
+                all_errors.append(model + ": " + message[:150])
+                if "API key" in message or "API_KEY" in message:
+                    stop_trying = True   # the key is wrong, no point trying other models
+                    break
+                if "timeout" in message.lower() or "timed out" in message.lower():
+                    stop_trying = True   # the internet is too slow, don't keep waiting
+                    break
 
-            answer = json.loads(response.text)
-            st.session_state["model"] = model   # remember which model worked
-            if type(answer) != dict:
-                return None                     # the answer was in the wrong shape
-            return answer
+        if stop_trying:
+            break
 
-        except Exception as error:
-            last_error = str(error)
-            if "API key" in last_error or "API_KEY" in last_error:
-                break   # the key is wrong, no point trying other models
-            if "timeout" in last_error.lower() or "timed out" in last_error.lower():
-                last_error = "timeout: " + last_error
-                break   # the internet is too slow, don't keep waiting
-
-    show_error(last_error)
-    return None
+    return None, all_errors
 
 
-def show_error(error):
+def show_error(errors):
     # Shows a simple message about what went wrong.
+    # "errors" can be one error, or a list with one line per model.
+    if type(errors) == str:
+        errors = [errors]
+    error = "\n".join(errors)
+
+    # I look at ALL the errors, not just the last one, to find the real reason.
     if "API key" in error or "API_KEY" in error:
         hint = "Your API key is not valid. Make a new one in AI Studio."
-    elif "429" in error or "RESOURCE_EXHAUSTED" in error:
-        hint = "Free limit reached. Wait a minute and try again. (The free plan also has a daily limit, so keep a backup key.)"
     elif "timeout" in error.lower() or "timed out" in error.lower():
         hint = "The internet is too slow right now."
+    elif "429" in error or "RESOURCE_EXHAUSTED" in error:
+        hint = "Free limit reached. Wait a minute and try again. (The free plan also has a daily limit, so keep a backup key.)"
+    elif "503" in error or "UNAVAILABLE" in error:
+        hint = "Google's AI is very busy right now. Try again in a few seconds."
     else:
         hint = "Something went wrong talking to the AI."
 
     st.warning("AI is not available: " + hint + " Using the offline backup instead.")
     with st.expander("Error details (for fixing)"):
-        st.code(error[:600])
+        st.code(error[:1500])
