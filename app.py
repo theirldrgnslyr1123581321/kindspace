@@ -580,8 +580,9 @@ with st.sidebar:
     # A line, so the info below doesn't look like more badges
     st.divider()
     st.caption("🛡️ Nothing you type is saved. Your streak is saved only on this device.")
-    if "model" in st.session_state:
-        st.caption("🤖 AI model: " + st.session_state["model"])
+    # An empty box for the AI info. I fill it at the very END of the page,
+    # after the AI has answered, so it always shows the newest answer.
+    ai_info = st.container()
     st.caption("Made for SparkX 2026 · Theme J2: KindSpace")
 
     # Save the streak on this device (it runs every time, so it's always up to date)
@@ -622,3 +623,14 @@ with tab3:
 
 with tab4:
     how_it_works_tab(api_key)
+
+# ---------- The AI info in the sidebar (filled in last) ----------
+with ai_info:
+    if "model" in st.session_state:
+        st.caption("🤖 AI model: " + st.session_state["model"])
+    if "ai_time" in st.session_state:
+        st.caption("⏱️ Last AI answer took " + str(st.session_state["ai_time"]) + " seconds")
+    if "ai_log" in st.session_state:
+        with st.expander("🔧 AI speed log"):
+            for line in st.session_state["ai_log"]:
+                st.caption(line)

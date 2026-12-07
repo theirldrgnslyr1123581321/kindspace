@@ -88,14 +88,21 @@ def ask_gemini(api_key, question, prompt, temperature=0.3):
         else:
             keys = [api_key, backup_key]
 
+    # A speed log: every step and how long it took (shown in the sidebar)
+    st.session_state["ai_log"] = []
+    start = time.time()
+
     all_errors = []
     for key in keys:
+        if key == backup_key:
+            log("Trying the backup key")
         answer, errors = try_one_key(key, question, prompt, temperature)
         all_errors = all_errors + errors
 
         if answer is not None:
             if key == backup_key:
                 st.session_state["model"] = st.session_state["model"] + " (backup key)"
+            st.session_state["ai_time"] = round(time.time() - start, 1)
             return answer
         if len(errors) == 0:
             return None   # the AI answered, but in the wrong shape
@@ -119,9 +126,11 @@ def try_one_key(api_key, question, prompt, temperature):
         # attempts = 1: if a model is busy, don't wait and ask it again (Google's
         # library would retry 5 times, which wastes ~20 seconds). My loop below
         # just tries the next model instead.
+        step_start = time.time()
         settings = types.HttpOptions(timeout=15000, retry_options=types.HttpRetryOptions(attempts=1))
         client = genai.Client(api_key=api_key, http_options=settings)
         models = find_models(client)
+        log("Getting ready: " + seconds(step_start))
     except Exception as error:
         return None, [str(error)]
 
@@ -135,9 +144,11 @@ def try_one_key(api_key, question, prompt, temperature):
         if round_number == 2:
             if "503" not in "\n".join(all_errors):
                 break   # nothing was just busy, so trying again won't help
+            log("Everything busy, waiting 2 seconds")
             time.sleep(2)
 
         for model in models:
+            step_start = time.time()
             try:
                 try:
                     settings = make_settings(prompt, temperature, model, fast=True)
@@ -146,10 +157,12 @@ def try_one_key(api_key, question, prompt, temperature):
                     if "thinking" not in str(error).lower():
                         raise error
                     # This model can't turn thinking down, so ask again normally
+                    log(model + ": can't turn thinking down, asking again")
                     settings = make_settings(prompt, temperature, model, fast=False)
                     response = client.models.generate_content(model=model, contents=question, config=settings)
 
                 answer = json.loads(response.text)
+                log(model + ": OK " + seconds(step_start))
                 st.session_state["model"] = model   # remember which model worked
                 if type(answer) != dict:
                     return None, []                 # the answer was in the wrong shape
@@ -158,6 +171,7 @@ def try_one_key(api_key, question, prompt, temperature):
             except Exception as error:
                 message = str(error)
                 all_errors.append(model + ": " + message[:150])
+                log(model + ": failed (" + message[:30] + ") " + seconds(step_start))
                 if "API key" in message or "API_KEY" in message:
                     stop_trying = True   # the key is wrong, no point trying other models
                     break
@@ -169,6 +183,18 @@ def try_one_key(api_key, question, prompt, temperature):
             break
 
     return None, all_errors
+
+
+def log(text):
+    # Adds one line to the speed log.
+    if "ai_log" not in st.session_state:
+        st.session_state["ai_log"] = []
+    st.session_state["ai_log"].append(text)
+
+
+def seconds(start):
+    # How many seconds since "start", as text like "1.2s".
+    return str(round(time.time() - start, 1)) + "s"
 
 
 def show_error(errors):
