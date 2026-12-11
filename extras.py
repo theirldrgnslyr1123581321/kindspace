@@ -17,7 +17,7 @@ from words import w
 # ---------- My stats (saved in a cookie on THIS device, never on a server) ----------
 # Only numbers are saved, never messages.
 # "w_" means "this week". The week ones start again at 0 every Monday.
-STAT_NAMES = ["checked", "kinder", "fake", "shots", "hindi", "quiz_best",
+STAT_NAMES = ["checked", "kinder", "fake", "scam", "shots", "hindi", "quiz_best",
               "w_checked", "w_kinder", "w_fake"]
 
 
@@ -76,9 +76,9 @@ def add_stat(name):
 
 
 def looks_hindi(message):
-    # True if the message is in Hindi letters, or uses common Hinglish words
+    # True if the message is in Hindi/Marathi letters, or uses common Hinglish words
     for letter in message:
-        if "ऀ" <= letter <= "ॿ":   # the Hindi (Devanagari) letters
+        if "ऀ" <= letter <= "ॿ":   # the Devanagari letters (used by Hindi AND Marathi)
             return True
     for word in message.lower().split():
         if word in ["hai", "kya", "tu", "tum", "nahi", "kyun", "yaar", "bhai", "mujhe", "tera", "mera"]:
@@ -91,8 +91,9 @@ def looks_hindi(message):
 SPECIAL_BADGES = [
     ["🔎", "First Check", "check 1 message", "checked", 1],
     ["🕵️", "Rumour Buster", "spot 3 rumours", "fake", 3],
+    ["🎣", "Scam Spotter", "spot 2 scams", "scam", 2],
     ["🦸", "Upstander", "check 3 chat screenshots", "shots", 3],
-    ["🗣️", "Bilingual", "check a Hindi or Hinglish message", "hindi", 1],
+    ["🗣️", "Bilingual", "check a Hindi, Marathi or Hinglish message", "hindi", 1],
     ["🧠", "Quiz Master", "get 10/10 in Spot the Hurt", "quiz_best", 10],
     ["💯", "Kindness Pro", "check 25 messages", "checked", 25],
 ]

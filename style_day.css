@@ -106,6 +106,10 @@
 .bubble-theirs .chat-who, .bubble-theirs .chat-text { color: #1E2A44; }
 .bubble-mine .chat-who, .bubble-mine .chat-text { color: #1A1206; }
 
+/* Read aloud / paste buttons, buddy, pledge code */
+.js-button { background: rgba(255, 255, 255, 0.85); border-color: rgba(30, 42, 68, 0.15); color: #1E2A44; }
+.buddy-name, .pledge-code { color: #B5541A; }
+
 /* Weekly report tiles */
 .tile { background: rgba(255, 255, 255, 0.8); border-color: rgba(30, 42, 68, 0.12); }
 .tile-number { color: #B5541A; }

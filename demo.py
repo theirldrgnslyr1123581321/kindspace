@@ -121,6 +121,22 @@ DEMO_ANSWERS = {
             "support_message": "Good job checking before believing it!",
         },
     },
+    "Congratulations you won a free iPhone 16! Click here and send your OTP to claim: bit.ly/fr33-phone": {
+        "send": {
+            "label": "scam",
+            "reason": "Free prizes, a short link and \"send your OTP\" are the 3 classic signs of a scam.",
+            "feelings": "",
+            "kinder_version": "",
+            "support_message": "Not forwarding scams keeps your friends' money safe.",
+        },
+        "received": {
+            "label": "scam",
+            "reason": "Nobody gives away iPhones by message. Your OTP is a secret code: whoever gets it can get into your account.",
+            "feelings": "",
+            "kinder_version": "",
+            "support_message": "Smart move checking first! You just beat a scammer.",
+        },
+    },
     "Great match today! You played really well 🙌": {
         "send": {
             "label": "kind",

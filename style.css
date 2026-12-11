@@ -518,6 +518,65 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
 
 
 /* =========================================================
+   8c. READ ALOUD / PASTE BUTTONS, STORIES, BUDDY, CLASS PLEDGE
+   ========================================================= */
+/* My own JavaScript buttons, made to look like Streamlit's buttons */
+.js-button {
+  width: 100%;
+  padding: 10px 16px;
+  margin: 2px 0 6px;
+  border-radius: 16px;
+  font: 700 16px 'Nunito Sans', Arial, sans-serif;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.js-button:hover { border-color: #F2A65A; box-shadow: 0 0 16px rgba(242, 166, 90, 0.35); }
+
+/* Story mode: 3 comic panels side by side */
+.comic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 14px; }
+.comic-panel {
+  position: relative;
+  background: #FFF8EC;
+  color: #1E2A44;
+  border: 3px solid #1E2A44;
+  border-radius: 14px;
+  padding: 26px 10px 12px;
+  text-align: center;
+  animation: pop 0.4s ease both;
+}
+.comic-panel:nth-child(2) { animation-delay: 0.15s; }
+.comic-panel:nth-child(3) { animation-delay: 0.3s; }
+.comic-number {
+  position: absolute; top: 6px; left: 8px;
+  width: 22px; height: 22px; line-height: 22px; border-radius: 50%;
+  background: #E07A2E; color: white; font-size: 13px; font-weight: 700;
+}
+.comic-emoji { font-size: 40px; }
+.comic-text { font-size: 15px; line-height: 1.35; margin-top: 6px; }
+
+/* The kindness buddy: a plant that gently bounces */
+.buddy { text-align: center; margin: 4px 0 8px; }
+.buddy-emoji { font-size: 84px; line-height: 1.1; animation: bounce 2.4s ease-in-out infinite; }
+.buddy-name { font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 700; color: #FFC48C; }
+.buddy-text { opacity: 0.8; }
+@keyframes bounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.05); } }
+
+/* Class pledge: the big code for the projector */
+.pledge-code {
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: 14px;
+  color: #FFC48C;
+}
+.pledge-row { padding: 6px 0; font-size: 16px; }
+
+
+/* =========================================================
    9. PHONES (narrow screens)
    ========================================================= */
 @media (max-width: 640px) {
@@ -588,5 +647,10 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   .card-text { font-size: 16px; }
   .chat { max-width: 90%; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
+  .comic { grid-template-columns: 1fr; }
+  .comic-panel { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 12px 12px 38px; }
+  .comic-emoji { font-size: 32px; }
+  .comic-text { margin-top: 0; }
+  .pledge-code { font-size: 48px; }
   [data-testid="stTabs"] [role="tab"] p { font-size: 11px; }
 }

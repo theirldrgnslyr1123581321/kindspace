@@ -70,6 +70,29 @@ EXPLANATION_TESTS = [
 ]
 
 
+# Tests for the SCAM finder. 2 or more scam words = probably a scam.
+# Each test is: [message, is it a scam?]
+SCAM_TESTS = [
+    ["Congratulations you won a free iPhone! Click here to claim your prize", True],
+    ["Your account will be blocked today. Update your KYC: bit.ly/abc", True],
+    ["Send your OTP to claim free diamonds", True],
+    ["Did you win the match today?", False],
+    ["Click here to see my holiday photos", False],
+    ["Happy birthday! Here's a gift for you 🎁", False],
+]
+
+
+def run_scam_tests():
+    results = []
+    for test in SCAM_TESTS:
+        got = len(safety.find_scam_words(test[0])) >= 2
+        if got == test[1]:
+            results.append(["PASS", test[0]])
+        else:
+            results.append(["FAIL", test[0]])
+    return results
+
+
 def run_explanation_tests():
     # Runs the explanation tests and gives back a list of results.
     results = []
@@ -117,3 +140,10 @@ if __name__ == "__main__":
         if result[0] == "PASS":
             passed = passed + 1
     print(passed, "out of", len(EXPLANATION_TESTS), "explanation tests passed")
+
+    passed = 0
+    for result in run_scam_tests():
+        print(result[0], "|", result[1])
+        if result[0] == "PASS":
+            passed = passed + 1
+    print(passed, "out of", len(SCAM_TESTS), "scam tests passed")

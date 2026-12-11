@@ -2,11 +2,12 @@
 # This file is my SAFETY FILTER.
 # It runs on my laptop, so it works even without internet.
 #
-# It has 4 jobs:
+# It has 5 jobs:
 #   1. find_sad_words()      - finds messages where someone sounds very sad
 #   2. find_mean_words()     - finds mean / hurtful words (also Gen Z slang and emojis)
-#   3. hide_private_info()   - hides emails and phone numbers
-#   4. is_safe_to_show()     - checks what the AI says before showing it
+#   3. find_scam_words()     - finds scam messages (fake prizes, "send your OTP")
+#   4. hide_private_info()   - hides emails and phone numbers
+#   5. is_safe_to_show()     - checks what the AI says before showing it
 
 
 # ---------- My word lists ----------
@@ -108,6 +109,19 @@ SHORT_FORMS = {"ur": "you are", "u": "you", "r": "are", "youre": "you are",
 MEAN_STARTS = ["you are so", "why are you so", "you are such a", "you are a"]
 MEAN_ENDINGS = ["stupid", "slow", "ugly", "weird", "annoying", "boring",
                 "bad", "useless", "fat", "dumb", "loser", "clown", "cringe"]
+
+# Words that scam and phishing messages use (fake prizes, "send your OTP", "account blocked").
+# In India these are a big problem, and kids get them on WhatsApp and Instagram too.
+SCAM_WORDS = [
+    "otp", "share your otp", "send your otp", "send otp", "pin number", "cvv",
+    "you won", "you have won", "youve won", "congratulations you", "claim your prize",
+    "claim now", "free iphone", "free recharge", "free diamonds", "free uc",
+    "lucky winner", "lottery", "kbc lottery", "cash prize",
+    "account blocked", "account will be blocked", "kyc", "update your kyc",
+    "click this link", "click the link", "click here", "bit ly", "tinyurl",
+    "send money", "pay now", "gift card", "verify your account", "login here",
+    "aapka account band", "inaam jeeta",
+]
 
 # Helplines in India (shown when someone sounds very sad)
 HELPLINES = [
@@ -236,6 +250,16 @@ def find_mean_words(message):
             if " " not in bad and squash(bad) in squash(single_letters):
                 found.append(bad)
 
+    return found
+
+
+def find_scam_words(message):
+    # Finds words that scam messages use. 2 or more = probably a scam.
+    text = clean_message(message)
+    found = []
+    for phrase in SCAM_WORDS:
+        if has_phrase(text, phrase):
+            found.append(phrase)
     return found
 
 

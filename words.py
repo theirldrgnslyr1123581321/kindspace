@@ -1,9 +1,11 @@
 # words.py
 # All the words on my buttons and labels, in English AND Hindi.
 # Each word is: "name": ["English", "Hindi"]
+# The Marathi words are in marathi.py.
 # The settings menu (⚙️) lets you pick the language.
 
 import streamlit as st
+from marathi import MARATHI
 
 WORDS = {
     # The 5 tabs (short, so they fit in the bottom bar on phones)
@@ -14,6 +16,16 @@ WORDS = {
     "tab_learn": ["📚 Learn", "📚 सीखो"],
     "play_life": ["🧒 Life Online", "🧒 लाइफ़ ऑनलाइन"],
     "play_quiz": ["🃏 Spot the Hurt", "🃏 दुख पहचानो"],
+    "play_story": ["📖 Stories", "📖 कहानियाँ"],
+    "story_title": ["📖 What would you do?", "📖 तुम क्या करते?"],
+    "story_intro": ["Read the story, then choose. There's no score, just see what happens.",
+                    "कहानी पढ़ो, फिर चुनो। कोई नंबर नहीं, बस देखो क्या होता है।"],
+    "story_pick": ["Pick a story", "कहानी चुनो"],
+    "story_question": ["What do you do?", "तुम क्या करोगे?"],
+    "story_good": ["Great choice!", "बहुत अच्छा फ़ैसला!"],
+    "story_okay": ["Okay, but you can do more", "ठीक है, पर तुम और कर सकते हो"],
+    "story_bad": ["That could hurt", "इससे दुख पहुँच सकता है"],
+    "story_again": ["🔁 Try another choice", "🔁 दूसरा फ़ैसला आज़माओ"],
     "safety_title": ["🛡️ How KindSpace keeps you safe", "🛡️ KindSpace तुम्हें कैसे सुरक्षित रखता है"],
 
     # Welcome tour (shown the first time)
@@ -88,6 +100,28 @@ WORDS = {
                 "तुम्हारी दयालुता स्ट्रीक बढ़ गई। यह मैसेज भेजने के लिए तैयार है।"],
     "r_new_badge": ["🏅 New badge", "🏅 नया बैज"],
     "angry_first": ["😮‍💨 Feeling angry? Breathe for 30 seconds first", "😮‍💨 गुस्सा आ रहा है? पहले 30 सेकंड साँस लो"],
+    "r_scam_title": ["🎣 This looks like a scam", "🎣 यह धोखा (स्कैम) लगता है"],
+    "r_scam_steps_title": ["🛡️ Stay safe", "🛡️ सुरक्षित रहो"],
+    "r_scam_steps": ["1. Don't click the link.\n"
+                     "2. Never share your OTP, PIN or password, not even with \"the bank\".\n"
+                     "3. Don't send money or gift cards.\n"
+                     "4. Show it to a parent.\n"
+                     "5. Report it at cybercrime.gov.in or call 1930 (free cybercrime helpline).",
+                     "1. लिंक पर क्लिक मत करो।\n"
+                     "2. अपना OTP, PIN या पासवर्ड कभी मत बताओ, \"बैंक\" को भी नहीं।\n"
+                     "3. पैसे या गिफ़्ट कार्ड मत भेजो।\n"
+                     "4. माता-पिता को दिखाओ।\n"
+                     "5. cybercrime.gov.in पर रिपोर्ट करो या 1930 पर कॉल करो (मुफ़्त साइबर क्राइम हेल्पलाइन)।"],
+    "r_scam_send": ["Don't forward this. It could trick your friends into losing money or their accounts.",
+                    "इसे आगे मत भेजो। इससे तुम्हारे दोस्तों के पैसे या अकाउंट जा सकते हैं।"],
+    "h_read": ["You are not alone. Please talk to an adult you trust, or call 14416 for free.",
+               "तुम अकेले नहीं हो। किसी भरोसेमंद बड़े से बात करो, या 14416 पर मुफ़्त कॉल करो।"],
+    "read_aloud": ["Read it aloud", "पढ़कर सुनाओ"],
+    "paste": ["Paste & check what I copied", "जो कॉपी किया, उसे पेस्ट करके जाँचो"],
+    "paste_empty": ["Copy a message first (press and hold it, then tap Copy).",
+                    "पहले कोई मैसेज कॉपी करो (उसे दबाकर रखो, फिर Copy दबाओ)।"],
+    "paste_blocked": ["Your browser didn't let me read the copied text. Press and hold the message box, then tap Paste.",
+                      "ब्राउज़र ने कॉपी किया हुआ पढ़ने नहीं दिया। मैसेज बॉक्स को दबाकर रखो, फिर Paste दबाओ।"],
 
     # Helplines card
     "h_friend_title": ["💙 Your friend might need help", "💙 तुम्हारे दोस्त को मदद चाहिए हो सकती है"],
@@ -120,6 +154,16 @@ WORDS = {
     "challenge_button": ["✅ I did it! (+1 streak)", "✅ मैंने कर दिया! (+1 स्ट्रीक)"],
     "challenge_done": ["✅ Done for today! Come back tomorrow for a new one.", "✅ आज का हो गया! कल नया चैलेंज आएगा।"],
     "badges_title": ["🏅 My badges", "🏅 मेरे बैज"],
+    "buddy_next": ["{n} more kind choice(s) to grow into a {name}!", "{n} और अच्छे फ़ैसले, फिर यह {name} बनेगा!"],
+    "buddy_max": ["Your kindness buddy is fully grown. You're a kindness legend! 🌟",
+                  "तुम्हारा दयालुता दोस्त पूरा बड़ा हो गया। तुम दयालुता के लेजेंड हो! 🌟"],
+    "cert_title": ["🏆 My kindness certificate", "🏆 मेरा दयालुता सर्टिफ़िकेट"],
+    "cert_locked": ["Make {n} more kind choice(s) to unlock your certificate.",
+                    "सर्टिफ़िकेट पाने के लिए {n} और अच्छे फ़ैसले करो।"],
+    "cert_name": ["Your name for the certificate", "सर्टिफ़िकेट पर तुम्हारा नाम"],
+    "cert_letters": ["Use English letters, like \"Aarav Shah\".", "अंग्रेज़ी अक्षरों में लिखो, जैसे \"Aarav Shah\"।"],
+    "cert_bad_name": ["Please type your real name.", "अपना असली नाम लिखो।"],
+    "cert_download": ["⬇️ Download my certificate", "⬇️ मेरा सर्टिफ़िकेट डाउनलोड करो"],
 
     # Play tab: quiz
     "quiz_intro": ["Is it kind or hurtful? Tap your answer.", "दयालु है या दुख देने वाला? अपना जवाब दबाओ।"],
@@ -163,6 +207,27 @@ WORDS = {
     "slang_means": ["Means", "मतलब"],
     "slang_example": ["Example", "उदाहरण"],
     "teacher_title": ["👩‍🏫 For teachers: a 15-minute class activity", "👩‍🏫 टीचर्स के लिए: 15 मिनट की क्लास एक्टिविटी"],
+    "share_title": ["📲 Share KindSpace", "📲 KindSpace शेयर करो"],
+    "share_intro": ["Scan this with any phone camera to open KindSpace.", "KindSpace खोलने के लिए किसी भी फ़ोन कैमरे से इसे स्कैन करो।"],
+    "pledge_title": ["✋ Class pledge", "✋ क्लास प्रतिज्ञा"],
+    "pledge_intro": ["The whole class promises to be kind online, and the counter grows on the board.",
+                     "पूरी क्लास ऑनलाइन दयालु रहने का वादा करती है, और बोर्ड पर गिनती बढ़ती है।"],
+    "pledge_join": ["🙋 I'm a student", "🙋 मैं स्टूडेंट हूँ"],
+    "pledge_teacher": ["👩‍🏫 I'm a teacher", "👩‍🏫 मैं टीचर हूँ"],
+    "pledge_code": ["Class code (4 letters on the board)", "क्लास कोड (बोर्ड पर लिखे 4 अक्षर)"],
+    "pledge_take": ["✋ I take the pledge", "✋ मैं प्रतिज्ञा लेता/लेती हूँ"],
+    "pledge_no_code": ["I can't find that code. Check the letters on the board.",
+                       "यह कोड नहीं मिला। बोर्ड पर लिखे अक्षर फिर से देखो।"],
+    "pledge_already": ["You already took this pledge. Thank you! 💛", "तुम यह प्रतिज्ञा पहले ही ले चुके हो। धन्यवाद! 💛"],
+    "pledge_done": ["Pledge taken! You're number {n} in your class. 🎉", "प्रतिज्ञा ले ली! तुम अपनी क्लास में नंबर {n} हो। 🎉"],
+    "pledge_teacher_intro": ["Start a pledge, show this screen on the projector, and students scan the QR code.",
+                             "प्रतिज्ञा शुरू करो, यह स्क्रीन प्रोजेक्टर पर दिखाओ, और स्टूडेंट्स QR कोड स्कैन करें।"],
+    "pledge_start": ["🚀 Start a class pledge", "🚀 क्लास प्रतिज्ञा शुरू करो"],
+    "pledge_count": ["Students who took the pledge", "प्रतिज्ञा लेने वाले स्टूडेंट्स"],
+    "pledge_refresh": ["🔄 Update the count", "🔄 गिनती अपडेट करो"],
+    "pledge_privacy": ["🔒 No names are saved, only the number. The count resets when KindSpace restarts.",
+                       "🔒 कोई नाम सेव नहीं होता, सिर्फ़ गिनती। KindSpace दोबारा शुरू होने पर गिनती फिर से शुरू होती है।"],
+    "pledge_invited": ["Your teacher invited you to take the class pledge.", "तुम्हारे टीचर ने तुम्हें क्लास प्रतिज्ञा के लिए बुलाया है।"],
 
     # Header
     "tagline": ["Think before you send. Grow up kind online.",
@@ -170,7 +235,7 @@ WORDS = {
     "ai_on": ["AI connected", "AI जुड़ा है"],
     "ai_off": ["Offline mode", "ऑफ़लाइन मोड"],
     "badge_layers": ["🛡️ 2 safety layers", "🛡️ 2 सुरक्षा परतें"],
-    "badge_lang": ["🗣️ Hindi & English", "🗣️ हिंदी और English"],
+    "badge_lang": ["🗣️ English, Hindi & Marathi", "🗣️ English, हिंदी और मराठी"],
     "badge_shots": ["📸 Reads screenshots", "📸 स्क्रीनशॉट पढ़ता है"],
     "badge_saved": ["🔒 Nothing saved", "🔒 कुछ भी सेव नहीं होता"],
 
@@ -202,6 +267,7 @@ WORDS = {
     "meter_unsure": ["Not sure", "पक्का नहीं"],
     "meter_fake": ["Check first", "पहले जाँचो"],
     "meter_hurtful": ["Hurtful", "दुख देने वाला"],
+    "meter_scam": ["Scam!", "धोखा!"],
     "you": ["You", "तुम"],
     "them": ["Someone", "कोई"],
 
@@ -232,6 +298,9 @@ WORDS = {
 
 def w(name):
     # Gives back the word in the language picked in the settings.
-    if st.session_state.get("lang") == "hi":
+    lang = st.session_state.get("lang")
+    if lang == "hi":
         return WORDS[name][1]
-    return WORDS[name][0]
+    if lang == "mr" and name in MARATHI:
+        return MARATHI[name]
+    return WORDS[name][0]   # English (also used if a Marathi word is missing)

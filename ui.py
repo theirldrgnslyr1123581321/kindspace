@@ -60,6 +60,7 @@ def chat_bubble(text, who, mine):
 # The kindness meter: how far along the bar the marker goes (0 = hurtful, 100 = kind)
 METER = {
     "hurtful": [10, "😡"],
+    "scam": [22, "🎣"],
     "fake": [40, "🤔"],
     "unsure": [55, "😐"],
     "kind": [92, "😊"],
