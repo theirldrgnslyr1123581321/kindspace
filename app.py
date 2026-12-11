@@ -412,7 +412,8 @@ def check_tab(api_key):
     # A message shared from another app is checked straight away (auto_check)
     auto_check = st.session_state.get("auto_check", False)
     st.session_state["auto_check"] = False
-    pressed = st.button(button_label, type="primary", use_container_width=True)
+    # key="check_button" lets my Paste button (features.py) find and press this button
+    pressed = st.button(button_label, type="primary", use_container_width=True, key="check_button")
 
     if pressed or auto_check:
 

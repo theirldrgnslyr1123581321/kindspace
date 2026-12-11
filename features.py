@@ -73,26 +73,35 @@ def read_aloud(text, key):
 
 
 # ---------- 📋 Paste & check ----------
-# The button reads what you copied, puts it in the address (like "Share to KindSpace"),
-# and reloads the page, so my app checks it straight away.
-# Inside my Android app, the app reads the clipboard itself (KindSpaceApp.pasteAndCheck).
+# The button reads what you copied, types it into the message box, and presses Check.
+# (No page reload, so nothing restarts.)
+# Inside my Android app, the app gives me the copied text (KindSpaceApp.copiedText).
 
 def paste_button(mode):
     st.html(
         '<button class="js-button" id="paste_button">📋 ' + w("paste") + '</button>'
         + '<script>'
+        # Puts the text in my message box, then presses the Check button
+        + 'function putInBox(copied) {'
+        + '  var box = document.querySelector(".st-key-message_box textarea");'
+        + '  var setValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;'
+        + '  setValue.call(box, copied.slice(0, 1000));'
+        + '  box.dispatchEvent(new Event("input", { bubbles: true }));'   # tells Streamlit the text changed
+        + '  box.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true }));'   # = Ctrl+Enter, saves it
+        + '  setTimeout(function () { document.querySelector(".st-key-check_button button").click(); }, 900);'
+        + '}'
         + 'document.getElementById("paste_button").onclick = async function () {'
-        + '  if (window.KindSpaceApp) { KindSpaceApp.pasteAndCheck("' + mode + '"); return; }'
-        + '  try {'
-        + '    var copied = await navigator.clipboard.readText();'
-        + '    if (copied.trim() == "") { alert(' + js_text(w("paste_empty")) + '); return; }'
-        + '    var address = new URL(window.location.href);'
-        + '    address.searchParams.set("text", copied.slice(0, 1000));'
-        + '    address.searchParams.set("mode", "' + mode + '");'
-        + '    window.location.href = address.toString();'
-        + '  } catch (problem) {'
-        + '    alert(' + js_text(w("paste_blocked")) + ');'
+        + '  var copied = "";'
+        + '  if (window.KindSpaceApp && KindSpaceApp.copiedText) {'
+        + '    copied = KindSpaceApp.copiedText();'                      # my Android app
+        + '  } else if (window.KindSpaceApp) {'
+        + '    KindSpaceApp.pasteAndCheck("' + mode + '"); return;'      # an older version of my app
+        + '  } else {'
+        + '    try { copied = await navigator.clipboard.readText(); }'   # a normal browser
+        + '    catch (problem) { alert(' + js_text(w("paste_blocked")) + '); return; }'
         + '  }'
+        + '  if (copied.trim() == "") { alert(' + js_text(w("paste_empty")) + '); return; }'
+        + '  putInBox(copied);'
         + '};'
         + '</script>',
         unsafe_allow_javascript=True,
