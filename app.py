@@ -579,6 +579,23 @@ if groq_key == "":
         groq_key = ""
 st.session_state["groq_key"] = groq_key
 
+# A Groq BACKUP key (from a second Groq account), used when the first one reaches its limit.
+# On my laptop it is in groq_key_backup.txt. Online it is "GROQ_API_KEY_2" in Secrets.
+groq_backup = ""
+groq_backup_file = os.path.join(os.path.dirname(__file__), "groq_key_backup.txt")
+if os.path.exists(groq_backup_file):
+    file = open(groq_backup_file, "r")
+    groq_backup = file.read().strip()
+    file.close()
+if groq_backup == "PASTE-YOUR-GROQ-BACKUP-KEY-HERE":
+    groq_backup = ""
+if groq_backup == "":
+    try:
+        groq_backup = st.secrets["GROQ_API_KEY_2"]
+    except Exception:
+        groq_backup = ""
+st.session_state["groq_backup_key"] = groq_backup
+
 # The sidebar on the left
 with st.sidebar:
     st.markdown("### 💬 KindSpace")
@@ -590,6 +607,8 @@ with st.sidebar:
             extras = extras + " + backup key"
         if groq_key != "":
             extras = extras + " + Groq"
+        if groq_backup != "":
+            extras = extras + " + Groq backup"
         if extras != "":
             st.caption("🔑 API key loaded (" + extras[3:] + ")")
         else:

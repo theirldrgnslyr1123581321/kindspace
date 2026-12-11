@@ -100,6 +100,14 @@ def ask_gemini(api_key, question, prompt, temperature=0.3):
             log("Gemini is busy, asking Groq")
             answer, more_errors = ask_groq(groq_key, question, prompt, temperature)
             errors = errors + more_errors
+            # If my Groq key reached its free limit (error 429), try my Groq backup key
+            groq_backup = st.session_state.get("groq_backup_key", "")
+            if answer is None and groq_backup != "" and "429" in "\n".join(more_errors):
+                log("Groq key is tired, trying the Groq backup key")
+                answer, more_errors = ask_groq(groq_backup, question, prompt, temperature)
+                errors = errors + more_errors
+                if answer is not None:
+                    st.session_state["model"] = st.session_state["model"] + " (backup key)"
         if answer is None and len(errors) > 0:
             log("Groq didn't work, trying Gemini's other models")
             answer, more_errors = try_gemini(api_key, question, prompt, temperature, "rest")
