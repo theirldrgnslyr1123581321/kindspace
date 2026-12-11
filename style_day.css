@@ -1,0 +1,116 @@
+/* style_day.css - "KindSpace Day"
+   A bright morning sky. It is loaded ON TOP of style.css when you pick ☀️ Day in the settings,
+   so it only changes the colours. */
+
+/* Bright sky: light blue at the top, warm peach at the bottom */
+.stApp {
+  background: linear-gradient(180deg, #EAF4FF 0%, #F6F1FF 45%, #FFF1E3 80%, #FFE2C7 100%);
+  background-size: 100% 160%;
+  color: #1E2A44;
+}
+.stApp::after { display: none; }   /* no stars in the day */
+.stApp::before {
+  background:
+    radial-gradient(circle at 20% 70%, rgba(242, 166, 90, 0.25), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(120, 170, 255, 0.25), transparent 35%);
+}
+.light { background: radial-gradient(circle, #FFFFFF 0%, #FFD7A8 40%, rgba(255, 215, 168, 0) 70%); }
+.bubble { border-color: rgba(224, 122, 46, 0.25); }
+.bubble::after { border-top-color: rgba(224, 122, 46, 0.25); }
+
+/* Dark text everywhere */
+.stApp p, .stApp li, .stApp label, .stApp span, .stApp h1, .stApp h2, .stApp h3,
+[data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"],
+[data-testid="stWidgetLabel"] p, [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+  color: #1E2A44;
+}
+[data-testid="stCaptionContainer"] { opacity: 0.75; }
+
+/* Glass panels become white glass */
+.st-key-topbar, .meter-box, [data-testid="stSidebar"] {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(30, 42, 68, 0.12);
+}
+.top-title { background: linear-gradient(90deg, #B5541A, #E07A2E); -webkit-background-clip: text; background-clip: text; }
+.streak-chip { background: #DDF3E4; color: #1D6B3A; border-color: #9ED9B4; }
+.status-on { background: #DDF3E4; color: #1D6B3A; border-color: #9ED9B4; }
+.status-off { background: #FCE3CC; color: #8A3F12; border-color: #F2C49B; }
+.badge { background: rgba(255, 255, 255, 0.8); color: #1E2A44; border-color: rgba(30, 42, 68, 0.12); }
+.hero-tag { color: #4A5670; }
+
+/* Text boxes, uploader, expander */
+[data-testid="stTextArea"] textarea,
+[data-testid="stTextInput"] input {
+  background: #FFFFFF;
+  color: #1E2A44;
+  border: 1px solid rgba(30, 42, 68, 0.2);
+}
+[data-testid="stTextArea"] textarea::placeholder { color: #8A93A6; }
+[data-testid="stFileUploader"] section, [data-testid="stExpander"] details, [data-testid="stAudioInput"] > div {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(30, 42, 68, 0.15);
+}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary span { color: #1E2A44; }
+
+/* The boxes AROUND the text box and the voice recorder */
+[data-testid="stTextArea"] div:has(> textarea),
+[data-testid="stAudioInput"] > div:not([data-testid]) {
+  background: #FFFFFF !important;
+  border-color: rgba(30, 42, 68, 0.2) !important;
+}
+[data-testid="stAudioInput"] * { color: #1E2A44; }
+[data-testid="stAudioInputWaveformTimeCode"] { background: transparent !important; }
+[data-testid="stButtonGroup"] button {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(30, 42, 68, 0.18) !important;
+}
+[data-testid="stButtonGroup"] button p { color: #1E2A44 !important; }
+
+/* Buttons and example chips */
+.stButton > button, [data-testid="stPopover"] button, [data-testid="stPills"] button {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1E2A44;
+  border-color: rgba(30, 42, 68, 0.18);
+}
+.stButton > button p, [data-testid="stPills"] button p { color: #1E2A44; }
+.stButton > button[kind="primary"] p { color: #1A1206; }
+.stButton > button[kind="tertiary"] { background: transparent; }
+
+/* Tabs */
+[data-testid="stTabs"] [role="tablist"] { background: rgba(255, 255, 255, 0.75); border-color: rgba(30, 42, 68, 0.12); }
+[data-testid="stTabs"] [role="tab"] p { color: #4A5670; }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #B5541A; text-shadow: none; }
+
+/* Result cards: light colours with dark text */
+.card-kind { background: #DDF3E4; border-color: #2E8B57; color: #14432A; }
+.card-warn { background: #FCE3CC; border-color: #E07A2E; color: #5A2A0C; }
+.card-help { background: #E3EBFA; border-color: #3B6FD8; color: #172B57; }
+.card-info { background: #FFFFFF; border-color: #C9B79C; color: #3B3226; }
+.card-dark { background: #1E2A44; border-color: #F2A65A; color: #E8EDF5; }
+.card-kind .card-title { color: #1D6B3A; }
+.card-warn .card-title { color: #8A3F12; }
+.card-help .card-title { color: #1E3F8A; }
+.card .card-text, .card .card-title { text-shadow: none; }
+.helpline { border-bottom-color: #C6D4F2; }
+.helpline b { color: #172B57; }
+.help-row { background: #E3EBFA; }
+.help-row span, .help-row b { color: #172B57; }
+
+/* Pop-ups (the 🆘 help box) and the ⚙️ menu become white */
+[role="dialog"], [data-testid="stPopoverBody"] { background: #FFFFFF !important; color: #1E2A44; }
+[role="dialog"] p, [role="dialog"] h2, [role="dialog"] div, [data-testid="stPopoverBody"] p { color: #1E2A44; }
+[role="dialog"] button svg { color: #1E2A44; }
+
+/* Chat bubbles */
+.bubble-theirs { background: #FFFFFF; border-color: rgba(30, 42, 68, 0.12); color: #1E2A44; }
+.bubble-theirs .chat-who, .bubble-theirs .chat-text { color: #1E2A44; }
+.bubble-mine .chat-who, .bubble-mine .chat-text { color: #1A1206; }
+
+/* Game meters */
+.meters { background: rgba(255, 255, 255, 0.7); border-color: rgba(30, 42, 68, 0.12); }
+.meter-bar { background: #E8DFD1; }
+.year { color: #B5541A; }
+
+@media (max-width: 640px) {
+  [data-testid="stTabs"] [role="tablist"] { background: rgba(255, 255, 255, 0.95); border-top-color: rgba(30, 42, 68, 0.12); }
+}

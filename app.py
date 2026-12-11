@@ -19,6 +19,8 @@ import life          # my game (life.py)
 import slang         # slang decoder for parents and teachers (slang.py)
 import test_safety   # my safety tests (test_safety.py)
 import ui            # cards and my style (ui.py)
+import demo          # saved answers for Demo mode (demo.py)
+from words import w  # my words in English and Hindi (words.py)
 
 
 # ---------- Example messages (for a quick demo) ----------
@@ -42,6 +44,47 @@ def use_example(text):
     st.session_state["upload_number"] = st.session_state.get("upload_number", 0) + 1
     if "answer" in st.session_state:
         del st.session_state["answer"]
+
+
+def pick_example():
+    # Runs when an example chip is tapped: finds that example and puts it in the box
+    picked = st.session_state["example_pick"]
+    if picked is None:
+        return
+    for example in EXAMPLES:
+        if example[0] == picked:
+            use_example(example[1])
+    st.session_state["example_pick"] = None   # un-select the chip, so it can be tapped again
+
+
+# My instructions for the AI when it writes down a voice recording
+HEAR_PROMPT = """
+Write down exactly what the person says in this recording, in the same language they speak
+(English, Hindi or Hinglish). Don't answer it or change it, just write it down.
+Answer in JSON like this: {"text": "the words they said"}
+If you can't hear any words, answer {"text": ""}.
+"""
+
+
+def use_voice(api_key, key):
+    # Runs when the student finishes a voice recording. The AI writes down what they said,
+    # and I put the words in the message box (the student still checks it themselves).
+    recording = st.session_state[key]
+    if recording is None:
+        return
+    if api_key == "":
+        st.session_state["voice_problem"] = True
+        return
+    sound = types.Part.from_bytes(data=recording.getvalue(), mime_type=recording.type)
+    with st.spinner(w("listening")):
+        answer = ai_helper.ask_gemini(api_key, [sound, "Write down what is said."], HEAR_PROMPT, 0)
+    if answer is not None and str(answer.get("text", "")).strip() != "":
+        st.session_state["message_box"] = str(answer["text"]).strip()
+        clear_answer()
+    else:
+        st.session_state["voice_problem"] = True
+    # A new key gives a fresh, empty recorder for next time
+    st.session_state["voice_number"] = st.session_state.get("voice_number", 0) + 1
 
 
 def use_kinder(text):
@@ -90,13 +133,27 @@ def load_streak():
     return number
 
 
+def load_setting(name, allowed):
+    # Reads a saved setting (language or look) from its cookie.
+    # If there is none, or it's something strange, use the first allowed value.
+    saved = st.context.cookies.get("kindspace_" + name, allowed[0])
+    if saved in allowed:
+        return saved
+    return allowed[0]
+
+
 def save_streak():
-    # Writes the streak into the cookie with a tiny bit of JavaScript.
+    # Writes the streak, language and look into cookies with a tiny bit of JavaScript.
     # max-age = how long to keep it, in seconds (31536000 seconds = 1 year).
-    number = str(st.session_state["streak"])
-    st.html("<script>document.cookie = 'kindspace_streak=" + number
-            + "; max-age=31536000; path=/; SameSite=Lax';</script>",
-            unsafe_allow_javascript=True)
+    script = "<script>"
+    things = [["streak", str(st.session_state["streak"])],
+              ["lang", st.session_state["lang"]],
+              ["theme", st.session_state["theme"]]]
+    for thing in things:
+        script = script + ("document.cookie = 'kindspace_" + thing[0] + "=" + thing[1]
+                           + "; max-age=31536000; path=/; SameSite=Lax';")
+    script = script + "</script>"
+    st.html(script, unsafe_allow_javascript=True)
 
 
 def reset_streak():
@@ -107,7 +164,7 @@ def reset_streak():
 def show_badges():
     # Shows the badges in the sidebar. Badges you don't have yet are grey.
     streak = st.session_state["streak"]
-    st.markdown("**🏅 My badges**")
+    st.markdown("**" + w("my_badges") + "**")
     for badge in BADGES:
         if streak >= badge[0]:
             st.markdown(badge[1] + " **" + badge[2] + "**")
@@ -263,39 +320,53 @@ def show_helplines(about_friend=False):
 
 def check_tab(api_key):
     # Mode 1: I'm about to send a message.  Mode 2: someone sent me a message.
-    mode = st.radio("What do you want to check?",
-                    ["✉️ I'm about to send this", "📨 Someone sent this to me"],
+    # "send" and "received" are my own names. format_func shows them in the chosen language.
+    mode = st.radio(w("mode_question"), ["send", "received"],
+                    format_func=lambda name: w("mode_" + name),
                     horizontal=True, key="mode", on_change=clear_answer)
-    received = (mode == "📨 Someone sent this to me")
+    received = (mode == "received")
 
     if received:
         prompt = RECEIVED_PROMPT
-        box_label = "Message someone sent you"
-        button_label = "🔍 Check this message"
+        box_label = w("box_received")
+        button_label = w("button_received")
     else:
         prompt = CHECK_PROMPT
-        box_label = "Message you're about to send"
-        button_label = "✨ Check before I send"
+        box_label = w("box_send")
+        button_label = w("button_send")
 
-    # Example buttons: one click puts an example in the box
-    st.caption("Try an example:")
-    # 8 examples in 2 rows of 4
-    for row in range(2):
-        columns = st.columns(4)
-        for i in range(4):
-            example = EXAMPLES[row * 4 + i]
-            columns[i].button(example[0], on_click=use_example, args=[example[1]],
-                              use_container_width=True)
-
+    # The message box comes first, because that's what people want to do
     message = st.text_area(box_label, key="message_box",
-                           placeholder="Type a message here...", height=110)
+                           placeholder=w("placeholder"), height=110)
 
-    with st.expander("📸 Or check a screenshot of a chat"):
+    # Example chips: tapping one puts that example in the box
+    names = []
+    for example in EXAMPLES:
+        names.append(example[0])
+    st.pills(w("try_example"), names, key="example_pick", on_change=pick_example)
+
+    # Voice: record a message, and the AI writes it down in the box
+    voice_key = "voice" + str(st.session_state.get("voice_number", 0))
+    st.audio_input(w("speak"), key=voice_key, on_change=use_voice, args=[api_key, voice_key])
+    if st.session_state.get("voice_problem") == True:
+        st.warning(w("heard_nothing"))
+        st.session_state["voice_problem"] = False
+
+    # If a screenshot was shared from another app, open this part straight away
+    shared_shot = st.session_state.get("shared_shot", False)
+    with st.expander(w("screenshot"), expanded=shared_shot):
+        if shared_shot:
+            st.info(w("shared_shot"))
         upload_key = "upload" + str(st.session_state.get("upload_number", 0))
         picture = st.file_uploader("Upload a screenshot", type=["png", "jpg", "jpeg"], key=upload_key)
         st.caption("Screenshots are only sent to the AI to check. They are never saved.")
 
-    if st.button(button_label, type="primary", use_container_width=True):
+    # A message shared from another app is checked straight away (auto_check)
+    auto_check = st.session_state.get("auto_check", False)
+    st.session_state["auto_check"] = False
+    pressed = st.button(button_label, type="primary", use_container_width=True)
+
+    if pressed or auto_check:
 
         if picture is not None:
             # ----- Checking a SCREENSHOT -----
@@ -318,7 +389,13 @@ def check_tab(api_key):
 
             # Step 2: ask the AI (or use the backup if there is no AI)
             answer = None
-            if api_key != "":
+            used_demo = False
+            # Demo mode: use my saved answer for the 8 examples (works without internet)
+            if st.session_state.get("demo") == True:
+                answer = demo.demo_answer(message.strip(), received)
+                if answer is not None:
+                    used_demo = True
+            if answer is None and api_key != "":
                 with st.spinner("KindSpace is reading your message..."):
                     answer = ai_helper.ask_gemini(api_key, clean, prompt)
             if answer is None:
@@ -331,9 +408,12 @@ def check_tab(api_key):
                 answer["label"] = "hurtful"      # my filter found mean words
                 answer["reason"] = "It has words that can hurt, even as a joke."
             answer["screenshot"] = False
+            answer["message"] = message      # to show it as a chat bubble
+            answer["demo"] = used_demo
 
         else:
-            st.warning("Type a message or upload a screenshot first.")
+            if pressed:
+                st.warning(w("type_first"))
             return
 
         # Step 4: check the AI's words before showing them
@@ -351,7 +431,9 @@ def check_tab(api_key):
                 answer[field] = "(Hidden by my safety filter.)"
 
         answer["received"] = received
+        answer["shared"] = auto_check
         st.session_state["answer"] = answer
+        st.session_state["shared_shot"] = False
 
     # Celebrate after "Use the kinder version"
     if st.session_state.get("celebrate") == True:
@@ -410,7 +492,24 @@ def show_received_answer(answer):
         st.caption("💛 " + answer["support_message"])
 
 
+def show_answer_top(answer):
+    # The top of every answer: the message as a chat bubble, then the kindness meter.
+    if answer.get("shared") == True:
+        st.caption(w("shared_note"))
+    if answer.get("demo") == True:
+        st.caption(w("demo_note"))
+    if answer.get("screenshot") != True and answer.get("message", "") != "":
+        if answer.get("received") == True:
+            ui.chat_bubble(answer["message"], w("them"), False)
+        else:
+            ui.chat_bubble(answer["message"], w("you"), True)
+    label = answer.get("label", "unsure")
+    if label in ui.METER:
+        ui.kindness_meter(label, w("meter_title"), w("meter_" + label))
+
+
 def show_answer(answer):
+    show_answer_top(answer)
     if answer.get("received") == True:
         show_received_answer(answer)
         return
@@ -435,7 +534,8 @@ def show_answer(answer):
                 kinder = "Try saying what you really feel, like \"I felt upset when...\", without the mean words."
             ui.card("✨ Kinder version", kinder, "kind")
 
-            st.button("🌱 Use the kinder version", type="primary", on_click=use_kinder, args=[kinder])
+            st.button("🌱 Use the kinder version", type="primary", on_click=use_kinder, args=[kinder],
+                      use_container_width=True)
 
     elif label == "fake":
         ui.card("🔍 Check before you share!", answer["reason"], "warn")
@@ -512,18 +612,106 @@ def how_it_works_tab(api_key):
                     st.error("❌ The AI's answer had a mean word, but my filter would hide it.")
 
 
+# ---------- Top bar: logo, streak, help button and settings ----------
+
+def open_help():
+    # A pop-up box with the helplines. "tel:" links open the phone's dialer.
+    @st.dialog(w("help_title"))
+    def help_box():
+        rows = ""
+        for helpline in safety.HELPLINES:
+            rows = (rows + '<a class="help-row" href="tel:' + helpline[1] + '">'
+                    + '<span>' + helpline[0] + '</span><b>📞 ' + helpline[1] + '</b></a>')
+        st.write(w("help_text"))
+        st.markdown(rows, unsafe_allow_html=True)
+        st.caption(w("help_tap"))
+    help_box()
+
+
+def settings_menu():
+    # Everything inside the ⚙️ button
+    st.markdown("**⚙️ " + w("settings") + "**")
+    st.radio(w("language"), ["en", "hi"], key="lang", horizontal=True,
+             format_func=lambda name: "English" if name == "en" else "हिंदी")
+    st.radio(w("look"), ["night", "day"], key="theme", horizontal=True,
+             format_func=lambda name: w(name))
+    st.toggle(w("demo"), key="demo")
+    st.divider()
+    st.metric("🌱 " + w("streak"), st.session_state["streak"])
+    show_badges()
+    if st.session_state["streak"] > 0:
+        st.button(w("reset"), on_click=reset_streak, type="tertiary")
+    st.caption(w("nothing_saved"))
+
+
+def top_bar(api_key):
+    # One line at the top, like a phone app: logo + name, streak, help (🆘) and settings (⚙️)
+    if api_key != "":
+        status = '<span class="status status-on">● <span class="status-word">' + w("ai_on") + '</span></span>'
+    else:
+        status = '<span class="status status-off">● <span class="status-word">' + w("ai_off") + '</span></span>'
+
+    # key="topbar" lets my style.css find this part and keep it on ONE line on phones
+    with st.container(key="topbar"):
+        name_col, streak_col, help_col, settings_col = st.columns([6, 2, 1, 1], vertical_alignment="center")
+        name_col.markdown('<div class="top-name"><span class="top-logo">💬</span>'
+                          + '<span class="top-title">KindSpace</span>' + status + '</div>',
+                          unsafe_allow_html=True)
+        streak_col.markdown('<div class="streak-chip">🌱 ' + str(st.session_state["streak"]) + '</div>',
+                            unsafe_allow_html=True)
+        if help_col.button("🆘", key="help_button"):
+            open_help()
+        with settings_col.popover("⚙️"):
+            settings_menu()
+
+
+def read_shared_message():
+    # My Android app can open KindSpace with a message in the address, like
+    #   ...streamlit.app/?app=1&mode=received&text=hello
+    # (That's how "Share to KindSpace" works.) I put the message in the box, check it,
+    # then remove it from the address so it isn't there any more.
+    shared_text = st.query_params.get("text", "")
+    if shared_text != "":
+        st.session_state["message_box"] = shared_text
+        if st.query_params.get("mode") == "send":
+            st.session_state["mode"] = "send"
+        else:
+            st.session_state["mode"] = "received"
+        st.session_state["auto_check"] = True
+        clear_answer()
+        del st.query_params["text"]
+    # A shared SCREENSHOT can't go in the address, so the app just says "shot=1"
+    if st.query_params.get("shot") == "1":
+        st.session_state["shared_shot"] = True
+        st.session_state["mode"] = "received"
+        del st.query_params["shot"]
+    if "mode" in st.query_params:
+        del st.query_params["mode"]
+
+
 # ---------- The page ----------
 
 # icon.png is my app icon (it shows in the window and the taskbar)
 icon_file = os.path.join(os.path.dirname(__file__), "icon.png")
 st.set_page_config(page_title="KindSpace", page_icon=icon_file)
-ui.load_style()
-ui.night_sky()   # the floating lights in the background
 
 # st.session_state remembers things while the app is open.
-# When the app opens, I load the streak that was saved on this device.
+# When the app opens, I load the streak and settings that were saved on this device.
 if "streak" not in st.session_state:
     st.session_state["streak"] = load_streak()
+if "lang" not in st.session_state:
+    st.session_state["lang"] = load_setting("lang", ["en", "hi"])
+if "theme" not in st.session_state:
+    st.session_state["theme"] = load_setting("theme", ["night", "day"])
+# Was KindSpace opened from my Android app? (The app adds "app=1" to the address.)
+if "app_mode" not in st.session_state:
+    st.session_state["app_mode"] = (st.query_params.get("app") == "1")
+read_shared_message()
+
+ui.load_style()
+if st.session_state["theme"] == "day":
+    ui.load_style("style_day.css")   # the bright day look goes on top of the night look
+ui.night_sky()   # the floating lights in the background
 
 # ---------- Getting the API key ----------
 # I keep my key in a file called api_key.txt (next to app.py),
@@ -626,32 +814,26 @@ with st.sidebar:
     ai_info = st.container()
     st.caption("Made for SparkX 2026 · Theme J2: KindSpace")
 
-    # Save the streak on this device (it runs every time, so it's always up to date)
-    save_streak()
-
 # ---------- The header ----------
-if api_key != "":
-    status = '<span class="status status-on">● AI connected</span>'
-else:
-    status = '<span class="status status-off">● Offline mode</span>'
+top_bar(api_key)
 
-st.markdown(
-    '<div class="hero">'
-    + '<div class="hero-logo">💬</div>'
-    + '<div><div class="hero-title">KindSpace</div>'
-    + '<div class="hero-tag">Think before you send. Grow up kind online.</div></div>'
-    + status
-    + '</div>'
-    + '<div class="badges">'
-    + '<span class="badge">🛡️ 2 safety layers</span>'
-    + '<span class="badge">🗣️ Hindi &amp; English</span>'
-    + '<span class="badge">📸 Reads screenshots</span>'
-    + '<span class="badge">🔒 Nothing saved</span>'
-    + '</div>',
-    unsafe_allow_html=True,
-)
+# On the website (not in my Android app) I also show the tagline and what KindSpace can do.
+# On phones, style.css hides this part to save space.
+if st.session_state["app_mode"] == False:
+    st.markdown(
+        '<div class="welcome">'
+        + '<div class="hero-tag">' + w("tagline") + '</div>'
+        + '<div class="badges">'
+        + '<span class="badge">' + w("badge_layers") + '</span>'
+        + '<span class="badge">' + w("badge_lang").replace("&", "&amp;") + '</span>'
+        + '<span class="badge">' + w("badge_shots") + '</span>'
+        + '<span class="badge">' + w("badge_saved") + '</span>'
+        + '</div></div>',
+        unsafe_allow_html=True,
+    )
 
-tab1, tab2, tab3, tab4 = st.tabs(["✉️ Check a Message", "🎮 Life Online", "🔤 Slang Decoder", "🛡️ How it works"])
+# On phones, style.css moves these tabs to the bottom of the screen, like a real app
+tab1, tab2, tab3, tab4 = st.tabs([w("tab_check"), w("tab_game"), w("tab_slang"), w("tab_safety")])
 
 with tab1:
     check_tab(api_key)
@@ -664,6 +846,9 @@ with tab3:
 
 with tab4:
     how_it_works_tab(api_key)
+
+# Save the streak and settings on this device (it runs every time, so it's always up to date)
+save_streak()
 
 # ---------- The AI info in the sidebar (filled in last) ----------
 with ai_info:

@@ -235,13 +235,13 @@ footer { visibility: hidden; }
   padding: 4px 22px;
   gap: 6px;
 }
-[data-testid="stTabs"] button[role="tab"] p {
+[data-testid="stTabs"] [role="tab"] p {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {
   color: #FFC48C;
   text-shadow: 0 0 12px rgba(242, 166, 90, 0.7);
 }
@@ -332,3 +332,206 @@ footer { visibility: hidden; }
 
 .year { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 15px; font-weight: 600;
         color: #FFC48C; letter-spacing: 2px; text-transform: uppercase; }
+
+
+/* =========================================================
+   7. TOP BAR (logo, streak, help, settings)
+   ========================================================= */
+.st-key-topbar {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 10px 14px;
+}
+.top-name { display: flex; align-items: center; gap: 10px; }
+.top-logo {
+  font-size: 24px;
+  background: #F2A65A;
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+.top-title {
+  font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #FFF3E2, #F2A65A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.top-name .status { margin-left: 4px; font-size: 13px; padding: 5px 11px; }
+.streak-chip {
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: rgba(76, 195, 138, 0.18);
+  border: 1px solid rgba(76, 195, 138, 0.5);
+  color: #CFF5DF;
+  white-space: nowrap;
+}
+/* The 🆘 and ⚙️ buttons: round */
+.st-key-topbar .stButton button,
+.st-key-topbar [data-testid="stPopover"] button {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.st-key-topbar [data-testid="stPopover"] button svg { display: none; }   /* hide the little arrow */
+
+/* Tagline + badges under the top bar (website only) */
+.welcome { margin: 10px 0 6px; }
+.welcome .hero-tag { margin: 0 0 10px; }
+
+/* Helplines in the 🆘 pop-up: each row is a link that opens the dialer */
+.help-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border-radius: 14px;
+  background: rgba(59, 111, 216, 0.25);
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.help-row b { font-size: 18px; white-space: nowrap; margin-left: 10px; }
+
+
+/* =========================================================
+   8. CHAT BUBBLE + KINDNESS METER (top of every answer)
+   ========================================================= */
+.chat {
+  max-width: 82%;
+  padding: 10px 16px;
+  margin: 14px 0 8px;
+  border-radius: 20px;
+  animation: pop 0.4s ease both;
+}
+.bubble-mine {
+  margin-left: auto;
+  background: linear-gradient(135deg, #E07A2E, #F2A65A);
+  color: #1A1206;
+  border-bottom-right-radius: 6px;
+}
+.bubble-theirs {
+  margin-right: auto;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #F3EEE4;
+  border-bottom-left-radius: 6px;
+}
+.chat-who { font-size: 12px; font-weight: 700; opacity: 0.75; margin-bottom: 2px; }
+.chat-text { font-size: 17px; line-height: 1.45; }
+
+.meter-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 12px 18px 8px;
+  margin: 8px 0;
+  animation: pop 0.4s ease both;
+}
+.meter-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 18px; }
+.meter-top span { opacity: 0.8; }
+.kind-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #E5484D, #F2A65A 45%, #F5D547 60%, #4CC38A);
+}
+.kind-dot {
+  position: absolute;
+  top: 50%;
+  font-size: 28px;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  animation: slide-in 0.8s ease both;
+}
+@keyframes slide-in {
+  from { left: 50%; opacity: 0; }
+}
+.meter-ends { display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px; opacity: 0.6; }
+
+
+/* =========================================================
+   9. PHONES (narrow screens)
+   ========================================================= */
+@media (max-width: 640px) {
+  /* Less empty space at the top */
+  [data-testid="stMainBlockContainer"] { padding-top: 0.8rem; padding-bottom: 110px; }
+
+  /* The top bar stays on ONE line (Streamlit would normally stack the columns) */
+  .st-key-topbar { padding: 8px 10px; border-radius: 18px; }
+  .st-key-topbar [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 6px; }
+  .st-key-topbar [data-testid="stColumn"] { min-width: 0 !important; width: auto !important; flex: 0 0 auto !important; }
+  .st-key-topbar [data-testid="stColumn"]:first-child { flex: 1 1 auto !important; }
+  .top-logo { width: 36px; height: 36px; font-size: 20px; border-radius: 11px; }
+  .top-title { font-size: 23px; }
+  .top-name .status { display: none; }     /* not enough room on a phone */
+  .streak-chip { font-size: 14px; padding: 6px 9px; }
+  .st-key-topbar .stButton button,
+  .st-key-topbar [data-testid="stPopover"] button { width: 38px; height: 38px; min-height: 38px; }
+
+  /* The tagline and badges are hidden on phones */
+  .welcome { display: none; }
+
+  /* The tabs become a bar at the BOTTOM of the screen, like a real app */
+  [data-testid="stTabs"] [role="tablist"] {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    clip-path: none;
+    border-radius: 22px 22px 0 0;
+    padding: 6px 4px 10px;
+    gap: 0;
+    background: rgba(10, 15, 39, 0.92);
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: visible;
+  }
+  [data-testid="stTabs"] [role="tab"] {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 0;
+    height: auto;
+  }
+  /* min-content puts the emoji on top and the word under it */
+  [data-testid="stTabs"] [role="tab"] p {
+    width: min-content;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    text-transform: none;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+  }
+  [data-baseweb="tab-highlight"], [data-baseweb="tab-border"], .react-aria-SelectionIndicator { display: none; }
+  /* The chosen tab gets a soft orange glow behind it */
+  [data-testid="stTabs"] [role="tab"][aria-selected="true"] { background: rgba(242, 166, 90, 0.15); border-radius: 14px; }
+
+  /* No sidebar button on phones (everything is in ⚙️ instead) */
+  [data-testid="stExpandSidebarButton"] { display: none; }
+
+  /* Bigger text and buttons, easy to tap with a thumb */
+  .stButton > button { min-height: 50px; font-size: 17px; }
+  [data-testid="stTextArea"] textarea { font-size: 18px; }
+  .card { padding: 16px 18px; }
+  .card-title { font-size: 19px; }
+  .card-text { font-size: 16px; }
+  .chat { max-width: 90%; }
+}

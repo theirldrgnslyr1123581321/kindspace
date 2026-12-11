@@ -185,6 +185,9 @@ def ask_groq(groq_key, question, prompt, temperature):
         for part in question:
             if type(part) == str:
                 content.append({"type": "text", "text": part})
+            elif part.inline_data.mime_type.startswith("audio"):
+                # My Groq models can't listen to voice recordings, so only Gemini does that
+                return None, ["Groq: can't listen to voice recordings"]
             else:
                 # Turn the picture into text (base64) so it can be sent to Groq
                 picture = base64.b64encode(part.inline_data.data).decode()

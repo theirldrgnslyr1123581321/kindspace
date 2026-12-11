@@ -6,9 +6,9 @@ import os
 import streamlit as st
 
 
-def load_style():
-    # Reads style.css and adds it to the page.
-    css_file = os.path.join(os.path.dirname(__file__), "style.css")
+def load_style(name="style.css"):
+    # Reads my CSS file (style.css, or style_day.css for the day look) and adds it to the page.
+    css_file = os.path.join(os.path.dirname(__file__), name)
     file = open(css_file, "r", encoding="utf-8")
     css = file.read()
     file.close()
@@ -39,6 +39,49 @@ def night_sky():
                          + str(bubble[1]) + 's;animation-delay:' + str(bubble[2]) + 's"></span>')
     parts = parts + '</div>'
     st.markdown(parts, unsafe_allow_html=True)
+
+
+def chat_bubble(text, who, mine):
+    # Shows the message like a chat app.
+    # mine = True: my message (orange, on the right). False: someone else's (grey, on the left).
+    if mine:
+        side = "bubble-mine"
+    else:
+        side = "bubble-theirs"
+    st.markdown(
+        '<div class="chat ' + side + '">'
+        + '<div class="chat-who">' + html.escape(who) + '</div>'
+        + '<div class="chat-text">' + html.escape(text).replace("\n", "<br>") + '</div>'
+        + '</div>',
+        unsafe_allow_html=True,
+    )
+
+
+# The kindness meter: how far along the bar the marker goes (0 = hurtful, 100 = kind)
+METER = {
+    "hurtful": [10, "😡"],
+    "fake": [40, "🤔"],
+    "unsure": [55, "😐"],
+    "kind": [92, "😊"],
+}
+
+
+def kindness_meter(label, title, word):
+    # Shows a coloured bar from red (hurtful) to green (kind) with an emoji marker.
+    if label not in METER:
+        return   # no meter for "sad" messages: the helplines are more important
+    place = METER[label][0]
+    emoji = METER[label][1]
+    st.markdown(
+        '<div class="meter-box">'
+        + '<div class="meter-top"><span>' + html.escape(title) + '</span><b>' + emoji + ' '
+        + html.escape(word) + '</b></div>'
+        + '<div class="kind-bar"><span class="kind-dot" style="left:' + str(place) + '%">'
+        + emoji + '</span></div>'
+        + '<div class="meter-ends"><span>😡</span><span>😊</span></div>'
+        + '</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def card(title, text, kind="info"):
