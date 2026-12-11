@@ -140,6 +140,48 @@ DEMO_ANSWERS = {
 }
 
 
+# Saved answers for the "🎨 More ways to say it" button (only the hurtful examples need them)
+DEMO_TONES = {
+    "why are you so slow, nobody wants you on the team": {
+        "polite": "I think we should practise more as a team before the next match.",
+        "friendly": "Hey, want to practise together this week? We'll be unstoppable 💪",
+        "funny": "Okay team, next match we run like the ice-cream van just arrived 🍦🏃",
+        "their_view": "If I got this, I'd think nobody wants me around. I'd feel embarrassed and might quit the team.",
+    },
+    "wow, great job breaking the vase, genius": {
+        "polite": "Oh no, the vase broke. Are you okay?",
+        "friendly": "Oops! Don't worry, accidents happen. Want help cleaning up?",
+        "funny": "RIP vase 🏺 It had a good life. You okay though?",
+        "their_view": "If I got this, I'd think they're laughing at me. I already feel bad, and this makes it worse.",
+    },
+    "tu itna pagal kyun hai, koi tujhe pasand nahi karta": {
+        "polite": "Mujhe tumhari baat samajh nahi aayi. Kya tum samjha sakte ho?",
+        "friendly": "Yaar, mujhe thoda gussa aa gaya tha. Chalo baat karte hain?",
+        "funny": "Bhai aaj hum dono ka dimaag thoda off hai 😅 Kal fresh start?",
+        "their_view": "If I got this, I'd think everyone dislikes me. I'd feel very lonely.",
+    },
+    "L + ratio, ur so mid 💀 go touch grass": {
+        "polite": "I don't agree with you, but that's okay.",
+        "friendly": "Haha we'll never agree on this one 😄",
+        "funny": "My opinion: different. My respect for you: still here 🫡",
+        "their_view": "If I got this, I'd think people are laughing at me in front of everyone. I'd feel small.",
+    },
+    "nice drawing 🤡🤡🤡 did ur little sister make it": {
+        "polite": "Thanks for sharing your drawing.",
+        "friendly": "Ooh, how long did this take you? I like the colours!",
+        "funny": "Okay Picasso, teach me your ways 🎨",
+        "their_view": "If I got this, I'd think my drawing is bad and people are making fun of it. I might stop drawing.",
+    },
+}
+
+
+def demo_tones(message):
+    # Gives back a COPY of the saved tones, or None if I don't have them for this message
+    if message not in DEMO_TONES:
+        return None
+    return dict(DEMO_TONES[message])
+
+
 def demo_answer(message, received):
     # Gives back a COPY of the saved answer, or None if this message isn't one of my examples.
     if message not in DEMO_ANSWERS:

@@ -464,6 +464,59 @@ footer { visibility: hidden; }
 .meter-ends { display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px; opacity: 0.6; }
 
 
+/* Helplines are links (they open the dialer), but should look like normal rows */
+a.helpline { color: inherit !important; text-decoration: none !important; }
+
+
+/* =========================================================
+   8b. WEEKLY REPORT, QUIZ AND CALM-DOWN CIRCLE
+   ========================================================= */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 12px; }
+.tile {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 12px 8px;
+  text-align: center;
+  animation: pop 0.4s ease both;
+}
+.tile-emoji { font-size: 24px; }
+.tile-number { font-family: 'Fredoka', sans-serif; font-size: 30px; font-weight: 700; color: #FFC48C; line-height: 1.2; }
+.tile-label { font-size: 13px; opacity: 0.8; line-height: 1.3; }
+
+.quiz-card { max-width: 100%; text-align: center; padding: 22px 18px; margin: 12px 0 16px; }
+.quiz-card .chat-text { font-size: 20px; }
+
+/* The breathing circle: grows for 4 seconds (in), stays 2 (hold), shrinks for 4 (out). 3 times = 30 seconds. */
+.calm { text-align: center; padding: 10px 0 4px; }
+.calm-circle {
+  width: 150px;
+  height: 150px;
+  margin: 10px auto 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFE2B8 0%, #F2A65A 55%, rgba(242, 166, 90, 0.2) 100%);
+  box-shadow: 0 0 40px rgba(242, 166, 90, 0.6);
+  animation: breathe 10s ease-in-out 3 both;
+}
+@keyframes breathe {
+  0%   { transform: scale(0.55); }
+  40%  { transform: scale(1); }
+  60%  { transform: scale(1); }
+  100% { transform: scale(0.55); }
+}
+.calm-words { position: relative; height: 30px; font-family: 'Fredoka', sans-serif; font-size: 22px; }
+.calm-words span { position: absolute; left: 0; right: 0; opacity: 0; }
+.calm-in   { animation: word-in 10s linear 3; }
+.calm-hold { animation: word-hold 10s linear 3; }
+.calm-out  { animation: word-out 10s linear 3; }
+@keyframes word-in   { 0%, 38% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes word-hold { 0%, 39% { opacity: 0; } 40%, 58% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes word-out  { 0%, 59% { opacity: 0; } 60%, 98% { opacity: 1; } 100% { opacity: 0; } }
+/* The "Feeling calmer?" message appears after 30 seconds */
+.calm-done { margin-top: 14px; font-weight: 700; opacity: 0; animation: show-late 1s ease 30s forwards; }
+@keyframes show-late { to { opacity: 1; } }
+
+
 /* =========================================================
    9. PHONES (narrow screens)
    ========================================================= */
@@ -534,4 +587,6 @@ footer { visibility: hidden; }
   .card-title { font-size: 19px; }
   .card-text { font-size: 16px; }
   .chat { max-width: 90%; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  [data-testid="stTabs"] [role="tab"] p { font-size: 11px; }
 }

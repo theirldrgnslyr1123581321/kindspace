@@ -106,6 +106,10 @@
 .bubble-theirs .chat-who, .bubble-theirs .chat-text { color: #1E2A44; }
 .bubble-mine .chat-who, .bubble-mine .chat-text { color: #1A1206; }
 
+/* Weekly report tiles */
+.tile { background: rgba(255, 255, 255, 0.8); border-color: rgba(30, 42, 68, 0.12); }
+.tile-number { color: #B5541A; }
+
 /* Game meters */
 .meters { background: rgba(255, 255, 255, 0.7); border-color: rgba(30, 42, 68, 0.12); }
 .meter-bar { background: #E8DFD1; }

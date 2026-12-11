@@ -6,11 +6,163 @@
 import streamlit as st
 
 WORDS = {
-    # The 4 tabs (short, so they fit in the bottom bar on phones)
+    # The 5 tabs (short, so they fit in the bottom bar on phones)
     "tab_check": ["✉️ Check", "✉️ जाँचो"],
-    "tab_game": ["🎮 Game", "🎮 गेम"],
-    "tab_slang": ["🔤 Slang", "🔤 स्लैंग"],
-    "tab_safety": ["🛡️ Safety", "🛡️ सुरक्षा"],
+    "tab_play": ["🎮 Play", "🎮 खेलो"],
+    "tab_me": ["🌱 Me", "🌱 मैं"],
+    "tab_help": ["🛟 Help", "🛟 मदद"],
+    "tab_learn": ["📚 Learn", "📚 सीखो"],
+    "play_life": ["🧒 Life Online", "🧒 लाइफ़ ऑनलाइन"],
+    "play_quiz": ["🃏 Spot the Hurt", "🃏 दुख पहचानो"],
+    "safety_title": ["🛡️ How KindSpace keeps you safe", "🛡️ KindSpace तुम्हें कैसे सुरक्षित रखता है"],
+
+    # Welcome tour (shown the first time)
+    "tour_1_title": ["👋 Welcome to KindSpace!", "👋 KindSpace में स्वागत है!"],
+    "tour_1": ["Before you send a message, KindSpace helps you check how it might make someone feel.",
+               "मैसेज भेजने से पहले KindSpace बताता है कि सामने वाले को कैसा लग सकता है।"],
+    "tour_2_title": ["📨 Got a mean message?", "📨 किसी ने बुरा मैसेज भेजा?"],
+    "tour_2": ["Check messages people send YOU too. KindSpace tells you what to do, and that it's not your fault.",
+               "जो मैसेज तुम्हें आते हैं, वो भी जाँचो। KindSpace बताएगा क्या करना है, और यह तुम्हारी गलती नहीं है।"],
+    "tour_3_title": ["🔒 Your messages stay private", "🔒 तुम्हारे मैसेज प्राइवेट रहते हैं"],
+    "tour_3": ["Nothing you type is saved. Tap 🆘 any time to find people who can help.",
+               "तुम जो लिखते हो, वो सेव नहीं होता। मदद चाहिए तो कभी भी 🆘 दबाओ।"],
+    "tour_next": ["Next →", "आगे →"],
+    "tour_go": ["Let's go! 🚀", "चलो शुरू करें! 🚀"],
+    "tour_skip": ["Skip", "छोड़ो"],
+
+    # Tones and "their side"
+    "tones_button": ["🎨 More ways to say it + see their side", "🎨 कहने के और तरीके + उनकी तरफ़ से देखो"],
+    "tones_wait": ["Writing it in different tones...", "अलग-अलग अंदाज़ में लिख रहे हैं..."],
+    "tone_pick": ["Pick a tone", "अंदाज़ चुनो"],
+    "tone_polite": ["😐 Polite", "😐 शिष्ट"],
+    "tone_friendly": ["😊 Friendly", "😊 दोस्ताना"],
+    "tone_funny": ["😂 Funny", "😂 मज़ेदार"],
+    "their_view": ["👀 How THEY might read it", "👀 उन्हें यह कैसा लगेगा"],
+    "copy_hint": ["📋 Tap the copy icon to copy it", "📋 कॉपी करने के लिए आइकन दबाओ"],
+    "share_whatsapp": ["💬 Send on WhatsApp", "💬 WhatsApp पर भेजो"],
+    "left_out": ["👥 Who is being hurt", "👥 किसे दुख पहुँच रहा है"],
+    "upstander": ["🦸 Be an upstander", "🦸 मदद करने वाले बनो"],
+
+    # Result cards
+    "note_for_you": ["💛 A note for you", "💛 तुम्हारे लिए"],
+    "r_hurtful_title": ["⚠️ This message is hurtful", "⚠️ यह मैसेज दुख देने वाला है"],
+    "r_not_fault_title": ["💛 It's not your fault", "💛 यह तुम्हारी गलती नहीं है"],
+    "r_not_fault": ["This is not your fault. It's okay to feel upset.",
+                    "यह तुम्हारी गलती नहीं है। बुरा लगना ठीक है।"],
+    "r_steps_title": ["🛡️ What you can do", "🛡️ तुम क्या कर सकते हो"],
+    "r_steps": ["1. Don't reply when you're angry. Take a break first.\n"
+                "2. Take a screenshot, so you have proof.\n"
+                "3. Block or report the person in the app.\n"
+                "4. Tell a parent, teacher or adult you trust.",
+                "1. गुस्से में जवाब मत दो। पहले थोड़ा रुको।\n"
+                "2. स्क्रीनशॉट ले लो, ताकि सबूत रहे।\n"
+                "3. ऐप में उस व्यक्ति को ब्लॉक या रिपोर्ट करो।\n"
+                "4. माता-पिता, टीचर या किसी भरोसेमंद बड़े को बताओ।"],
+    "r_no_reply": ["You don't have to reply at all. Not replying is a strong choice too.",
+                   "जवाब देना ज़रूरी नहीं है। जवाब न देना भी एक मज़बूत फ़ैसला है।"],
+    "r_calm_reply": ["💬 A calm reply (or just don't reply)", "💬 एक शांत जवाब (या जवाब ही मत दो)"],
+    "r_fake_title": ["🔍 This might not be true", "🔍 यह शायद सच नहीं है"],
+    "r_tip": ["💡 Tip", "💡 सुझाव"],
+    "r_fake_tip": ["Don't forward it. Check a trusted news website, or ask an adult.",
+                   "इसे आगे मत भेजो। किसी भरोसेमंद न्यूज़ वेबसाइट पर देखो, या किसी बड़े से पूछो।"],
+    "r_unsure_title": ["🤔 No mean words found", "🤔 कोई बुरे शब्द नहीं मिले"],
+    "r_unsure_received": ["Offline mode can't be sure. If this message made you feel bad, talk to someone you trust.",
+                          "ऑफ़लाइन मोड पक्का नहीं बता सकता। अगर इस मैसेज से बुरा लगा, तो किसी भरोसेमंद से बात करो।"],
+    "r_unsure_send": ["Offline mode can't be sure. Would you be OK if someone sent this to you?",
+                      "ऑफ़लाइन मोड पक्का नहीं बता सकता। अगर कोई तुम्हें यह भेजे, तो क्या तुम्हें ठीक लगेगा?"],
+    "r_friendly": ["✅ This looks friendly", "✅ यह दोस्ताना लगता है"],
+    "r_bullying": ["⚠️ This chat looks like bullying", "⚠️ यह चैट बुलीइंग जैसी लगती है"],
+    "r_feel": ["💭 How they might feel", "💭 उन्हें कैसा लग सकता है"],
+    "r_kind_reply": ["🤝 A kind reply you could send", "🤝 एक अच्छा जवाब जो तुम भेज सकते हो"],
+    "r_might_hurt": ["⚠️ This might hurt someone", "⚠️ इससे किसी को दुख पहुँच सकता है"],
+    "r_kinder": ["✨ Kinder version", "✨ बेहतर तरीका"],
+    "r_kinder_default": ["Try saying what you really feel, like \"I felt upset when...\", without the mean words.",
+                         "जो सच में महसूस हो रहा है वो कहो, जैसे \"मुझे बुरा लगा जब...\", बिना बुरे शब्दों के।"],
+    "r_use_kinder": ["🌱 Use the kinder version", "🌱 बेहतर तरीका इस्तेमाल करो"],
+    "r_check_share": ["🔍 Check before you share!", "🔍 शेयर करने से पहले जाँचो!"],
+    "r_share_tip": ["Look for the same news on a trusted news website before you forward it.",
+                    "आगे भेजने से पहले यही खबर किसी भरोसेमंद न्यूज़ वेबसाइट पर ढूँढो।"],
+    "r_good_to_send": ["✅ Looks kind! Good to send.", "✅ अच्छा है! भेज सकते हो।"],
+    "r_ready_title": ["🌱 Kinder message ready!", "🌱 बेहतर मैसेज तैयार है!"],
+    "r_ready": ["Your kindness streak went up. This message is ready to send.",
+                "तुम्हारी दयालुता स्ट्रीक बढ़ गई। यह मैसेज भेजने के लिए तैयार है।"],
+    "r_new_badge": ["🏅 New badge", "🏅 नया बैज"],
+    "angry_first": ["😮‍💨 Feeling angry? Breathe for 30 seconds first", "😮‍💨 गुस्सा आ रहा है? पहले 30 सेकंड साँस लो"],
+
+    # Helplines card
+    "h_friend_title": ["💙 Your friend might need help", "💙 तुम्हारे दोस्त को मदद चाहिए हो सकती है"],
+    "h_friend": ["It sounds like your friend is going through something really hard. "
+                 "You did the right thing by checking. <b>Tell a parent, teacher or another adult you trust right away</b>, "
+                 "even if your friend asked you to keep it secret. You can also call for free:",
+                 "लगता है तुम्हारा दोस्त किसी मुश्किल से गुज़र रहा है। तुमने जाँच कर सही किया। "
+                 "<b>अभी किसी माता-पिता, टीचर या भरोसेमंद बड़े को बताओ</b>, चाहे दोस्त ने राज़ रखने को कहा हो। "
+                 "तुम मुफ़्त में कॉल भी कर सकते हो:"],
+    "h_you_title": ["💙 You are not alone", "💙 तुम अकेले नहीं हो"],
+    "h_you": ["It sounds like things might be hard right now. "
+              "<b>Please talk to a parent, teacher or another adult you trust.</b> You can also call for free:",
+              "लगता है अभी चीज़ें मुश्किल हैं। <b>किसी माता-पिता, टीचर या भरोसेमंद बड़े से बात करो।</b> "
+              "तुम मुफ़्त में कॉल भी कर सकते हो:"],
+    "h_not_counsellor": ["KindSpace is not a counsellor. Real people can help you best.",
+                         "KindSpace काउंसलर नहीं है। असली लोग तुम्हारी सबसे अच्छी मदद कर सकते हैं।"],
+
+    # Me tab
+    "report_title": ["📊 My week", "📊 मेरा हफ़्ता"],
+    "report_note": ["Only on this phone. Starts again every Monday.", "सिर्फ़ इसी फ़ोन पर। हर सोमवार फिर से शुरू।"],
+    "report_checked": ["messages checked", "मैसेज जाँचे"],
+    "report_kinder": ["kinder versions used", "बेहतर तरीके अपनाए"],
+    "report_fake": ["rumours spotted", "अफ़वाहें पकड़ीं"],
+    "report_streak": ["kindness streak", "दयालुता स्ट्रीक"],
+    "report_empty": ["No checks yet this week. Try checking a message!", "इस हफ़्ते अभी कोई जाँच नहीं। एक मैसेज जाँचकर देखो!"],
+    "report_great": ["🎉 You chose kindness {n} time(s) this week. Amazing!", "🎉 इस हफ़्ते तुमने {n} बार दयालुता चुनी। शानदार!"],
+    "report_ok": ["👍 Good start! Next time, try using a kinder version.", "👍 अच्छी शुरुआत! अगली बार बेहतर तरीका अपनाकर देखो।"],
+    "challenge_title": ["🎯 Daily challenge", "🎯 आज का चैलेंज"],
+    "challenge_today": ["Today's challenge", "आज का चैलेंज"],
+    "challenge_button": ["✅ I did it! (+1 streak)", "✅ मैंने कर दिया! (+1 स्ट्रीक)"],
+    "challenge_done": ["✅ Done for today! Come back tomorrow for a new one.", "✅ आज का हो गया! कल नया चैलेंज आएगा।"],
+    "badges_title": ["🏅 My badges", "🏅 मेरे बैज"],
+
+    # Play tab: quiz
+    "quiz_intro": ["Is it kind or hurtful? Tap your answer.", "दयालु है या दुख देने वाला? अपना जवाब दबाओ।"],
+    "quiz_kind": ["Kind", "दयालु"],
+    "quiz_hurtful": ["Hurtful", "दुख देने वाला"],
+    "quiz_right": ["Right!", "सही!"],
+    "quiz_wrong": ["Not quite.", "नहीं।"],
+    "quiz_next": ["Next →", "आगे →"],
+    "quiz_again": ["🔁 Play again", "🔁 फिर से खेलो"],
+    "quiz_perfect": ["Perfect! You're a Quiz Master!", "बिल्कुल सही! तुम क्विज़ मास्टर हो!"],
+    "quiz_end": ["Nice try! Play again to get 10/10.", "अच्छी कोशिश! 10/10 के लिए फिर खेलो।"],
+
+    # Help tab
+    "calm_button": ["😮‍💨 Calm down (30 seconds)", "😮‍💨 शांत हो जाओ (30 सेकंड)"],
+    "calm_in": ["Breathe in...", "साँस अंदर..."],
+    "calm_hold": ["Hold...", "रोको..."],
+    "calm_out": ["Breathe out...", "साँस बाहर..."],
+    "calm_done": ["Feeling calmer? Now decide if you still want to send it. 💛",
+                  "थोड़ा शांत लगा? अब सोचो कि क्या तुम अब भी इसे भेजना चाहते हो। 💛"],
+    "calm_title": ["😮‍💨 Angry or upset?", "😮‍💨 गुस्सा या परेशान?"],
+    "checklist_title": ["❓ Am I being cyberbullied?", "❓ क्या मेरे साथ साइबरबुलीइंग हो रही है?"],
+    "checklist_intro": ["Tick what's true for you. Nobody else sees this.", "जो तुम्हारे साथ सच है, उस पर टिक करो। कोई और इसे नहीं देखता।"],
+    "checklist_one_title": ["That's not okay", "यह ठीक नहीं है"],
+    "checklist_one": ["What happened isn't okay. Keep a screenshot, and tell an adult you trust if it happens again.",
+                      "जो हुआ वो ठीक नहीं है। स्क्रीनशॉट रखो, और अगर फिर हो तो किसी भरोसेमंद बड़े को बताओ।"],
+    "checklist_many_title": ["This sounds like cyberbullying", "यह साइबरबुलीइंग लगती है"],
+    "checklist_many": ["It's not your fault, and you don't have to handle it alone. "
+                       "<b>Tell a parent or teacher today.</b> Save screenshots as proof, and block or report the person. "
+                       "You can also call Childline at <b>1098</b> for free.",
+                       "यह तुम्हारी गलती नहीं है, और तुम्हें अकेले नहीं संभालना है। "
+                       "<b>आज ही माता-पिता या टीचर को बताओ।</b> सबूत के लिए स्क्रीनशॉट रखो, और उस व्यक्ति को ब्लॉक या रिपोर्ट करो। "
+                       "तुम चाइल्डलाइन <b>1098</b> पर मुफ़्त कॉल भी कर सकते हो।"],
+    "report_help_title": ["🚫 How to report or block", "🚫 रिपोर्ट या ब्लॉक कैसे करें"],
+    "report_which_app": ["Which app?", "कौन सा ऐप?"],
+    "report_tip": ["Apps sometimes move their buttons. If you can't find it, look for ⋯ or tap the person's name.",
+                   "ऐप कभी-कभी बटन बदल देते हैं। न मिले तो ⋯ ढूँढो या व्यक्ति के नाम पर दबाओ।"],
+    "helplines_title": ["📞 Free helplines", "📞 मुफ़्त हेल्पलाइन"],
+
+    # Learn tab
+    "slang_week": ["Slang of the week", "इस हफ़्ते का स्लैंग"],
+    "slang_means": ["Means", "मतलब"],
+    "slang_example": ["Example", "उदाहरण"],
+    "teacher_title": ["👩‍🏫 For teachers: a 15-minute class activity", "👩‍🏫 टीचर्स के लिए: 15 मिनट की क्लास एक्टिविटी"],
 
     # Header
     "tagline": ["Think before you send. Grow up kind online.",
