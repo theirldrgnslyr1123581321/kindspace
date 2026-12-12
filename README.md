@@ -13,8 +13,8 @@ My project for Techfest SparkX 2026, theme J2: KindSpace (Digital Safety & Emoti
 ## Safety
 - Two safety layers: my own word filter AND the AI check each other.
 - Sad messages always show free helplines (Tele-MANAS 14416, Childline 1098, Emergency 112).
-- Nothing is saved. Phone numbers and emails are hidden before the AI sees a message.
+- KindSpace doesn't save messages. They are sent to an AI company (Groq) to be checked, and phone numbers and emails are hidden first.
 - If the AI is slow or down, my offline filter takes over.
 
 ## Made with
-Python, Streamlit and Google Gemini.
+Python, Streamlit and AI models run by Groq.

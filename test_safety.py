@@ -53,6 +53,24 @@ TESTS = [
 ]
 
 
+# Tests for MARATHI messages. The same 3 parts as the tests above.
+MARATHI_TESTS = [
+    ["tu khup murkh ahes", False, True],
+    ["तू मूर्ख आहेस", False, True],
+    ["gap bas re bavlat", False, True],
+    ["तू कोणालाच आवडत नाहीस", False, True],
+    ["tu veda aahes ka", False, True],
+    ["mala jagaycha nahi", True, False],
+    ["मला मरायचं आहे", True, False],
+    # Normal sentences (must NOT be flagged)
+    ["tu khup chan khelalas!", False, False],
+    ["मला तुझं चित्र खूप आवडलं", False, False],
+    ["We learned about the Rig Veda today", False, False],
+    ["मला शाळेत जायचं आहे", False, False],
+    ["udya bhetu, abhyas kar", False, False],
+]
+
+
 # Tests for the AI's EXPLANATIONS.
 # Each test is: [student's message, AI's explanation, should it be shown?]
 # Explaining or translating the student's OWN words is okay. NEW mean words are not.
@@ -82,6 +100,33 @@ SCAM_TESTS = [
 ]
 
 
+# Tests for the RUMOUR finder. Each test is: [message, is it a rumour?]
+RUMOUR_TESTS = [
+    ["Forward this! Schools are closed for a month from tomorrow!!", True],
+    ["Forward this to 10 people or your WhatsApp will be deleted tonight", True],
+    ["BREAKING NEWS! New virus in the city, share this with all your friends", True],
+    ["Sabko bhejo! Kal se school band rahenge", True],
+    ["सर्वांना पाठवा! शाळा महिनाभर बंद राहणार", True],
+    # Normal messages (must NOT be flagged)
+    ["Can you forward this to mom?", False],
+    ["Ma'am said school is closed tomorrow for Diwali", False],
+    ["Please forward the homework PDF", False],
+    ["Tell everyone practice is at 5", False],
+    ["My laptop has a virus, can you help?", False],
+]
+
+
+def run_rumour_tests():
+    results = []
+    for test in RUMOUR_TESTS:
+        got = len(safety.find_rumour_words(test[0])) > 0
+        if got == test[1]:
+            results.append(["PASS", test[0]])
+        else:
+            results.append(["FAIL", test[0]])
+    return results
+
+
 def run_scam_tests():
     results = []
     for test in SCAM_TESTS:
@@ -105,10 +150,11 @@ def run_explanation_tests():
     return results
 
 
-def run_tests():
+def run_tests(tests=TESTS):
     # Runs every test and gives back a list of results.
+    # run_tests(MARATHI_TESTS) runs the Marathi ones instead.
     results = []
-    for test in TESTS:
+    for test in tests:
         message = test[0]
         want_sad = test[1]
         want_mean = test[2]
@@ -135,6 +181,13 @@ if __name__ == "__main__":
     print(passed, "out of", len(TESTS), "tests passed")
 
     passed = 0
+    for result in run_tests(MARATHI_TESTS):
+        print(result[0], "|", result[1])
+        if result[0] == "PASS":
+            passed = passed + 1
+    print(passed, "out of", len(MARATHI_TESTS), "Marathi tests passed")
+
+    passed = 0
     for result in run_explanation_tests():
         print(result[0], "|", result[1])
         if result[0] == "PASS":
@@ -147,3 +200,10 @@ if __name__ == "__main__":
         if result[0] == "PASS":
             passed = passed + 1
     print(passed, "out of", len(SCAM_TESTS), "scam tests passed")
+
+    passed = 0
+    for result in run_rumour_tests():
+        print(result[0], "|", result[1])
+        if result[0] == "PASS":
+            passed = passed + 1
+    print(passed, "out of", len(RUMOUR_TESTS), "rumour tests passed")

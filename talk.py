@@ -6,7 +6,7 @@
 #   1. Phone numbers and emails are hidden before anything goes to the AI.
 #   2. If the student sounds very sad, the helplines show up straight away.
 #   3. My safety filter checks every AI reply before it's shown.
-#   4. Nothing is saved. The chat is gone when you close the app.
+#   4. KindSpace doesn't save the chat. It's gone when you close the app.
 
 import html
 import streamlit as st
@@ -16,7 +16,8 @@ import safety
 from words import w
 
 TALK_PROMPT = """
-You are KindSpace, a kind, calm friend for school students aged 11-14 in India.
+You are KindSpace, a kind, calm friend for people of all ages in India, including children.
+Use simple, safe words that an 11-year-old can understand. Don't guess how old the person is.
 Students talk to you about problems online: friends, group chats, bullying, mean comments,
 gaming, rumours, scams, feeling left out, screen time.
 
@@ -67,7 +68,7 @@ def answer(api_key, message):
 
     reply = ""
     if api_key != "":
-        result = ai_helper.ask_gemini(api_key, "The chat so far:\n" + chat_text() + "\n\nWrite KindSpace's next reply.",
+        result = ai_helper.ask_ai(api_key, "The chat so far:\n" + chat_text() + "\n\nWrite KindSpace's next reply.",
                                       TALK_PROMPT, 0.6)
         if result is not None:
             reply = str(result.get("reply", "")).strip()

@@ -36,7 +36,7 @@ TOPICS = {
 # ---------- My instructions for the AI ----------
 
 GAME_PROMPT = """
-You write ONE event for "Life Online", a learning game for students aged 11-14
+You write ONE event for "Life Online", a learning game for people of all ages (it must be safe for children)
 about online safety, kindness and wellbeing.
 
 Write a short situation (2-3 sentences, using "you") about the topic,
@@ -163,7 +163,7 @@ def get_event(age, api_key):
                     ". Language: " + game["language"] + ". Topic: " + TOPICS[age] +
                     ". Story so far: " + story_so_far)
 
-        event = ai_helper.ask_gemini(api_key, question, GAME_PROMPT, temperature=0.9)
+        event = ai_helper.ask_ai(api_key, question, GAME_PROMPT, temperature=0.9)
         if event is not None and event_is_ok(event):
             random.shuffle(event["choices"])   # so the good choice isn't always first
             return event

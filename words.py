@@ -36,8 +36,8 @@ WORDS = {
     "tour_2": ["Check messages people send YOU too. KindSpace tells you what to do, and that it's not your fault.",
                "जो मैसेज तुम्हें आते हैं, वो भी जाँचो। KindSpace बताएगा क्या करना है, और यह तुम्हारी गलती नहीं है।"],
     "tour_3_title": ["🔒 Your messages stay private", "🔒 तुम्हारे मैसेज प्राइवेट रहते हैं"],
-    "tour_3": ["Nothing you type is saved. Tap 🆘 any time to find people who can help.",
-               "तुम जो लिखते हो, वो सेव नहीं होता। मदद चाहिए तो कभी भी 🆘 दबाओ।"],
+    "tour_3": ["An AI (from a company called Groq) reads your message. KindSpace doesn't save it, but never type passwords or your address. Tap 🆘 any time to find people who can help.",
+               "Groq कंपनी का AI तुम्हारा मैसेज पढ़ता है। KindSpace उसे सेव नहीं करता, पर पासवर्ड या पता कभी मत लिखो। मदद चाहिए तो कभी भी 🆘 दबाओ।"],
     "tour_next": ["Next →", "आगे →"],
     "tour_go": ["Let's go! 🚀", "चलो शुरू करें! 🚀"],
     "tour_skip": ["Skip", "छोड़ो"],
@@ -175,8 +175,8 @@ WORDS = {
     "talk_send": ["Send 💬", "भेजो 💬"],
     "talk_thinking": ["KindSpace is thinking...", "KindSpace सोच रहा है..."],
     "talk_clear": ["🗑️ Start a new chat", "🗑️ नई बातचीत शुरू करो"],
-    "talk_privacy": ["🛡️ This chat is not saved. Phone numbers and emails are hidden before the AI sees them.",
-                     "🛡️ यह बातचीत सेव नहीं होती। फ़ोन नंबर और ईमेल AI से पहले छुपा दिए जाते हैं।"],
+    "talk_privacy": ["🛡️ KindSpace doesn't save this chat. It's sent to an AI company (Groq) to answer you. Phone numbers and emails are hidden first.",
+                     "🛡️ KindSpace यह बातचीत सेव नहीं करता। जवाब के लिए यह AI कंपनी (Groq) को भेजी जाती है। फ़ोन नंबर और ईमेल पहले छुपा दिए जाते हैं।"],
     "talk_offline": ["I can't reach the AI right now. Please talk to a parent, teacher or friend you trust. You can also look at the steps in this Help tab.",
                      "अभी AI से बात नहीं हो पा रही। किसी भरोसेमंद बड़े, टीचर या दोस्त से बात करो। इस Help टैब के स्टेप्स भी देखो।"],
     "talk_hidden": ["Sorry, I couldn't write a good answer to that. Could you say it another way?",
@@ -273,7 +273,7 @@ WORDS = {
     "badge_layers": ["🛡️ 2 safety layers", "🛡️ 2 सुरक्षा परतें"],
     "badge_lang": ["🗣️ English, Hindi & Marathi", "🗣️ English, हिंदी और मराठी"],
     "badge_shots": ["📸 Reads screenshots", "📸 स्क्रीनशॉट पढ़ता है"],
-    "badge_saved": ["🔒 Nothing saved", "🔒 कुछ भी सेव नहीं होता"],
+    "badge_saved": ["🔒 KindSpace doesn't save messages", "🔒 KindSpace मैसेज सेव नहीं करता"],
 
     # Check tab
     "mode_question": ["What do you want to check?", "क्या जाँचना है?"],
@@ -327,8 +327,8 @@ WORDS = {
     "streak": ["Kindness streak", "दयालुता स्ट्रीक"],
     "my_badges": ["🏅 My badges", "🏅 मेरे बैज"],
     "reset": ["↺ Reset my streak", "↺ स्ट्रीक फिर से शुरू करो"],
-    "nothing_saved": ["🛡️ Nothing you type is saved. Your streak and settings are saved only on this device.",
-                      "🛡️ तुम जो लिखते हो, वो सेव नहीं होता। स्ट्रीक और सेटिंग्स सिर्फ़ इसी फ़ोन पर रहती हैं।"],
+    "nothing_saved": ["🛡️ KindSpace doesn't save your messages. They're sent to an AI company (Groq) to be checked. Your streak and settings stay on this device.",
+                      "🛡️ KindSpace तुम्हारे मैसेज सेव नहीं करता। जाँचने के लिए वे AI कंपनी (Groq) को भेजे जाते हैं। स्ट्रीक और सेटिंग्स सिर्फ़ इसी फ़ोन पर रहती हैं।"],
 }
 
 

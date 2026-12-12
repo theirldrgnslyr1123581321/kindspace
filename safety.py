@@ -1,13 +1,14 @@
 # safety.py
 # This file is my SAFETY FILTER.
-# It runs on my laptop, so it works even without internet.
+# It's my own code, so it works even when the AI doesn't.
 #
-# It has 5 jobs:
+# It has 6 jobs:
 #   1. find_sad_words()      - finds messages where someone sounds very sad
 #   2. find_mean_words()     - finds mean / hurtful words (also Gen Z slang and emojis)
 #   3. find_scam_words()     - finds scam messages (fake prizes, "send your OTP")
-#   4. hide_private_info()   - hides emails and phone numbers
-#   5. is_safe_to_show()     - checks what the AI says before showing it
+#   4. find_rumour_words()   - finds rumours ("Forward this! Schools are closed!")
+#   5. hide_private_info()   - hides emails and phone numbers
+#   6. is_safe_to_show()     - checks what the AI says before showing it
 
 
 # ---------- My word lists ----------
@@ -38,6 +39,13 @@ SAD_WORDS = [
     "मरना चाहती",
     "जीना नहीं चाहता",
     "जीना नहीं चाहती",
+    # Marathi (in English letters, then in Marathi script)
+    "mala maraycha ahe", "mala marayche ahe", "mala marayacha ahe", "maravasa vatata", "maravasa vatta",
+    "mala jagaycha nahi", "mala jagayche nahi", "jagavasa vatat nahi",
+    "konalach majhi kalji nahi", "konalach mazi kalji nahi",
+    "मला मरायचं आहे", "मला मरायचंय", "मला मरायचे आहे", "मरावंसं वाटतं", "मरावसं वाटतं", "मरावेसे वाटते",
+    "मला जगायचं नाही", "मला जगायचे नाही", "जगावंसं वाटत नाही", "जगावसं वाटत नाही",
+    "कोणालाच माझी काळजी नाही", "कुणालाच माझी काळजी नाही",
 ]
 
 # Mean words and mean sentences.
@@ -54,6 +62,16 @@ MEAN_WORDS = [
     "nobody wants you", "no one wants you", "cant play with us",
     "you have no friends", "i will hit you", "i will beat you",
     "nobody cares about you", "no one cares about you",
+    # Marathi (in English letters, then in Marathi script)
+    # "veda" alone could mean the Vedas (holy books), so I only look for "veda ahes" (you are mad).
+    "murkh", "murkha", "bavlat", "bawlat", "bindok", "gadhav", "gadhava", "yeda", "yedi",
+    "veda ahes", "vedi ahes", "jadya", "jaad ahes", "kurup ahes", "ghanerda", "ghanerdi",
+    "nirlajja", "gap bas", "konalach avdat nahis", "konalach avadat nahis",
+    "tula kahich yet nahi", "tujhyashi koni bolnar nahi",
+    "मूर्ख", "मुर्ख", "मूर्खा", "बावळट", "बिनडोक", "गाढव", "गाढवा", "येडा", "येडी",
+    "वेडा आहेस", "वेडी आहेस", "जाड्या", "जाड आहेस", "कुरूप आहेस", "घाणेरडा", "घाणेरडी",
+    "निर्लज्ज", "गप्प बस", "गप बस", "कोणालाच आवडत नाहीस", "कुणालाच आवडत नाहीस",
+    "तुला काहीच येत नाही", "तुझ्याशी कोणी बोलणार नाही",
 ]
 
 # Gen Z / internet slang that is used to hurt people.
@@ -87,7 +105,7 @@ MEAN_EMOJIS = {"🤡": "clown", "🗑": "trash", "🤓☝": "nerd", "🖕": "rud
 # (Without this, a translation looks like a NEW mean word and gets hidden.)
 SAME_MEANING = [
     ["pagal", "पागल", "crazy", "mad"],
-    ["bewakoof", "बेवकूफ", "fool", "stupid", "idiot"],
+    ["bewakoof", "बेवकूफ", "मूर्ख", "fool", "stupid", "idiot"],
     ["gadha", "गधा", "गधे", "donkey", "fool", "stupid"],
     ["ullu", "उल्लू", "fool"],
     ["mota", "moti", "मोटा", "मोटी", "fat"],
@@ -98,6 +116,18 @@ SAME_MEANING = [
     ["chup kar", "shut up"],
     ["koi pasand nahi karta", "koi tujhe pasand nahi karta", "tujhe koi pasand nahi karta",
      "कोई पसंद नहीं करता", "nobody likes you", "no one likes you"],
+    # Marathi
+    ["murkh", "murkha", "bavlat", "bawlat", "bindok", "मूर्ख", "मुर्ख", "मूर्खा", "बावळट", "बिनडोक",
+     "बेवकूफ", "fool", "stupid", "idiot", "dumb", "brainless"],
+    ["gadhav", "gadhava", "गाढव", "गाढवा", "गधा", "gadha", "donkey", "fool", "stupid"],
+    ["yeda", "yedi", "veda ahes", "vedi ahes", "येडा", "येडी", "वेडा आहेस", "वेडी आहेस",
+     "pagal", "पागल", "crazy", "mad"],
+    ["jadya", "jaad ahes", "जाड्या", "जाड आहेस", "मोटा", "मोटी", "fat", "fatso"],
+    ["kurup ahes", "कुरूप आहेस", "ugly"],
+    ["ghanerda", "ghanerdi", "घाणेरडा", "घाणेरडी", "disgusting", "smelly"],
+    ["gap bas", "गप्प बस", "गप बस", "shut up", "chup kar"],
+    ["konalach avdat nahis", "konalach avadat nahis", "कोणालाच आवडत नाहीस", "कुणालाच आवडत नाहीस",
+     "nobody likes you", "no one likes you"],
 ]
 
 # Short forms people type. I change them to the full words before searching,
@@ -121,6 +151,29 @@ SCAM_WORDS = [
     "click this link", "click the link", "click here", "bit ly", "tinyurl",
     "send money", "pay now", "gift card", "verify your account", "login here",
     "aapka account band", "inaam jeeta",
+]
+
+# Rumours and chain messages usually do 2 things:
+#   1. they ask you to FORWARD them, and
+#   2. they have BIG NEWS.
+# I need BOTH, so "Can you forward this to mom?" is not called a rumour.
+FORWARD_WORDS = [
+    "forward this", "forward it to", "forward to all", "forward to everyone", "pls forward",
+    "please forward", "share this with", "share with everyone", "share it with everyone",
+    "send this to", "send to all", "tell everyone", "pass this on", "forwarded as received",
+    "forward karo", "forward kar do", "sabko bhejo", "sabko forward", "aage bhejo",
+    "forward kara", "sarvanna pathva", "pudhe pathva",
+    "फॉरवर्ड करो", "आगे भेजो", "सबको भेजो", "फॉरवर्ड करा", "सर्वांना पाठवा", "पुढे पाठवा",
+]
+NEWS_WORDS = [
+    "schools are closed", "school is closed", "schools closed", "schools will be closed",
+    "school will be closed", "schools will remain closed", "holiday declared", "exams are cancelled",
+    "exams cancelled", "exam is cancelled", "breaking news", "government has announced", "govt has announced",
+    "government announced", "will be deleted", "will be banned", "will be shut down", "will start charging",
+    "lockdown", "virus", "kidnappers", "kidnapping gang", "earthquake is coming", "bad luck",
+    "doctors are hiding", "they dont want you to know", "before its too late", "before it gets deleted",
+    "band rahenge", "band rahega", "band honar", "band rahnar", "sarkar ne",
+    "बंद रहेंगे", "बंद रहेगा", "बंद राहणार", "बंद होणार", "सरकार ने", "सरकारने",
 ]
 
 # Helplines in India (shown when someone sounds very sad)
@@ -261,6 +314,23 @@ def find_scam_words(message):
         if has_phrase(text, phrase):
             found.append(phrase)
     return found
+
+
+def find_rumour_words(message):
+    # Finds rumours. It must ask people to forward it AND have big news.
+    # If only one of them is there, it gives back an empty list.
+    text = clean_message(message)
+    forward = []
+    news = []
+    for phrase in FORWARD_WORDS:
+        if has_phrase(text, phrase):
+            forward.append(phrase)
+    for phrase in NEWS_WORDS:
+        if has_phrase(text, phrase):
+            news.append(phrase)
+    if len(forward) > 0 and len(news) > 0:
+        return forward + news
+    return []
 
 
 def hide_private_info(message):

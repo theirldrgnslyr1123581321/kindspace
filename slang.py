@@ -76,7 +76,7 @@ LEVEL_KIND = {"Usually harmless": "kind", "Can be hurtful": "info",
 
 SLANG_PROMPT = """
 You explain internet slang to PARENTS and TEACHERS in India.
-The user gives one slang word, phrase or emoji used by kids aged 10-16.
+The user gives one slang word, phrase or emoji used by young people online.
 
 Answer in JSON like this:
 {
@@ -159,7 +159,7 @@ def slang_tab(api_key):
             st.info("This word isn't in my dictionary yet, and the AI isn't connected.")
             return
         with st.spinner("Looking it up..."):
-            answer = ai_helper.ask_gemini(api_key, word, SLANG_PROMPT)
+            answer = ai_helper.ask_ai(api_key, word, SLANG_PROMPT)
         if answer is None:
             return
 
