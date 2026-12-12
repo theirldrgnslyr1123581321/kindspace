@@ -575,6 +575,14 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
 }
 .pledge-row { padding: 6px 0; font-size: 16px; }
 
+/* 🌍 The impact counter under the top bar */
+.impact {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.85;
+  margin: -4px 0 8px 0;
+}
+
 
 /* =========================================================
    9. PHONES (narrow screens)

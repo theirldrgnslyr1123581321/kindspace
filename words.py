@@ -165,6 +165,42 @@ WORDS = {
     "cert_bad_name": ["Please type your real name.", "अपना असली नाम लिखो।"],
     "cert_download": ["⬇️ Download my certificate", "⬇️ मेरा सर्टिफ़िकेट डाउनलोड करो"],
 
+    # 💬 Talk it out (talk.py)
+    "talk_title": ["💬 Talk it out", "💬 बात करो"],
+    "talk_intro": ["Something online bothering you? Tell KindSpace. It listens and gives ideas.",
+                   "ऑनलाइन कुछ परेशान कर रहा है? KindSpace को बताओ। वो सुनेगा और आइडिया देगा।"],
+    "talk_try": ["Try asking:", "ऐसे पूछो:"],
+    "talk_box": ["Your message", "तुम्हारा मैसेज"],
+    "talk_placeholder": ["Type what happened...", "क्या हुआ, लिखो..."],
+    "talk_send": ["Send 💬", "भेजो 💬"],
+    "talk_thinking": ["KindSpace is thinking...", "KindSpace सोच रहा है..."],
+    "talk_clear": ["🗑️ Start a new chat", "🗑️ नई बातचीत शुरू करो"],
+    "talk_privacy": ["🛡️ This chat is not saved. Phone numbers and emails are hidden before the AI sees them.",
+                     "🛡️ यह बातचीत सेव नहीं होती। फ़ोन नंबर और ईमेल AI से पहले छुपा दिए जाते हैं।"],
+    "talk_offline": ["I can't reach the AI right now. Please talk to a parent, teacher or friend you trust. You can also look at the steps in this Help tab.",
+                     "अभी AI से बात नहीं हो पा रही। किसी भरोसेमंद बड़े, टीचर या दोस्त से बात करो। इस Help टैब के स्टेप्स भी देखो।"],
+    "talk_hidden": ["Sorry, I couldn't write a good answer to that. Could you say it another way?",
+                    "माफ़ करना, मैं इसका अच्छा जवाब नहीं लिख पाया। क्या तुम इसे दूसरे तरीके से कह सकते हो?"],
+
+    # 🌍 Impact counter + 👍👎
+    "impact_checked": ["messages checked", "मैसेज चेक हुए"],
+    "impact_kinder": ["made kinder", "दयालु बनाए गए"],
+    "impact_helpful": ["found it helpful", "को मददगार लगा"],
+    "helpful_question": ["Was this helpful?", "क्या यह मददगार था?"],
+    "helpful_thanks": ["Thanks! This helps me make KindSpace better. 💛",
+                       "धन्यवाद! इससे KindSpace और बेहतर बनेगा। 💛"],
+
+    # 📊 Share my week, 👨‍👩‍👧 parent guide, 🔠 text size, 🎬 judge demo
+    "week_share": ["📊 Share my kindness week", "📊 मेरा दयालुता हफ़्ता शेयर करो"],
+    "week_download": ["⬇️ Download picture", "⬇️ तस्वीर डाउनलोड करो"],
+    "parent_title": ["👨‍👩‍👧 Guide for parents", "👨‍👩‍👧 माता-पिता के लिए गाइड"],
+    "text_size": ["Text size", "अक्षरों का आकार"],
+    "text_normal": ["Normal", "सामान्य"],
+    "text_big": ["Big", "बड़ा"],
+    "judge_start": ["🎬 Play judge demo", "🎬 जज डेमो चलाओ"],
+    "judge_next": ["⏭️ Next", "⏭️ अगला"],
+    "judge_stop": ["⏹️ Stop demo", "⏹️ डेमो रोको"],
+
     # Play tab: quiz
     "quiz_intro": ["Is it kind or hurtful? Tap your answer.", "दयालु है या दुख देने वाला? अपना जवाब दबाओ।"],
     "quiz_kind": ["Kind", "दयालु"],

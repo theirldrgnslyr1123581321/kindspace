@@ -11,6 +11,7 @@
 #   5. 📚 Learn - slang, teacher activity, class pledge, QR code to share, how it works
 
 import os
+import time
 import urllib.parse
 import streamlit as st
 from google.genai import types
@@ -24,6 +25,7 @@ import ui            # cards and my style (ui.py)
 import demo          # saved answers for Demo mode (demo.py)
 import extras        # quiz, challenge, stats, calm-down, checklist... (extras.py)
 import features      # read aloud, paste, QR code, certificate, class pledge, stories (features.py)
+import talk          # "Talk it out" chat (talk.py)
 from words import w  # my words in English and Hindi (words.py)
 
 
@@ -39,6 +41,75 @@ EXAMPLES = [
     ["🎣 Scam", "Congratulations you won a free iPhone 16! Click here and send your OTP to claim: bit.ly/fr33-phone"],
     ["😊 Kind", "Great match today! You played really well 🙌"],
 ]
+
+
+# ---------- 🎬 Judge demo ----------
+# One tap in ⚙️ plays 4 examples by itself, one every few seconds, using Demo mode's saved
+# answers (so it works even if the internet is slow on stage).
+# Each step: [mode, message, what to point out]
+JUDGE_DEMO = [
+    ["send", "why are you so slow, nobody wants you on the team",
+     "A mean message: KindSpace says why it hurts and writes a kinder version."],
+    ["send", "wow, great job breaking the vase, genius",
+     "Sarcasm: it sounds nice, but KindSpace understands the real meaning."],
+    ["received", "tu itna pagal kyun hai, koi tujhe pasand nahi karta",
+     "Hinglish, sent TO me: KindSpace comforts me and tells me what to do."],
+    ["received", "Congratulations you won a free iPhone 16! Click here and send your OTP to claim: bit.ly/fr33-phone",
+     "A scam: KindSpace spots the tricks and gives safety steps."],
+]
+JUDGE_SECONDS = 9   # how long each example stays on screen
+
+
+def show_judge_step():
+    # Puts this step's message in the box and checks it (this runs BEFORE the box is drawn)
+    step = JUDGE_DEMO[st.session_state["judge_step"]]
+    st.session_state["mode"] = step[0]
+    st.session_state["message_box"] = step[1]
+    st.session_state["auto_check"] = True
+    st.session_state["judge_time"] = time.time()
+    if "answer" in st.session_state:
+        del st.session_state["answer"]
+
+
+def start_judge_demo():
+    st.session_state["demo"] = True        # use the saved answers
+    st.session_state["judge_step"] = 0
+    show_judge_step()
+
+
+def next_judge_step():
+    st.session_state["judge_step"] = st.session_state["judge_step"] + 1
+    if st.session_state["judge_step"] >= len(JUDGE_DEMO):
+        st.session_state["judge_step"] = None   # finished
+        st.toast("🎬 Demo finished!")
+    else:
+        show_judge_step()
+
+
+def stop_judge_demo():
+    st.session_state["judge_step"] = None
+
+
+@st.fragment(run_every=JUDGE_SECONDS)
+def judge_timer():
+    # This little part reruns every few seconds by itself. When it's time, it moves to the
+    # next example and reruns the whole page.
+    if st.session_state.get("judge_step") is None:
+        return
+    if time.time() - st.session_state.get("judge_time", 0) >= JUDGE_SECONDS:
+        st.session_state["judge_next"] = True
+        st.rerun()
+
+
+def judge_banner():
+    # The banner at the top of the Check tab while the demo plays
+    step = st.session_state.get("judge_step")
+    if step is None:
+        return
+    st.info("🎬 **Judge demo " + str(step + 1) + "/" + str(len(JUDGE_DEMO)) + "**: " + JUDGE_DEMO[step][2])
+    left, right = st.columns(2)
+    left.button(w("judge_next"), on_click=next_judge_step, use_container_width=True)
+    right.button(w("judge_stop"), on_click=stop_judge_demo, use_container_width=True)
 
 
 def use_example(text):
@@ -98,6 +169,8 @@ def use_kinder(text):
     st.session_state["streak"] = st.session_state["streak"] + 1
     st.session_state["celebrate"] = True
     extras.add_stat("kinder")
+    if st.session_state["answer"].get("demo") != True:
+        features.count("kinder")   # the 🌍 counter for everyone (saved demo answers don't count)
     del st.session_state["answer"]
 
     # Did the student just win a new badge?
@@ -156,6 +229,7 @@ def save_streak():
     things = [["streak", str(st.session_state["streak"])],
               ["lang", st.session_state["lang"]],
               ["theme", st.session_state["theme"]],
+              ["text", st.session_state["text"]],
               ["stats", extras.stats_text()],
               ["challenge", st.session_state.get("challenge_day", "")],
               ["seen", st.session_state.get("seen_tour", "")]]
@@ -364,6 +438,8 @@ def show_helplines(about_friend=False):
 # ---------- Tab 1: Think Before You Send ----------
 
 def check_tab(api_key):
+    judge_banner()   # only shows while the 🎬 judge demo is playing
+
     # Mode 1: I'm about to send a message.  Mode 2: someone sent me a message.
     # "send" and "received" are my own names. format_func shows them in the chosen language.
     mode = st.radio(w("mode_question"), ["send", "received"],
@@ -483,13 +559,18 @@ def check_tab(api_key):
                 answer[field] = "(Hidden by my safety filter.)"
 
         answer["received"] = received
-        answer["shared"] = auto_check
+        # "Shared from another app" note (not during the judge demo, which also checks by itself)
+        answer["shared"] = auto_check and st.session_state.get("judge_step") is None
+        # A number for each answer, so its 👍👎 buttons start empty
+        st.session_state["answer_number"] = st.session_state.get("answer_number", 0) + 1
         st.session_state["answer"] = answer
         st.session_state["shared_shot"] = False
         st.session_state["tones"] = None   # a new message, so no old tones
 
         # Count it for my weekly report and badges (only the numbers are saved)
         extras.add_stat("checked")
+        if answer.get("demo") != True:
+            features.count("checked")   # the 🌍 counter for everyone (saved demo answers don't count)
         if answer.get("label") == "fake":
             extras.add_stat("fake")
         if answer.get("label") == "scam":
@@ -513,6 +594,7 @@ def check_tab(api_key):
     # Show the answer
     if "answer" in st.session_state:
         show_answer(st.session_state["answer"])
+        features.helpful_buttons(st.session_state.get("answer_number", 0))
 
 
 def show_received_answer(answer):
@@ -790,7 +872,10 @@ def settings_menu():
              format_func=lambda name: languages[name])
     st.radio(w("look"), ["night", "day"], key="theme", horizontal=True,
              format_func=lambda name: w(name))
+    st.radio(w("text_size"), ["normal", "big"], key="text", horizontal=True,
+             format_func=lambda name: w("text_" + name))
     st.toggle(w("demo"), key="demo")
+    st.button(w("judge_start"), on_click=start_judge_demo, use_container_width=True)
     st.caption(w("nothing_saved"))
 
 
@@ -897,6 +982,8 @@ if "lang" not in st.session_state:
     st.session_state["lang"] = load_setting("lang", ["en", "hi", "mr"])
 if "theme" not in st.session_state:
     st.session_state["theme"] = load_setting("theme", ["night", "day"])
+if "text" not in st.session_state:
+    st.session_state["text"] = load_setting("text", ["normal", "big"])
 if "stats" not in st.session_state:
     st.session_state["stats"] = extras.load_stats()
     st.session_state["challenge_day"] = st.context.cookies.get("kindspace_challenge", "")
@@ -906,9 +993,17 @@ if "app_mode" not in st.session_state:
     st.session_state["app_mode"] = (st.query_params.get("app") == "1")
 read_shared_message()
 
+# 🎬 Judge demo: time for the next example? (done here, BEFORE the message box is drawn)
+if st.session_state.pop("judge_next", False) and st.session_state.get("judge_step") is not None:
+    next_judge_step()
+
 ui.load_style()
 if st.session_state["theme"] == "day":
     ui.load_style("style_day.css")   # the bright day look goes on top of the night look
+if st.session_state["text"] == "big":
+    # Bigger text: Streamlit measures sizes from the page's base font size, so this makes everything bigger
+    st.markdown("<style>html { font-size: 19px; } .card-text, .chat-text, p { font-size: 1.1rem; }</style>",
+                unsafe_allow_html=True)
 ui.night_sky()   # the floating lights in the background
 
 # ---------- Getting the API key ----------
@@ -1013,6 +1108,7 @@ with st.sidebar:
 
 # ---------- The header ----------
 top_bar(api_key)
+features.impact_strip()   # 🌍 how many messages everyone has checked
 
 # On the website (not in my Android app) I also show the tagline and what KindSpace can do.
 # On phones, style.css hides this part to save space.
@@ -1057,6 +1153,7 @@ with play:
 with me:
     features.kindness_buddy(st.session_state["streak"])
     extras.weekly_report(st.session_state["streak"])
+    features.share_week(st.session_state["streak"])
     extras.daily_challenge()
     st.subheader(w("badges_title"))
     left, right = st.columns(2)
@@ -1070,6 +1167,7 @@ with me:
     st.caption(w("nothing_saved"))
 
 with help_tab:
+    talk.talk_it_out(api_key, show_helplines)
     show_helplines()
     st.subheader(w("calm_title"))
     extras.calm_button("calm_help")
@@ -1080,10 +1178,15 @@ with learn:
     extras.slang_of_the_week()
     slang.slang_tab(api_key)
     extras.teacher_mode()
+    features.parent_guide()
     features.class_pledge()
     features.share_card()
     with st.expander(w("safety_title")):
         how_it_works_tab(api_key)
+
+# 🎬 The judge demo's timer (only while the demo is playing)
+if st.session_state.get("judge_step") is not None:
+    judge_timer()
 
 # Save the streak and settings on this device (it runs every time, so it's always up to date)
 save_streak()

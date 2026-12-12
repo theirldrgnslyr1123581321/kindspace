@@ -435,6 +435,129 @@ def story_mode():
     st.button(w("story_again"), on_click=new_story, use_container_width=True)
 
 
+# ---------- 🌍 Impact counter + 👍👎 "Was this helpful?" ----------
+# ONE set of numbers shared by everyone using KindSpace (only numbers, never messages).
+# They start again at 0 when the server restarts.
+
+@st.cache_resource
+def impact_board():
+    return {"checked": 0, "kinder": 0, "yes": 0, "no": 0}
+
+
+def count(name):
+    impact_board()[name] = impact_board()[name] + 1
+
+
+def impact_strip():
+    board = impact_board()
+    parts = ["🌍 " + str(board["checked"]) + " " + w("impact_checked"),
+             "🌱 " + str(board["kinder"]) + " " + w("impact_kinder")]
+    votes = board["yes"] + board["no"]
+    if votes > 0:
+        percent = round(100 * board["yes"] / votes)
+        parts.append("👍 " + str(percent) + "% " + w("impact_helpful"))
+    st.markdown('<div class="impact">' + " · ".join(parts) + '</div>', unsafe_allow_html=True)
+
+
+def helpful_vote(key):
+    # Runs when 👍 or 👎 is tapped. Each answer only counts once.
+    counted = st.session_state.get("votes_counted", [])
+    vote = st.session_state.get(key)   # 1 = 👍, 0 = 👎
+    if key in counted or vote is None:
+        return
+    if vote == 1:
+        count("yes")
+    else:
+        count("no")
+    counted.append(key)
+    st.session_state["votes_counted"] = counted
+
+
+def helpful_buttons(answer_number):
+    key = "helpful_" + str(answer_number)   # a new key for every answer, so the thumbs start empty
+    left, right = st.columns([3, 2], vertical_alignment="center")
+    left.caption(w("helpful_question"))
+    with right:
+        st.feedback("thumbs", key=key, on_change=helpful_vote, args=[key])
+    if st.session_state.get(key) is not None:
+        st.caption(w("helpful_thanks"))
+
+
+# ---------- 📊 Share my week (a picture, like "Wrapped") ----------
+
+def make_week_picture(stats, streak):
+    navy = (14, 20, 48)
+    cream = (243, 238, 228)
+    orange = (242, 166, 90)
+    picture = Image.new("RGB", (1080, 1080), navy)
+    pen = ImageDraw.Draw(picture)
+    pen.rounded_rectangle([40, 40, 1040, 1040], radius=50, outline=orange, width=6)
+
+    icon_file = os.path.join(os.path.dirname(__file__), "icon.png")
+    if os.path.exists(icon_file):
+        icon = Image.open(icon_file).convert("RGBA").resize((120, 120))
+        picture.paste(icon, (480, 90), icon)
+    pen.text((540, 270), "MY KINDNESS WEEK", font=font(64), fill=cream, anchor="mm")
+
+    # 4 boxes: [number, words]
+    boxes = [[stats["w_checked"], "messages checked"], [stats["w_kinder"], "kinder versions"],
+             [stats["w_fake"], "rumours spotted"], [streak, "kindness streak"]]
+    places = [[110, 360], [570, 360], [110, 640], [570, 640]]
+    for i in range(4):
+        x = places[i][0]
+        y = places[i][1]
+        pen.rounded_rectangle([x, y, x + 400, y + 240], radius=36, fill=(30, 40, 80))
+        pen.text((x + 200, y + 100), str(boxes[i][0]), font=font(110), fill=orange, anchor="mm")
+        pen.text((x + 200, y + 190), boxes[i][1], font=font(36), fill=cream, anchor="mm")
+
+    pen.text((540, 960), "Think before you send.  -  KindSpace", font=font(34), fill=orange, anchor="mm")
+    file = io.BytesIO()
+    picture.save(file, format="PNG")
+    return file.getvalue()
+
+
+def share_week(streak):
+    stats = st.session_state["stats"]
+    with st.expander(w("week_share")):
+        picture = make_week_picture(stats, streak)
+        st.image(picture, use_container_width=True)
+        st.download_button(w("week_download"), picture, file_name="my_kindness_week.png",
+                           mime="image/png", use_container_width=True)
+
+
+# ---------- 👨‍👩‍👧 Parent guide ----------
+PARENT_GUIDE = """
+**🚩 Signs your child might be facing trouble online**
+- Suddenly upset, quiet or angry after using the phone
+- Hides the screen, or stops using a favourite app or game
+- Doesn't want to go to school or meet certain friends
+- Sleeping badly, or always checking the phone at night
+
+**💬 How to talk about it**
+- Pick a calm moment (a walk or a car ride works better than a "big talk").
+- Start with: *"Has anything online ever made you feel bad?"*
+- Listen first. Stay calm, even if what you hear is upsetting.
+- Say: *"Thank you for telling me. It's not your fault. We'll sort it out together."*
+
+**🚫 What NOT to do**
+- Don't take the phone away as a punishment. Children then stop telling you things.
+- Don't message or confront the other child yourself. Talk to the school instead.
+- Don't blame: *"Why did you post that?"* makes children hide problems.
+
+**✅ What to do**
+1. Save screenshots as proof.
+2. Block and report the account in the app (see 🛟 Help → How to report or block).
+3. Tell the class teacher or school counsellor.
+4. For threats, scams or very serious cases: report at **cybercrime.gov.in** or call **1930**.
+5. If your child seems very low: **Tele-MANAS 14416** (free, 24x7) or **Childline 1098**.
+"""
+
+
+def parent_guide():
+    with st.expander(w("parent_title")):
+        st.markdown(PARENT_GUIDE)
+
+
 # ---------- 🌱 Kindness buddy ----------
 # [streak needed, emoji, name]
 BUDDY_STAGES = [
