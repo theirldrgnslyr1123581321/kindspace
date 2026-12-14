@@ -194,6 +194,7 @@ WORDS = {
     "week_share": ["📊 Share my kindness week", "📊 मेरा दयालुता हफ़्ता शेयर करो"],
     "week_download": ["⬇️ Download picture", "⬇️ तस्वीर डाउनलोड करो"],
     "parent_title": ["👨‍👩‍👧 Guide for parents", "👨‍👩‍👧 माता-पिता के लिए गाइड"],
+    "future_title": ["🚀 The future of KindSpace", "🚀 KindSpace का भविष्य"],
     "text_size": ["Text size", "अक्षरों का आकार"],
     "text_normal": ["Normal", "सामान्य"],
     "text_big": ["Big", "बड़ा"],

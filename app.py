@@ -1147,6 +1147,7 @@ with learn:
     features.parent_guide()
     features.class_pledge()
     features.share_card()
+    features.future_page()
     with st.expander(w("safety_title")):
         how_it_works_tab(api_key)
 

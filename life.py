@@ -250,7 +250,10 @@ def game_tab(api_key):
     # ----- The ending (after age 18) -----
     if game["age"] > 18:
         title, text = get_ending(game["meters"])
-        st.balloons()
+        # The page runs again after every click, so the balloons only fly the first time
+        if game.get("party_done") != True:
+            st.balloons()
+            game["party_done"] = True
         ui.card(game["name"] + " at 18: " + title, text, "dark")
         st.markdown("#### 📖 Your life story")
         for past in game["history"]:

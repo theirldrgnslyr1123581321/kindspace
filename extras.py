@@ -215,6 +215,7 @@ def quiz_next():
     if st.session_state["quiz_number"] == len(QUIZ):
         stats = st.session_state["stats"]
         stats["quiz_best"] = max(stats["quiz_best"], st.session_state["quiz_score"])
+        st.session_state["quiz_party"] = True   # balloons are allowed ONE time
 
 
 def quiz_restart():
@@ -235,7 +236,9 @@ def spot_the_hurt():
     # The end of the quiz
     if number >= len(QUIZ):
         if score == len(QUIZ):
-            st.balloons()
+            if st.session_state.get("quiz_party") == True:
+                st.balloons()
+                st.session_state["quiz_party"] = False
             st.success("🧠 " + str(score) + "/" + str(len(QUIZ)) + " — " + w("quiz_perfect"))
         else:
             st.info("⭐ " + str(score) + "/" + str(len(QUIZ)) + " — " + w("quiz_end"))

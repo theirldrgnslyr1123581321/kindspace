@@ -144,6 +144,7 @@ MARATHI = {
     "week_share": "📊 माझा दयाळूपणाचा आठवडा शेअर करा",
     "week_download": "⬇️ चित्र डाउनलोड करा",
     "parent_title": "👨‍👩‍👧 पालकांसाठी मार्गदर्शक",
+    "future_title": "🚀 KindSpace चे भविष्य",
     "text_size": "अक्षरांचा आकार",
     "text_normal": "सामान्य",
     "text_big": "मोठा",

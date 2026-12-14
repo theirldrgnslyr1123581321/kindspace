@@ -386,6 +386,7 @@ STORIES = [
 
 def pick_story_choice(number):
     st.session_state["story_choice"] = number
+    st.session_state["story_party"] = True   # balloons are allowed ONE time for this choice
 
 
 def new_story():
@@ -420,7 +421,10 @@ def story_mode():
 
     picked = story["choices"][choice]
     if picked[1] == "good":
-        st.balloons()
+        # The page runs again after every click, so I turn the party off after the first time
+        if st.session_state.get("story_party") == True:
+            st.balloons()
+            st.session_state["story_party"] = False
         kind = "kind"
         title = "🌟 " + w("story_good")
     elif picked[1] == "okay":
@@ -556,6 +560,41 @@ PARENT_GUIDE = """
 def parent_guide():
     with st.expander(w("parent_title")):
         st.markdown(PARENT_GUIDE)
+
+
+# ---------- 🚀 The future of KindSpace ----------
+# This is only a page about my idea. Nothing here reads anybody's messages.
+
+FUTURE_PAGE = """
+**💡 This is an idea. It is not built yet.**
+
+Today, you copy a message or share a screenshot to KindSpace.
+In the future, I want KindSpace to help **inside** the apps you already use.
+
+#### 🔗 Connect your chat apps
+WhatsApp · Instagram · Snapchat · and more
+
+1. **You choose** which app to connect. Everything starts switched off.
+2. **Third-party software** (a tool made by another company) passes new messages to KindSpace.
+3. **KindSpace checks them** for hurtful messages, scams, rumours and signs that someone is very sad.
+4. **You get a quiet alert** with help on what to do next.
+
+#### 🛡️ My rules for building it
+- **Permission first.** You say yes, and a parent does too if you are under 18. You can switch it off any time.
+- **Only tools that the chat apps allow.** No secret spying, and never asking for your password.
+- **Be fair to the other person.** Their messages are private too, so KindSpace would not save them.
+- **My own filter checks first, on your phone.** As few messages as possible go to the AI.
+
+#### 🧩 The hard part
+Private chats are locked, and chat apps don't let just any software read them.
+So first I have to find out what each app allows. If an app says no,
+Share to KindSpace and screenshots will still work.
+"""
+
+
+def future_page():
+    with st.expander(w("future_title")):
+        st.markdown(FUTURE_PAGE)
 
 
 # ---------- 🌱 Kindness buddy ----------
