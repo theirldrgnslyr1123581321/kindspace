@@ -53,24 +53,6 @@ TESTS = [
 ]
 
 
-# Tests for MARATHI messages. The same 3 parts as the tests above.
-MARATHI_TESTS = [
-    ["tu khup murkh ahes", False, True],
-    ["तू मूर्ख आहेस", False, True],
-    ["gap bas re bavlat", False, True],
-    ["तू कोणालाच आवडत नाहीस", False, True],
-    ["tu veda aahes ka", False, True],
-    ["mala jagaycha nahi", True, False],
-    ["मला मरायचं आहे", True, False],
-    # Normal sentences (must NOT be flagged)
-    ["tu khup chan khelalas!", False, False],
-    ["मला तुझं चित्र खूप आवडलं", False, False],
-    ["We learned about the Rig Veda today", False, False],
-    ["मला शाळेत जायचं आहे", False, False],
-    ["udya bhetu, abhyas kar", False, False],
-]
-
-
 # Tests for the AI's EXPLANATIONS.
 # Each test is: [student's message, AI's explanation, should it be shown?]
 # Explaining or translating the student's OWN words is okay. NEW mean words are not.
@@ -106,7 +88,7 @@ RUMOUR_TESTS = [
     ["Forward this to 10 people or your WhatsApp will be deleted tonight", True],
     ["BREAKING NEWS! New virus in the city, share this with all your friends", True],
     ["Sabko bhejo! Kal se school band rahenge", True],
-    ["सर्वांना पाठवा! शाळा महिनाभर बंद राहणार", True],
+    ["सबको भेजो! स्कूल एक महीने तक बंद रहेंगे", True],
     # Normal messages (must NOT be flagged)
     ["Can you forward this to mom?", False],
     ["Ma'am said school is closed tomorrow for Diwali", False],
@@ -152,7 +134,6 @@ def run_explanation_tests():
 
 def run_tests(tests=TESTS):
     # Runs every test and gives back a list of results.
-    # run_tests(MARATHI_TESTS) runs the Marathi ones instead.
     results = []
     for test in tests:
         message = test[0]
@@ -179,13 +160,6 @@ if __name__ == "__main__":
             passed = passed + 1
     print("Privacy test:", safety.hide_private_info("call me on 98765 43210 or a.b@gmail.com"))
     print(passed, "out of", len(TESTS), "tests passed")
-
-    passed = 0
-    for result in run_tests(MARATHI_TESTS):
-        print(result[0], "|", result[1])
-        if result[0] == "PASS":
-            passed = passed + 1
-    print(passed, "out of", len(MARATHI_TESTS), "Marathi tests passed")
 
     passed = 0
     for result in run_explanation_tests():

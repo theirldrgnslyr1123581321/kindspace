@@ -76,9 +76,9 @@ def add_stat(name):
 
 
 def looks_hindi(message):
-    # True if the message is in Hindi/Marathi letters, or uses common Hinglish words
+    # True if the message is in Hindi letters, or uses common Hinglish words
     for letter in message:
-        if "ऀ" <= letter <= "ॿ":   # the Devanagari letters (used by Hindi AND Marathi)
+        if "ऀ" <= letter <= "ॿ":   # the Devanagari letters (Hindi is written in these)
             return True
     for word in message.lower().split():
         if word in ["hai", "kya", "tu", "tum", "nahi", "kyun", "yaar", "bhai", "mujhe", "tera", "mera"]:
@@ -93,7 +93,7 @@ SPECIAL_BADGES = [
     ["🕵️", "Rumour Buster", "spot 3 rumours", "fake", 3],
     ["🎣", "Scam Spotter", "spot 2 scams", "scam", 2],
     ["🦸", "Upstander", "check 3 chat screenshots", "shots", 3],
-    ["🗣️", "Bilingual", "check a Hindi, Marathi or Hinglish message", "hindi", 1],
+    ["🗣️", "Bilingual", "check a Hindi or Hinglish message", "hindi", 1],
     ["🧠", "Quiz Master", "get 10/10 in Spot the Hurt", "quiz_best", 10],
     ["💯", "Kindness Pro", "check 25 messages", "checked", 25],
 ]

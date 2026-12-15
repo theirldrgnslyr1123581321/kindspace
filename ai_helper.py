@@ -27,10 +27,7 @@ REMINDER = """
 
 IMPORTANT REMINDERS:
 - Answer in the language the student used. If the message is in English, or is just one
-  slang word or emoji, answer in English. Only answer in Hindi if the message is in Hindi,
-  and only answer in Marathi if the message is in Marathi.
-- Hindi and Marathi look alike, so check which one it is. Marathi uses words like "ahes/आहेस",
-  "ahe/आहे", "nahi/नाही", "tula/तुला", "khup/खूप", "udya/उद्या" (tomorrow), "bhetu/भेटू" (let's meet).
+  slang word or emoji, answer in English. Only answer in Hindi if the message is in Hindi.
 - In "reason" and "feelings", don't TRANSLATE insults into English (for example, don't turn
   "pagal" into an English insult). Write "they used a Hindi word that means you are silly".
 - For a SCREENSHOT, don't copy the mean words or slang from the picture. Describe them

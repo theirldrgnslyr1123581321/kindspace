@@ -1,11 +1,9 @@
 # words.py
 # All the words on my buttons and labels, in English AND Hindi.
 # Each word is: "name": ["English", "Hindi"]
-# The Marathi words are in marathi.py.
 # The settings menu (⚙️) lets you pick the language.
 
 import streamlit as st
-from marathi import MARATHI
 
 WORDS = {
     # The 5 tabs (short, so they fit in the bottom bar on phones)
@@ -14,6 +12,7 @@ WORDS = {
     "tab_me": ["🌱 Me", "🌱 मैं"],
     "tab_help": ["🛟 Help", "🛟 मदद"],
     "tab_learn": ["📚 Learn", "📚 सीखो"],
+    "tab_future": ["🚀 Future", "🚀 भविष्य"],
     "play_life": ["🧒 Life Online", "🧒 लाइफ़ ऑनलाइन"],
     "play_quiz": ["🃏 Spot the Hurt", "🃏 दुख पहचानो"],
     "play_story": ["📖 Stories", "📖 कहानियाँ"],
@@ -272,7 +271,7 @@ WORDS = {
     "ai_on": ["AI connected", "AI जुड़ा है"],
     "ai_off": ["Offline mode", "ऑफ़लाइन मोड"],
     "badge_layers": ["🛡️ 2 safety layers", "🛡️ 2 सुरक्षा परतें"],
-    "badge_lang": ["🗣️ English, Hindi & Marathi", "🗣️ English, हिंदी और मराठी"],
+    "badge_lang": ["🗣️ English & Hindi", "🗣️ English और हिंदी"],
     "badge_shots": ["📸 Reads screenshots", "📸 स्क्रीनशॉट पढ़ता है"],
     "badge_saved": ["🔒 KindSpace doesn't save messages", "🔒 KindSpace मैसेज सेव नहीं करता"],
 
@@ -338,6 +337,4 @@ def w(name):
     lang = st.session_state.get("lang")
     if lang == "hi":
         return WORDS[name][1]
-    if lang == "mr" and name in MARATHI:
-        return MARATHI[name]
-    return WORDS[name][0]   # English (also used if a Marathi word is missing)
+    return WORDS[name][0]   # English

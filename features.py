@@ -40,8 +40,6 @@ def speech_language():
     lang = st.session_state.get("lang", "en")
     if lang == "hi":
         return "hi-IN"
-    if lang == "mr":
-        return "mr-IN"
     return "en-IN"
 
 
@@ -593,8 +591,9 @@ Share to KindSpace and screenshots will still work.
 
 
 def future_page():
-    with st.expander(w("future_title")):
-        st.markdown(FUTURE_PAGE)
+    # Shown in the 🚀 Future tab
+    st.subheader(w("future_title"))
+    st.markdown(FUTURE_PAGE)
 
 
 # ---------- 🌱 Kindness buddy ----------

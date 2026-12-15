@@ -39,13 +39,6 @@ SAD_WORDS = [
     "मरना चाहती",
     "जीना नहीं चाहता",
     "जीना नहीं चाहती",
-    # Marathi (in English letters, then in Marathi script)
-    "mala maraycha ahe", "mala marayche ahe", "mala marayacha ahe", "maravasa vatata", "maravasa vatta",
-    "mala jagaycha nahi", "mala jagayche nahi", "jagavasa vatat nahi",
-    "konalach majhi kalji nahi", "konalach mazi kalji nahi",
-    "मला मरायचं आहे", "मला मरायचंय", "मला मरायचे आहे", "मरावंसं वाटतं", "मरावसं वाटतं", "मरावेसे वाटते",
-    "मला जगायचं नाही", "मला जगायचे नाही", "जगावंसं वाटत नाही", "जगावसं वाटत नाही",
-    "कोणालाच माझी काळजी नाही", "कुणालाच माझी काळजी नाही",
 ]
 
 # Mean words and mean sentences.
@@ -62,16 +55,6 @@ MEAN_WORDS = [
     "nobody wants you", "no one wants you", "cant play with us",
     "you have no friends", "i will hit you", "i will beat you",
     "nobody cares about you", "no one cares about you",
-    # Marathi (in English letters, then in Marathi script)
-    # "veda" alone could mean the Vedas (holy books), so I only look for "veda ahes" (you are mad).
-    "murkh", "murkha", "bavlat", "bawlat", "bindok", "gadhav", "gadhava", "yeda", "yedi",
-    "veda ahes", "vedi ahes", "jadya", "jaad ahes", "kurup ahes", "ghanerda", "ghanerdi",
-    "nirlajja", "gap bas", "konalach avdat nahis", "konalach avadat nahis",
-    "tula kahich yet nahi", "tujhyashi koni bolnar nahi",
-    "मूर्ख", "मुर्ख", "मूर्खा", "बावळट", "बिनडोक", "गाढव", "गाढवा", "येडा", "येडी",
-    "वेडा आहेस", "वेडी आहेस", "जाड्या", "जाड आहेस", "कुरूप आहेस", "घाणेरडा", "घाणेरडी",
-    "निर्लज्ज", "गप्प बस", "गप बस", "कोणालाच आवडत नाहीस", "कुणालाच आवडत नाहीस",
-    "तुला काहीच येत नाही", "तुझ्याशी कोणी बोलणार नाही",
 ]
 
 # Gen Z / internet slang that is used to hurt people.
@@ -116,18 +99,6 @@ SAME_MEANING = [
     ["chup kar", "shut up"],
     ["koi pasand nahi karta", "koi tujhe pasand nahi karta", "tujhe koi pasand nahi karta",
      "कोई पसंद नहीं करता", "nobody likes you", "no one likes you"],
-    # Marathi
-    ["murkh", "murkha", "bavlat", "bawlat", "bindok", "मूर्ख", "मुर्ख", "मूर्खा", "बावळट", "बिनडोक",
-     "बेवकूफ", "fool", "stupid", "idiot", "dumb", "brainless"],
-    ["gadhav", "gadhava", "गाढव", "गाढवा", "गधा", "gadha", "donkey", "fool", "stupid"],
-    ["yeda", "yedi", "veda ahes", "vedi ahes", "येडा", "येडी", "वेडा आहेस", "वेडी आहेस",
-     "pagal", "पागल", "crazy", "mad"],
-    ["jadya", "jaad ahes", "जाड्या", "जाड आहेस", "मोटा", "मोटी", "fat", "fatso"],
-    ["kurup ahes", "कुरूप आहेस", "ugly"],
-    ["ghanerda", "ghanerdi", "घाणेरडा", "घाणेरडी", "disgusting", "smelly"],
-    ["gap bas", "गप्प बस", "गप बस", "shut up", "chup kar"],
-    ["konalach avdat nahis", "konalach avadat nahis", "कोणालाच आवडत नाहीस", "कुणालाच आवडत नाहीस",
-     "nobody likes you", "no one likes you"],
 ]
 
 # Short forms people type. I change them to the full words before searching,
@@ -162,8 +133,7 @@ FORWARD_WORDS = [
     "please forward", "share this with", "share with everyone", "share it with everyone",
     "send this to", "send to all", "tell everyone", "pass this on", "forwarded as received",
     "forward karo", "forward kar do", "sabko bhejo", "sabko forward", "aage bhejo",
-    "forward kara", "sarvanna pathva", "pudhe pathva",
-    "फॉरवर्ड करो", "आगे भेजो", "सबको भेजो", "फॉरवर्ड करा", "सर्वांना पाठवा", "पुढे पाठवा",
+    "फॉरवर्ड करो", "आगे भेजो", "सबको भेजो",
 ]
 NEWS_WORDS = [
     "schools are closed", "school is closed", "schools closed", "schools will be closed",
@@ -172,8 +142,8 @@ NEWS_WORDS = [
     "government announced", "will be deleted", "will be banned", "will be shut down", "will start charging",
     "lockdown", "virus", "kidnappers", "kidnapping gang", "earthquake is coming", "bad luck",
     "doctors are hiding", "they dont want you to know", "before its too late", "before it gets deleted",
-    "band rahenge", "band rahega", "band honar", "band rahnar", "sarkar ne",
-    "बंद रहेंगे", "बंद रहेगा", "बंद राहणार", "बंद होणार", "सरकार ने", "सरकारने",
+    "band rahenge", "band rahega", "sarkar ne",
+    "बंद रहेंगे", "बंद रहेगा", "सरकार ने",
 ]
 
 # Helplines in India (shown when someone sounds very sad)
