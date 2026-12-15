@@ -1,4 +1,4 @@
-/* style.css - "KindSpace Night"
+/* style.css - "Second Thought Night"
    A slowly moving sunset sky, floating kindness lights, and glass cards.
    (The old cream look is saved in the day_look_backup folder.) */
 
@@ -344,7 +344,7 @@ footer { visibility: hidden; }
   border-radius: 22px;
   padding: 10px 14px;
 }
-.top-name { display: flex; align-items: center; gap: 10px; }
+.top-name { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }   /* the status badge moves under the name if there is no room */
 .top-logo {
   font-size: 24px;
   background: #F2A65A;
@@ -359,7 +359,8 @@ footer { visibility: hidden; }
 }
 .top-title {
   font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
-  font-size: 30px;
+  font-size: clamp(20px, 2.4vw, 30px);   /* smaller on small screens */
+  white-space: nowrap;                   /* "Second Thought" stays on one line */
   font-weight: 700;
   background: linear-gradient(90deg, #FFF3E2, #F2A65A);
   -webkit-background-clip: text;
@@ -597,7 +598,7 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   .st-key-topbar [data-testid="stColumn"] { min-width: 0 !important; width: auto !important; flex: 0 0 auto !important; }
   .st-key-topbar [data-testid="stColumn"]:first-child { flex: 1 1 auto !important; }
   .top-logo { width: 36px; height: 36px; font-size: 20px; border-radius: 11px; }
-  .top-title { font-size: 23px; }
+  .top-title { font-size: 17px; white-space: nowrap; }   /* "Second Thought" on one line */
   .top-name .status { display: none; }     /* not enough room on a phone */
   .streak-chip { font-size: 14px; padding: 6px 9px; }
   .st-key-topbar .stButton button,

@@ -1,6 +1,6 @@
 # slang.py - the Slang Decoder tab
 # Parents and teachers often don't know what kids' internet slang means.
-# Type a word and KindSpace explains it, and says if it is usually hurtful.
+# Type a word and Second Thought explains it, and says if it is usually hurtful.
 #
 # I have my own small dictionary (works offline).
 # If a word is not in it, I ask the AI.
@@ -151,7 +151,7 @@ def slang_tab(api_key):
         entry = find_in_dictionary(word)
         if entry is not None:
             show_meaning(word, entry[0], entry[1], entry[2], "Ask your child calmly what it means to them. Listen first.")
-            st.caption("📚 From KindSpace's own dictionary (works offline).")
+            st.caption("📚 From Second Thought's own dictionary (works offline).")
             return
 
         # 2. Not in my dictionary, so ask the AI

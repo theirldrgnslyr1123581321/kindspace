@@ -1,5 +1,5 @@
 # extras.py
-# The extra parts of KindSpace:
+# The extra parts of Second Thought:
 #   - my stats (for the weekly report and badges), saved only on this device
 #   - Spot the Hurt quiz
 #   - the daily challenge
@@ -35,7 +35,7 @@ def load_stats():
     stats["week"] = this_week()
     saved_week = ""
 
-    saved = st.context.cookies.get("kindspace_stats", "")
+    saved = st.context.cookies.get("secondthought_stats", "")
     for part in saved.split("/"):
         if ":" not in part:
             continue
@@ -140,19 +140,19 @@ def weekly_report(streak):
 # ---------- Daily challenge ----------
 CHALLENGES = [
     "Send one friend a real compliment today.",
-    "Don't reply to anyone while you're angry. Wait 10 minutes first.",
+    "Do not reply to anyone while you are angry. Wait 10 minutes first.",
     "Say thank you to someone online who helped you.",
-    "Before you forward anything, check if it's true.",
-    "Add someone who's often left out to a game or a group chat.",
+    "Before you forward anything, check whether it is true.",
+    "Include someone who is often left out in a game or a group chat.",
     "Post one positive comment on a friend's post.",
     "If you see a mean comment, report it instead of laughing.",
-    "Check one message with KindSpace before you send it.",
+    "Check one message with Second Thought before you send it.",
     "Tell a family member one thing you learned about staying safe online.",
     "Take a 1-hour break from your phone and do something you love.",
     "Say sorry to someone if you were rude to them online.",
     "Cheer for a teammate, even if you lost the match.",
-    "Ask a quiet friend how they're really doing.",
-    "Unfollow or mute one account that makes you feel bad.",
+    "Ask a quiet friend how they are really feeling.",
+    "Unfollow or mute one account that makes you feel bad about yourself.",
 ]
 
 
@@ -325,7 +325,7 @@ REPORT_STEPS = {
     "Instagram": ["Open the person's profile (or press and hold the comment or message).",
                   "Tap the three dots ⋯ at the top right.",
                   "Tap **Report**, then choose why. Or tap **Block**.",
-                  "Instagram doesn't tell them you reported them."],
+                  "Instagram does not tell the person that you reported them."],
     "WhatsApp": ["Open the chat with that person.",
                  "Tap their name at the top.",
                  "Scroll down and tap **Block** or **Report**.",
@@ -379,7 +379,7 @@ def slang_of_the_week():
 
 # ---------- A class activity for teachers ----------
 TEACHER_PLAN = """
-**⏱️ 15 minutes · Ages 11–14 · Needs: a projector and KindSpace**
+**⏱️ 15 minutes · Ages 11–14 · Needs: a projector and Second Thought**
 
 **1. Warm-up (3 min)**
 Ask: *"Have you ever sent a message that came out wrong?"* Let 2–3 students share (no names of others).
@@ -399,7 +399,7 @@ Open 🛟 Help and read the report steps for one app. Ask: *"If you saw this hap
 - What's the difference between a bystander and an upstander?
 - Who are the trusted adults you could talk to?
 
-*Privacy: KindSpace doesn't save any messages, so students can try real examples safely.*
+*Privacy: Second Thought does not store any messages. They are sent to Groq, the company that runs the AI, only to be checked.*
 """
 
 

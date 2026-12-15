@@ -1,8 +1,8 @@
 # features.py
-# More parts of KindSpace:
+# More parts of Second Thought:
 #   - 🔊 Read it aloud (the phone or browser speaks the answer)
 #   - 📋 Paste & check (checks what you just copied)
-#   - 📲 QR code to open KindSpace
+#   - 📲 QR code to open Second Thought
 #   - 🏆 Kindness certificate (a picture with your name)
 #   - ✋ Class pledge (a teacher shows a code, the class takes a pledge, a counter grows)
 #   - 📖 Story mode (short comic stories where you choose what to do)
@@ -23,7 +23,7 @@ import safety
 from words import w
 
 # The address of my website
-SITE = "https://kindspace-sparkx.streamlit.app"
+SITE = "https://second-thought-sparkx.streamlit.app"
 
 
 # ---------- Small helper for my JavaScript buttons ----------
@@ -45,7 +45,7 @@ def speech_language():
 
 # ---------- 🔊 Read it aloud ----------
 # Browsers have a free voice built in (speechSynthesis), so no AI is needed.
-# Inside my Android app, I use the phone's own voice instead (KindSpaceApp.speak),
+# Inside my Android app, I use the phone's own voice instead (SecondThoughtApp.speak),
 # because Android's web view can't always speak by itself.
 
 def read_aloud(text, key):
@@ -57,7 +57,8 @@ def read_aloud(text, key):
         + 'document.getElementById("speak_' + key + '").onclick = function () {'
         + '  var words = ' + js_text(text) + ';'
         + '  var lang = "' + speech_language() + '";'
-        + '  if (window.KindSpaceApp) { KindSpaceApp.speak(words, lang); return; }'
+        + '  var phone = window.SecondThoughtApp;'   # my Android app
+        + '  if (phone) { phone.speak(words, lang); return; }'
         + '  if (!window.speechSynthesis) { alert("Sorry, this browser cannot read aloud."); return; }'
         + '  speechSynthesis.cancel();'
         + '  var talk = new SpeechSynthesisUtterance(words);'
@@ -73,7 +74,7 @@ def read_aloud(text, key):
 # ---------- 📋 Paste & check ----------
 # The button reads what you copied, types it into the message box, and presses Check.
 # (No page reload, so nothing restarts.)
-# Inside my Android app, the app gives me the copied text (KindSpaceApp.copiedText).
+# Inside my Android app, the app gives me the copied text (SecondThoughtApp.copiedText).
 
 def paste_button(mode):
     st.html(
@@ -90,10 +91,11 @@ def paste_button(mode):
         + '}'
         + 'document.getElementById("paste_button").onclick = async function () {'
         + '  var copied = "";'
-        + '  if (window.KindSpaceApp && KindSpaceApp.copiedText) {'
-        + '    copied = KindSpaceApp.copiedText();'                      # my Android app
-        + '  } else if (window.KindSpaceApp) {'
-        + '    KindSpaceApp.pasteAndCheck("' + mode + '"); return;'      # an older version of my app
+        + '  var phone = window.SecondThoughtApp;'   # my Android app
+        + '  if (phone && phone.copiedText) {'
+        + '    copied = phone.copiedText();'                             # my Android app
+        + '  } else if (phone) {'
+        + '    phone.pasteAndCheck("' + mode + '"); return;'             # an older version of my app
         + '  } else {'
         + '    try { copied = await navigator.clipboard.readText(); }'   # a normal browser
         + '    catch (problem) { alert(' + js_text(w("paste_blocked")) + '); return; }'
@@ -164,10 +166,10 @@ def make_certificate(name, streak):
         [275, "CERTIFICATE OF KINDNESS", 66, navy],
         [370, "This is to certify that", 34, navy],
         [470, name, 84, orange],
-        [575, "made " + str(streak) + " kind choices online with KindSpace", 38, navy],
+        [575, "made " + str(streak) + " kind choices online with Second Thought", 38, navy],
         [630, "and always thinks before sending.", 38, navy],
         [760, today, 30, navy],
-        [870, "KindSpace  -  Think before you send. Grow up kind online.", 26, orange],
+        [870, "Second Thought  -  Think before you send. Grow up kind online.", 26, orange],
     ]
     for line in lines:
         pen.text((700, line[0]), line[1], font=font(line[2]), fill=line[3], anchor="mm")
@@ -198,7 +200,7 @@ def certificate(streak):
         return
     picture = make_certificate(name, streak)
     st.image(picture, use_container_width=True)
-    st.download_button(w("cert_download"), picture, file_name="kindspace_certificate.png",
+    st.download_button(w("cert_download"), picture, file_name="second_thought_certificate.png",
                        mime="image/png", use_container_width=True)
 
 
@@ -217,7 +219,7 @@ PLEDGE = [
 
 @st.cache_resource
 def pledge_board():
-    # ONE dictionary shared by everyone using KindSpace on this server.
+    # ONE dictionary shared by everyone using Second Thought on this server.
     # It looks like {"ABCD": 12, "KMPT": 30}: class code -> how many took the pledge.
     return {}
 
@@ -330,11 +332,11 @@ STORIES = [
                    ["😶", "Riya goes quiet in the class group chat."]],
         "choices": [
             ["Add a 😂 to the comments", "bad",
-             "Joining in makes Riya feel like EVERYONE is against her. Even one emoji counts."],
+             "Joining in makes Riya feel that everyone is against her. Even a single emoji adds to the hurt."],
             ["Scroll past and say nothing", "okay",
-             "Staying out of it is better than joining in, but Riya still feels alone. You can do more!"],
+             "Staying out of it is better than joining in, but Riya still feels alone. You could do more to help."],
             ["Post a kind comment and message Riya", "good",
-             "Upstander move! One kind comment changes how the whole thread feels, and Riya knows someone has her back."],
+             "This is what an upstander does. One kind comment changes the mood of the whole thread, and Riya knows that someone supports her."],
         ],
     },
     {
@@ -344,11 +346,11 @@ STORIES = [
                    ["⌨️", "A teammate types: \"aarav ur trash, uninstall\"."]],
         "choices": [
             ["Agree: \"fr he's so bad\"", "bad",
-             "Now Aarav feels like the whole team hates him. Losing hurts, but piling on hurts more."],
+             "Now Aarav feels that the whole team is against him. Losing is hard, but blaming one person makes it much worse."],
             ["Leave the game without a word", "okay",
-             "You didn't join in, which is good. But nobody stood up for Aarav."],
+             "You did not join in, which is good. However, nobody stood up for Aarav."],
             ["Type: \"GG, we'll get them next time 💪\"", "good",
-             "Great teammate! You calmed things down and made Aarav feel part of the team."],
+             "That is what a good teammate does. You calmed the situation and helped Aarav feel part of the team."],
         ],
     },
     {
@@ -358,11 +360,11 @@ STORIES = [
                    ["👀", "Everyone is forwarding it."]],
         "choices": [
             ["Forward it to 10 people", "bad",
-             "Now 10 more people are confused. \"Forward or bad luck\" messages are always fake."],
+             "Now 10 more people are confused. Messages that say \"forward this or you will have bad luck\" are always fake."],
             ["Ignore it", "okay",
-             "Good that you didn't forward it! Telling the group it might be fake would help even more."],
+             "It is good that you did not forward it. Telling the group that it might be fake would help even more."],
             ["Check the school website or ask a teacher first", "good",
-             "Detective mode! Checking before sharing is how rumours stop."],
+             "Well done. Checking before sharing is how rumours are stopped."],
         ],
     },
     {
@@ -372,11 +374,11 @@ STORIES = [
                    ["⏳", "\"Hurry, the offer ends in 5 minutes!\""]],
         "choices": [
             ["Send the password and OTP", "bad",
-             "That's how accounts get stolen. Nobody real needs your password or OTP. \"Hurry!\" is a scam trick."],
+             "This is how accounts are stolen. No genuine person needs your password or OTP, and \"hurry\" is a common scam trick."],
             ["Send an old password instead", "okay",
-             "Still risky: people often reuse passwords. Never share any password."],
+             "This is still risky, because people often reuse passwords. Never share any password."],
             ["Say no, block them and tell a parent", "good",
-             "Scam beaten! Never share passwords or OTPs, and \"hurry\" is a big warning sign."],
+             "Well done. Never share passwords or OTPs, and treat \"hurry\" as a warning sign."],
         ],
     },
 ]
@@ -438,7 +440,7 @@ def story_mode():
 
 
 # ---------- 🌍 Impact counter + 👍👎 "Was this helpful?" ----------
-# ONE set of numbers shared by everyone using KindSpace (only numbers, never messages).
+# ONE set of numbers shared by everyone using Second Thought (only numbers, never messages).
 # They start again at 0 when the server restarts.
 
 @st.cache_resource
@@ -512,7 +514,7 @@ def make_week_picture(stats, streak):
         pen.text((x + 200, y + 100), str(boxes[i][0]), font=font(110), fill=orange, anchor="mm")
         pen.text((x + 200, y + 190), boxes[i][1], font=font(36), fill=cream, anchor="mm")
 
-    pen.text((540, 960), "Think before you send.  -  KindSpace", font=font(34), fill=orange, anchor="mm")
+    pen.text((540, 960), "Think before you send.  -  Second Thought", font=font(34), fill=orange, anchor="mm")
     file = io.BytesIO()
     picture.save(file, format="PNG")
     return file.getvalue()
@@ -560,33 +562,41 @@ def parent_guide():
         st.markdown(PARENT_GUIDE)
 
 
-# ---------- 🚀 The future of KindSpace ----------
+# ---------- 🔒 What happens to your message? ----------
+# A step-by-step story, so parents and students know exactly where a message goes.
+
+def privacy_story(open_it=False):
+    with st.expander(w("privacy_title"), expanded=open_it):
+        st.markdown(w("privacy_story"))
+
+
+# ---------- 🚀 The future of Second Thought ----------
 # This is only a page about my idea. Nothing here reads anybody's messages.
 
 FUTURE_PAGE = """
 **💡 This is an idea. It is not built yet.**
 
-Today, you copy a message or share a screenshot to KindSpace.
-In the future, I want KindSpace to help **inside** the apps you already use.
+Today, you copy a message or share a screenshot to Second Thought.
+In the future, I want Second Thought to help **inside** the apps you already use.
 
 #### 🔗 Connect your chat apps
 WhatsApp · Instagram · Snapchat · and more
 
 1. **You choose** which app to connect. Everything starts switched off.
-2. **Third-party software** (a tool made by another company) passes new messages to KindSpace.
-3. **KindSpace checks them** for hurtful messages, scams, rumours and signs that someone is very sad.
+2. **Third-party software** (a tool made by another company) passes new messages to Second Thought.
+3. **Second Thought checks them** for hurtful messages, scams, rumours and signs that someone is very sad.
 4. **You get a quiet alert** with help on what to do next.
 
 #### 🛡️ My rules for building it
 - **Permission first.** You say yes, and a parent does too if you are under 18. You can switch it off any time.
 - **Only tools that the chat apps allow.** No secret spying, and never asking for your password.
-- **Be fair to the other person.** Their messages are private too, so KindSpace would not save them.
+- **Be fair to the other person.** Their messages are private too, so Second Thought would not save them.
 - **My own filter checks first, on your phone.** As few messages as possible go to the AI.
 
 #### 🧩 The hard part
 Private chats are locked, and chat apps don't let just any software read them.
 So first I have to find out what each app allows. If an app says no,
-Share to KindSpace and screenshots will still work.
+Share to Second Thought and screenshots will still work.
 """
 
 

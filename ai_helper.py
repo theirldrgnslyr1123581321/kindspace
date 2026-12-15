@@ -3,7 +3,7 @@
 # All parts of my app use it: the message checker, the game, the chat and the Slang Decoder.
 #
 # Why Groq and not Google's Gemini? I read the rules of both. Gemini's rules say it can't be
-# used in apps that people under 18 are likely to use. Anyone can use KindSpace, including kids.
+# used in apps that people under 18 are likely to use. Anyone can use Second Thought, including kids.
 
 import base64
 import io
@@ -28,6 +28,11 @@ REMINDER = """
 IMPORTANT REMINDERS:
 - Answer in the language the student used. If the message is in English, or is just one
   slang word or emoji, answer in English. Only answer in Hindi if the message is in Hindi.
+- Write politely and clearly, in complete sentences, like a caring teacher or counsellor.
+  Do not use slang or casual words such as "bro", "lol", "gonna" or "yaar" in your own words.
+- "kinder_version" is NOT advice. It is the actual message the student could send instead,
+  written as the student ("I", "we"), polite and kind. Example: "Let's practise together so
+  we can all get faster." Never start it with "You could" or "Try to".
 - In "reason" and "feelings", don't TRANSLATE insults into English (for example, don't turn
   "pagal" into an English insult). Write "they used a Hindi word that means you are silly".
 - For a SCREENSHOT, don't copy the mean words or slang from the picture. Describe them
@@ -145,16 +150,16 @@ def show_error(errors):
     error = "\n".join(errors)
 
     if "401" in error:
-        hint = "The API key is not valid. Make a new one at console.groq.com."
+        hint = "The API key is not valid. A new key can be created at console.groq.com."
     elif "timeout" in error.lower() or "timed out" in error.lower():
-        hint = "The internet is too slow right now."
+        hint = "The internet connection is too slow at the moment."
     elif "429" in error:
-        hint = "Free limit reached. Wait a minute and try again."
+        hint = "The free usage limit has been reached. Please wait a minute and try again."
     elif "503" in error:
-        hint = "The AI is very busy right now. Try again in a few seconds."
+        hint = "The AI is very busy at the moment. Please try again in a few seconds."
     else:
-        hint = "Something went wrong talking to the AI."
+        hint = "Something went wrong while contacting the AI."
 
-    st.warning("AI is not available: " + hint + " Using the offline backup instead.")
-    with st.expander("Error details (for fixing)"):
+    st.warning("The AI is not available. " + hint + " Second Thought is using its offline check instead.")
+    with st.expander("Error details (for the developer)"):
         st.code(error[:1500])

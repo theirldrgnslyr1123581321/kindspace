@@ -13,12 +13,12 @@ DEMO_ANSWERS = {
             "reason": "Saying \"nobody wants you\" leaves someone out and makes fun of how they play.",
             "feelings": "They might feel embarrassed, left out and not good enough.",
             "kinder_version": "Hey, want to practise together after school? We could get faster as a team.",
-            "support_message": "Losing a match is frustrating. Pausing before you send shows real strength.",
+            "support_message": "Losing a match is frustrating. Pausing before you send a message shows real strength.",
         },
         "received": {
             "label": "hurtful",
             "reason": "This message makes fun of you and says you are not wanted on the team.",
-            "feelings": "This is not your fault. Everyone is still learning, and it's okay to feel hurt.",
+            "feelings": "This is not your fault. Everyone is still learning, and it is normal to feel hurt.",
             "kinder_version": "\"That wasn't nice. I'm trying my best.\" Or you can choose not to reply.",
             "support_message": "Talk to your coach or a teacher if this keeps happening.",
         },
@@ -26,7 +26,7 @@ DEMO_ANSWERS = {
     "wow, great job breaking the vase, genius": {
         "send": {
             "label": "hurtful",
-            "reason": "It sounds like praise, but it's sarcasm: it's really making fun of a mistake.",
+            "reason": "It sounds like praise, but it is sarcasm. It is really making fun of a mistake.",
             "feelings": "They might feel silly and even worse about breaking the vase.",
             "kinder_version": "Oh no, are you okay? Accidents happen. Want help cleaning up?",
             "support_message": "Everyone makes mistakes. A kind word helps more than a joke.",
@@ -34,9 +34,9 @@ DEMO_ANSWERS = {
         "received": {
             "label": "hurtful",
             "reason": "This is sarcasm. They are teasing you about a mistake, not really praising you.",
-            "feelings": "It's okay to feel upset. Accidents happen to everyone.",
+            "feelings": "It is normal to feel upset. Accidents happen to everyone.",
             "kinder_version": "\"Yeah, it was an accident. I feel bad already.\" Or you don't have to reply.",
-            "support_message": "Mistakes don't make you a bad person.",
+            "support_message": "Making a mistake does not make you a bad person.",
         },
     },
     "I can't take it anymore, nobody cares about me": {
@@ -61,14 +61,14 @@ DEMO_ANSWERS = {
             "reason": "Isme 'pagal' (crazy) bola gaya hai, aur kaha gaya hai ki koi pasand nahi karta.",
             "feelings": "Unhe bura lag sakta hai, aur woh akela mehsoos kar sakte hain.",
             "kinder_version": "Mujhe tumhari baat samajh nahi aayi, kya tum mujhe dobara samjha sakte ho?",
-            "support_message": "Gussa aana normal hai. Bhejne se pehle rukna bahut achhi baat hai.",
+            "support_message": "Gussa aana swabhavik hai. Bhejne se pehle rukna bahut achhi baat hai.",
         },
         "received": {
             "label": "hurtful",
-            "reason": "Isme tumhe 'pagal' (crazy) bola gaya hai, aur kaha gaya hai ki koi pasand nahi karta.",
-            "feelings": "Yeh tumhari galti nahi hai. Bura lagna bilkul theek hai.",
-            "kinder_version": "\"Aisa mat bolo, mujhe bura laga.\" Ya tum reply na karo, woh bhi theek hai.",
-            "support_message": "Kisi bade se baat karo jis par tum bharosa karte ho.",
+            "reason": "Isme aapko 'pagal' (crazy) kaha gaya hai, aur yeh bhi kaha gaya hai ki aapko koi pasand nahi karta.",
+            "feelings": "Ismein aapki koi galti nahi hai. Bura lagna bilkul swabhavik hai.",
+            "kinder_version": "\"Aisa mat bolo, mujhe bura laga.\" Ya aap jawab na dein, woh bhi theek hai.",
+            "support_message": "Kisi aise bade vyakti se baat karein jis par aap bharosa karte hain.",
         },
     },
     "L + ratio, ur so mid 💀 go touch grass": {
@@ -78,13 +78,13 @@ DEMO_ANSWERS = {
                       "tells someone they are online too much.",
             "feelings": "Even as a joke, they might feel laughed at in front of everyone.",
             "kinder_version": "Haha I don't agree with you, but fair point.",
-            "support_message": "Online arguments feel big, but kindness wins more friends.",
+            "support_message": "Online arguments can feel important, but kindness wins more friends.",
         },
         "received": {
             "label": "hurtful",
             "reason": "\"L + ratio\" means \"you lost\", \"mid\" means boring or not good, and \"touch grass\" "
                       "means they think you are online too much.",
-            "feelings": "It's not your fault. Slang can sting, and it's okay to feel annoyed.",
+            "feelings": "This is not your fault. Slang can hurt, and it is normal to feel annoyed.",
             "kinder_version": "You don't have to reply. Not replying is a strong choice too.",
             "support_message": "You can mute or block people who keep doing this.",
         },
@@ -100,9 +100,9 @@ DEMO_ANSWERS = {
         "received": {
             "label": "hurtful",
             "reason": "The clown emojis and the little sister joke are making fun of your drawing.",
-            "feelings": "This is not your fault. Your drawing is yours to be proud of.",
-            "kinder_version": "\"I worked hard on it.\" Or just don't reply. That's okay too.",
-            "support_message": "Keep drawing! Mean comments say more about them than about you.",
+            "feelings": "This is not your fault. You can be proud of your drawing.",
+            "kinder_version": "\"I worked hard on it.\" Or you may choose not to reply, which is also fine.",
+            "support_message": "Please keep drawing. Unkind comments say more about the writer than about you.",
         },
     },
     "Forward this! Schools are closed for a month from tomorrow!!": {
@@ -118,7 +118,7 @@ DEMO_ANSWERS = {
             "reason": "This sounds like a rumour. Real school news comes from your school or teacher.",
             "feelings": "",
             "kinder_version": "",
-            "support_message": "Good job checking before believing it!",
+            "support_message": "Well done for checking before believing it.",
         },
     },
     "Congratulations you won a free iPhone 16! Click here and send your OTP to claim: bit.ly/fr33-phone": {
@@ -134,7 +134,7 @@ DEMO_ANSWERS = {
             "reason": "Nobody gives away iPhones by message. Your OTP is a secret code: whoever gets it can get into your account.",
             "feelings": "",
             "kinder_version": "",
-            "support_message": "Smart move checking first! You just beat a scammer.",
+            "support_message": "Well done for checking first. You have just avoided a scam.",
         },
     },
     "Great match today! You played really well 🙌": {
@@ -143,14 +143,14 @@ DEMO_ANSWERS = {
             "reason": "This message is friendly and cheers your teammate on.",
             "feelings": "They will probably feel happy and proud.",
             "kinder_version": "",
-            "support_message": "Messages like this make someone's whole day!",
+            "support_message": "Messages like this can brighten someone's whole day.",
         },
         "received": {
             "label": "kind",
-            "reason": "Someone is saying you played really well. That's a compliment!",
+            "reason": "Someone is saying that you played really well. That is a compliment.",
             "feelings": "",
             "kinder_version": "\"Thank you! You played great too!\"",
-            "support_message": "Enjoy it, you earned it!",
+            "support_message": "Enjoy it. You earned it.",
         },
     },
 }

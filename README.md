@@ -1,8 +1,8 @@
-# 💬 KindSpace
+# 💬 Second Thought
 
 **Think before you send. Grow up kind online.**
 
-My project for Techfest SparkX 2026, theme J2: KindSpace (Digital Safety & Emotional Wellbeing).
+My project for Techfest SparkX 2026, theme J2: Digital Safety & Emotional Wellbeing.
 
 ## What it does
 - **✉️ Check a Message:** checks a message (or a chat screenshot) before you send it, or after someone sends it to you. It explains how it might feel, suggests a kinder version, and understands Gen Z slang, emojis, Hindi and Hinglish.
@@ -13,7 +13,7 @@ My project for Techfest SparkX 2026, theme J2: KindSpace (Digital Safety & Emoti
 ## Safety
 - Two safety layers: my own word filter AND the AI check each other.
 - Sad messages always show free helplines (Tele-MANAS 14416, Childline 1098, Emergency 112).
-- KindSpace doesn't save messages. They are sent to an AI company (Groq) to be checked, and phone numbers and emails are hidden first.
+- Second Thought doesn't save messages. They are sent to an AI company (Groq) to be checked, and phone numbers and emails are hidden first.
 - If the AI is slow or down, my offline filter takes over.
 
 ## Made with
