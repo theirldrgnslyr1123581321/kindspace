@@ -1,5 +1,6 @@
 # communities.py
-# 👥 Groups: 5 interest communities on WhatsApp (morning walk, meditation, yoga...).
+# 👥 Groups: 6 interest communities on WhatsApp (morning walk, meditation, yoga...).
+# Step 1: join the group on WhatsApp. Step 2: write a message, Second Thought checks it, then send it.
 #
 # The chatting happens IN WHATSAPP, not in Second Thought. Second Thought never stores
 # or reads the group's messages. It helps in 2 ways:
@@ -10,6 +11,7 @@
 #
 # A parent runs each WhatsApp group, and the invite link is only shared with people we know.
 
+import os
 import urllib.parse
 import streamlit as st
 import ai_helper
@@ -17,30 +19,41 @@ import safety
 import ui
 from words import w
 
-# Each community: [emoji, name, Hindi name, what it is about, Hindi, an idea for a first message, invite link]
+# Each community: [emoji, name, Hindi name, what it is about, Hindi, an idea for a first message,
+#                  invite link, picture in the group_icons folder]
 # To add a link: in WhatsApp open the group, tap its name, then "Invite via link", and copy it here.
 # It must start with https://chat.whatsapp.com/
 COMMUNITIES = [
     ["🚶", "Morning Walk", "सुबह की सैर",
      "Plan walks together, share how many steps you walked, and enjoy some fresh air.",
      "साथ मिलकर सैर की योजना बनाएँ, अपने कदम साझा करें, और ताज़ी हवा का आनंद लें।",
-     "Would anyone like to join a walk in the park on Sunday at 7 a.m.?", ""],
+     "Would anyone like to join a walk in the park on Sunday at 7 a.m.?",
+     "https://chat.whatsapp.com/K5kShqWMtrlLavmfhZtJES", "morning_walk.png"],
     ["🧘", "Meditation", "ध्यान",
      "Short, calm breathing sessions to feel less stressed after a long day.",
      "लंबे दिन के बाद तनाव कम करने के लिए छोटे, शांत साँस के अभ्यास।",
-     "Shall we try a five-minute breathing session together at 9 p.m. today?", ""],
+     "Shall we try a five-minute breathing session together at 9 p.m. today?",
+     "https://chat.whatsapp.com/F9ZsKe31df0JTgHkXkEC61", "meditation.png"],
     ["🤸", "Yoga", "योग",
      "Learn simple yoga poses and encourage each other to practise every day.",
      "आसान योगासन सीखें और रोज़ अभ्यास करने के लिए एक-दूसरे का हौसला बढ़ाएँ।",
-     "Which yoga pose should we practise together this week?", ""],
+     "Which yoga pose should we practise together this week?",
+     "https://chat.whatsapp.com/K0B9x97KyhB3USCdzVGN7m", "yoga.png"],
     ["📚", "Study Buddies", "पढ़ाई के साथी",
      "Help each other with homework and revision, patiently and kindly.",
      "होमवर्क और दोहराने में धैर्य और प्यार से एक-दूसरे की मदद करें।",
-     "Is anyone free to revise maths together tomorrow evening?", ""],
+     "Is anyone free to revise maths together tomorrow evening?",
+     "https://chat.whatsapp.com/ECOI5JIp9lj3hrZbwNWlrP", "study_buddies.png"],
     ["🎨", "Art & Music", "कला और संगीत",
      "Share drawings, songs and things you made, and cheer each other on.",
      "अपने चित्र, गाने और बनाई हुई चीज़ें साझा करें, और एक-दूसरे का उत्साह बढ़ाएँ।",
-     "I made a new drawing this week. Would anyone like to share what they made?", ""],
+     "I made a new drawing this week. Would anyone like to share what they made?",
+     "https://chat.whatsapp.com/F1UaOsnqJyzGIZ4XpTMLJ1", "art_music.png"],
+    ["🚴", "Cycling", "साइकिल चलाना",
+     "Plan safe rides together, share good routes, and remind each other to wear a helmet.",
+     "साथ मिलकर सुरक्षित सवारी की योजना बनाएँ, अच्छे रास्ते साझा करें, और एक-दूसरे को हेलमेट पहनने की याद दिलाएँ।",
+     "Would anyone like to cycle around the lake on Saturday morning? Please bring your helmet.",
+     "https://chat.whatsapp.com/J04guNxUmQSK7saKAkUrSG", "cycling.png"],
 ]
 
 
@@ -102,17 +115,24 @@ def community_tab(api_key, prompt, offline_check, show_helplines):
     else:
         title = community[0] + " " + community[1]
         about = community[3]
+    # The group's picture (the same one the WhatsApp group uses)
+    picture = os.path.join(os.path.dirname(__file__), "group_icons", community[7])
+    if os.path.exists(picture):
+        with st.container(key="group_icon"):   # style.css makes it round, like in WhatsApp
+            st.image(picture, width=110)
     ui.card(title, about, "dark")
 
-    # The invite link (a parent made the group on WhatsApp)
+    # STEP 1: join the group on WhatsApp (a parent made the group)
+    st.markdown("#### " + w("group_step1"))
     link = community[6]
     if link.startswith("https://chat.whatsapp.com/"):
         st.link_button(w("group_join"), link, use_container_width=True, key="join_" + community[1])
+        st.caption(w("group_join_note"))
     else:
         st.caption(w("group_no_link"))
 
-    # Write a message for the group, then check it
-    st.markdown("**" + w("group_write") + "**")
+    # STEP 2: write a message for the group, check it, then send it
+    st.markdown("#### " + w("group_step2"))
     box_key = "group_box_" + community[1]
     message = st.text_area(w("group_write"), value=community[5], key=box_key, label_visibility="collapsed")
     if st.button(w("group_check"), key="group_check_" + community[1], use_container_width=True):

@@ -663,3 +663,6 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   .pledge-code { font-size: 48px; }
   [data-testid="stTabs"] [role="tab"] p { font-size: 11px; }
 }
+
+/* 👥 Groups: the group's picture is round, like in WhatsApp */
+.st-key-group_icon img { border-radius: 50%; box-shadow: 0 4px 18px rgba(0,0,0,0.35); }

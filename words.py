@@ -369,9 +369,9 @@ WORDS = {
     # 👥 Groups (communities.py)
     "tab_groups": ["👥 Groups", "👥 समूह"],
     "groups_title": ["👥 Interest groups", "👥 रुचि समूह"],
-    "groups_intro": ["Join a WhatsApp group for something you enjoy, such as walking, meditation or yoga. "
+    "groups_intro": ["Join a WhatsApp group for something you enjoy, such as walking, meditation, yoga or cycling. "
                      "Before you post, write your message here: Second Thought checks it, and then opens WhatsApp with the message ready.",
-                     "अपनी पसंद की किसी चीज़ के WhatsApp समूह से जुड़ें, जैसे सैर, ध्यान या योग। "
+                     "अपनी पसंद की किसी चीज़ के WhatsApp समूह से जुड़ें, जैसे सैर, ध्यान, योग या साइकिल चलाना। "
                      "पोस्ट करने से पहले अपना मैसेज यहाँ लिखें: Second Thought उसे जाँचेगा, और फिर WhatsApp में मैसेज तैयार करके खोलेगा।"],
     "groups_rules_title": ["📌 Group rules", "📌 समूह के नियम"],
     "groups_rules": ["1. Be kind and respectful to everyone.\n"
@@ -382,6 +382,11 @@ WORDS = {
                      "2. अपनी निजी जानकारी कभी साझा न करें, जैसे पता, स्कूल या अपनी तस्वीरें।\n"
                      "3. हर समूह एक अभिभावक चलाते हैं, और लिंक केवल जान-पहचान वालों को दिया जाता है।\n"
                      "4. अगर कुछ भी असहज लगे, तो समूह छोड़ दें और किसी भरोसेमंद बड़े व्यक्ति को बताएँ।"],
+    "group_step1": ["Step 1: Join the group", "चरण 1: समूह से जुड़ें"],
+    "group_join_note": ["This opens WhatsApp. Tap Join group. You only need to do this once.",
+                        "इससे WhatsApp खुलेगा। Join group दबाएँ। यह केवल एक बार करना है।"],
+    "group_step2": ["Step 2: Write your message, check it, and send it",
+                    "चरण 2: अपना मैसेज लिखें, जाँचें, और भेजें"],
     "group_join": ["➕ Join this group on WhatsApp", "➕ WhatsApp पर इस समूह से जुड़ें"],
     "group_no_link": ["🔗 The invite link for this group will be added soon.", "🔗 इस समूह का आमंत्रण लिंक जल्द ही जोड़ा जाएगा।"],
     "group_write": ["Write a message for the group", "समूह के लिए मैसेज लिखें"],
