@@ -590,7 +590,7 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
    ========================================================= */
 @media (max-width: 640px) {
   /* Less empty space at the top */
-  [data-testid="stMainBlockContainer"] { padding-top: 0.8rem; padding-bottom: 110px; }
+  [data-testid="stMainBlockContainer"] { padding-top: 0.8rem; }
 
   /* The top bar stays on ONE line (Streamlit would normally stack the columns) */
   .st-key-topbar { padding: 8px 10px; border-radius: 18px; }
@@ -607,43 +607,7 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   /* The tagline and badges are hidden on phones */
   .welcome { display: none; }
 
-  /* The tabs become a bar at the BOTTOM of the screen, like a real app */
-  [data-testid="stTabs"] [role="tablist"] {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 100;
-    clip-path: none;
-    border-radius: 22px 22px 0 0;
-    padding: 6px 4px 10px;
-    gap: 0;
-    background: rgba(10, 15, 39, 0.92);
-    border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    overflow: visible;
-  }
-  [data-testid="stTabs"] [role="tab"] {
-    flex: 1;
-    justify-content: center;
-    padding: 6px 0;
-    height: auto;
-  }
-  /* min-content puts the emoji on top and the word under it */
-  [data-testid="stTabs"] [role="tab"] p {
-    width: min-content;
-    white-space: normal;
-    word-break: keep-all;
-    overflow-wrap: normal;
-    text-transform: none;
-    text-align: center;
-    font-size: 12px;
-    line-height: 1.5;
-    letter-spacing: 0.5px;
-  }
-  [data-baseweb="tab-highlight"], [data-baseweb="tab-border"], .react-aria-SelectionIndicator { display: none; }
-  /* The chosen tab gets a soft orange glow behind it */
-  [data-testid="stTabs"] [role="tab"][aria-selected="true"] { background: rgba(242, 166, 90, 0.15); border-radius: 14px; }
+  /* The tabs stay at the top, the same as on a laptop (swipe them sideways to see them all) */
 
   /* No sidebar button on phones (everything is in ⚙️ instead) */
   [data-testid="stExpandSidebarButton"] { display: none; }
@@ -661,7 +625,6 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   .comic-emoji { font-size: 32px; }
   .comic-text { margin-top: 0; }
   .pledge-code { font-size: 48px; }
-  [data-testid="stTabs"] [role="tab"] p { font-size: 11px; }
 }
 
 /* 👥 Groups: the group's picture is round, like in WhatsApp */

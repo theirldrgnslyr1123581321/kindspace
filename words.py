@@ -8,7 +8,7 @@
 import streamlit as st
 
 WORDS = {
-    # The 6 tabs (short, so they fit in the bottom bar on phones)
+    # The tabs (short names, so more of them fit on a phone screen)
     "tab_check": ["✉️ Check", "✉️ जाँचें"],
     "tab_play": ["🎮 Play", "🎮 खेलें"],
     "tab_me": ["🌱 Me", "🌱 मैं"],
@@ -387,42 +387,45 @@ WORDS = {
     # 👥 The Calm Corner: our communities (communities.py)
     "tab_groups": ["👥 Calm Corner", "👥 शांत कोना"],
     "groups_title": ["👥 The Calm Corner", "👥 शांत कोना"],
-    "groups_intro": ["A place where you come across people with similar, shared interests. "
+    "groups_intro": ["In a fast-paced world, it is easy to react to everything with frustration. "
+                     "The Calm Corner helps you connect with like-minded people and take part in activities that are good for your mind and body. "
                      "Join a WhatsApp community for something you enjoy, such as walking, meditation, yoga or cycling. "
                      "Before you post, write your message here: Second Thought checks it, and then opens WhatsApp with the message ready.",
-                     "एक ऐसी जगह जहाँ आप अपनी जैसी रुचियों वाले लोगों से मिलते हैं। "
-                     "अपनी पसंद की किसी चीज़ के WhatsApp समूह से जुड़ें, जैसे सैर, ध्यान, योग या साइकिल चलाना। "
+                     "आज की तेज़ रफ़्तार दुनिया में हर बात पर झुंझलाहट आना आसान है। "
+                     "शांत कोना आपको अपने जैसी सोच वाले लोगों से जोड़ता है, और ऐसी गतिविधियों का मौका देता है जो आपके मन और शरीर के लिए अच्छी हैं। "
+                     "अपनी पसंद की किसी चीज़ के WhatsApp समुदाय से जुड़ें, जैसे सैर, ध्यान, योग या साइकिल चलाना। "
                      "पोस्ट करने से पहले अपना मैसेज यहाँ लिखें: Second Thought उसे जाँचेगा, और फिर WhatsApp में मैसेज तैयार करके खोलेगा।"],
-    "groups_rules_title": ["📌 Group rules", "📌 समूह के नियम"],
+    "groups_rules_title": ["📌 Community rules", "📌 समुदाय के नियम"],
     "groups_rules": ["1. Be kind and respectful to everyone.\n"
                      "2. Never share personal details, such as your address, school or photos of yourself.\n"
-                     "3. Each group is run by a parent, and the link is shared only with people we know.\n"
-                     "4. If anything makes you uncomfortable, leave the group and tell an adult you trust.",
+                     "3. Each community is run by a parent, and the link is shared only with people we know.\n"
+                     "4. If anything makes you uncomfortable, leave the community and tell an adult you trust.",
                      "1. सभी के साथ दयालु और सम्मानपूर्ण रहें।\n"
                      "2. अपनी निजी जानकारी कभी साझा न करें, जैसे पता, स्कूल या अपनी तस्वीरें।\n"
-                     "3. हर समूह एक अभिभावक चलाते हैं, और लिंक केवल जान-पहचान वालों को दिया जाता है।\n"
-                     "4. अगर कुछ भी असहज लगे, तो समूह छोड़ दें और किसी भरोसेमंद बड़े व्यक्ति को बताएँ।"],
-    "group_step1": ["Step 1: Join the group", "चरण 1: समूह से जुड़ें"],
+                     "3. हर समुदाय एक अभिभावक चलाते हैं, और लिंक केवल जान-पहचान वालों को दिया जाता है।\n"
+                     "4. अगर कुछ भी असहज लगे, तो समुदाय छोड़ दें और किसी भरोसेमंद बड़े व्यक्ति को बताएँ।"],
+    "groups_pick_title": ["Communities you can join", "समुदाय जिनसे आप जुड़ सकते हैं"],
+    "group_step1": ["Step 1: Join the community", "चरण 1: समुदाय से जुड़ें"],
     "group_join_note": ["This opens WhatsApp. Tap Join group. You only need to do this once.",
                         "इससे WhatsApp खुलेगा। Join group दबाएँ। यह केवल एक बार करना है।"],
     "group_step2": ["Step 2: Write your message, check it, and send it",
                     "चरण 2: अपना मैसेज लिखें, जाँचें, और भेजें"],
-    "group_join": ["➕ Join this group on WhatsApp", "➕ WhatsApp पर इस समूह से जुड़ें"],
-    "group_no_link": ["🔗 The invite link for this group will be added soon.", "🔗 इस समूह का आमंत्रण लिंक जल्द ही जोड़ा जाएगा।"],
-    "group_write": ["Write a message for the group", "समूह के लिए मैसेज लिखें"],
+    "group_join": ["➕ Join this community on WhatsApp", "➕ WhatsApp पर इस समुदाय से जुड़ें"],
+    "group_no_link": ["🔗 The invite link for this community will be added soon.", "🔗 इस समुदाय का आमंत्रण लिंक जल्द ही जोड़ा जाएगा।"],
+    "group_write": ["Write a message for the community", "समुदाय के लिए मैसेज लिखें"],
     "group_check": ["✨ Check my message", "✨ मेरा मैसेज जाँचें"],
     "group_checking": ["Second Thought is checking your message...", "Second Thought आपका मैसेज जाँच रहा है..."],
     "group_ok_title": ["✅ Your message is ready to post", "✅ आपका मैसेज पोस्ट करने के लिए तैयार है"],
-    "group_ok": ["Tap the button below. WhatsApp will open with your message ready, and you can choose the group.",
-                 "नीचे दिया बटन दबाएँ। WhatsApp आपके मैसेज के साथ खुलेगा, और आप समूह चुन सकते हैं।"],
-    "group_not_ok": ["This message could upset someone in the group.", "यह मैसेज समूह में किसी को परेशान कर सकता है।"],
+    "group_ok": ["Tap the button below. WhatsApp will open with your message ready, and you can choose the community.",
+                 "नीचे दिया बटन दबाएँ। WhatsApp आपके मैसेज के साथ खुलेगा, और आप समुदाय चुन सकते हैं।"],
+    "group_not_ok": ["This message could upset someone in the community.", "यह मैसेज समुदाय में किसी को परेशान कर सकता है।"],
     "group_rewrite": ["Please change your message and check it again.", "कृपया अपना मैसेज बदलें और फिर से जाँचें।"],
     "group_send": ["📤 Send to WhatsApp", "📤 WhatsApp पर भेजें"],
     "group_others_title": ["📨 Did someone else post something upsetting?", "📨 क्या किसी और ने कुछ परेशान करने वाला पोस्ट किया?"],
-    "group_others": ["The group's messages stay in WhatsApp; Second Thought does not read or store them. "
+    "group_others": ["The community's messages stay in WhatsApp; Second Thought does not read or store them. "
                      "To check a message, press and hold it in WhatsApp and tap Share, then Second Thought "
                      "(in the Second Thought phone app). Or copy it and use Paste and check in the Check tab.",
-                     "समूह के मैसेज WhatsApp में ही रहते हैं; Second Thought उन्हें न पढ़ता है, न सेव करता है। "
+                     "समुदाय के मैसेज WhatsApp में ही रहते हैं; Second Thought उन्हें न पढ़ता है, न सेव करता है। "
                      "किसी मैसेज को जाँचने के लिए, WhatsApp में उसे दबाकर रखें और Share दबाएँ, फिर Second Thought चुनें "
                      "(Second Thought फ़ोन ऐप में)। या उसे कॉपी करें और जाँचें टैब में पेस्ट करके जाँचें।"],
 }
