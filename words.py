@@ -30,17 +30,17 @@ WORDS = {
     "safety_title": ["🛡️ How Second Thought keeps you safe", "🛡️ Second Thought आपको कैसे सुरक्षित रखता है"],
 
     # Welcome tour (shown the first time)
-    # 4 quotes, then a welcome screen. The quotes stay in English in both languages.
-    "tour_1_title": ["💭 Before you send", "💭 भेजने से पहले"],
+    # 4 quotes, then a welcome screen. The quotes and their titles stay in English in both languages.
+    "tour_1_title": ["⏳ One second can change everything", "⏳ One second can change everything"],
     "tour_1": ["Words take a second to send, and a lifetime to forget.\n\nPause. Think. Then press send.",
                "Words take a second to send, and a lifetime to forget.\n\nPause. Think. Then press send."],
-    "tour_2_title": ["❤️ Remember", "❤️ याद रखें"],
+    "tour_2_title": ["❤️ Real people, real feelings", "❤️ Real people, real feelings"],
     "tour_2": ["Behind every screen is a real person with real feelings.\n\nYou can't unsend a feeling.",
                "Behind every screen is a real person with real feelings.\n\nYou can't unsend a feeling."],
-    "tour_3_title": ["📸", "📸"],
+    "tour_3_title": ["📸 Nothing online disappears", "📸 Nothing online disappears"],
     "tour_3": ["A message can be screenshotted and shared forever, even after you delete it.",
                "A message can be screenshotted and shared forever, even after you delete it."],
-    "tour_4_title": ["🚩", "🚩"],
+    "tour_4_title": ["🛡️ Stay safe from strangers", "🛡️ Stay safe from strangers"],
     "tour_4": ["A safe adult will never ask a child to keep secrets from their parents.",
                "A safe adult will never ask a child to keep secrets from their parents."],
     "tour_5_title": ["👋 Welcome to Second Thought", "👋 Second Thought में आपका स्वागत है"],
