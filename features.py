@@ -24,6 +24,8 @@ from words import w
 
 # The address of my website
 SITE = "https://second-thought-sparkx.streamlit.app"
+# My QR codes open this clean version: "embed=true" hides Streamlit's logo and my GitHub picture
+QR_SITE = SITE + "/?embed=true"
 
 
 # ---------- Small helper for my JavaScript buttons ----------
@@ -127,7 +129,7 @@ def share_card():
     st.subheader(w("share_title"))
     st.caption(w("share_intro"))
     left, middle, right = st.columns([1, 2, 1])
-    middle.image(qr_picture(SITE), use_container_width=True)
+    middle.image(qr_picture(QR_SITE), use_container_width=True)
     st.caption("🔗 " + SITE.replace("https://", ""))
 
 
@@ -303,7 +305,7 @@ def teacher_pledge():
     count = pledge_board()[code]
     st.markdown('<div class="pledge-code">' + code + '</div>', unsafe_allow_html=True)
     left, middle, right = st.columns([1, 2, 1])
-    middle.image(qr_picture(SITE + "/?pledge=" + code), use_container_width=True)
+    middle.image(qr_picture(QR_SITE + "&pledge=" + code), use_container_width=True)
     st.metric(w("pledge_count"), count)
     st.button(w("pledge_refresh"), use_container_width=True)   # any button reruns the page
     pledge_text()

@@ -1063,16 +1063,6 @@ if st.session_state["text"] == "big":
                 unsafe_allow_html=True)
 ui.night_sky()   # the floating lights in the background
 
-# In a phone's browser (not my Android app), the website shows Streamlit's logo and my GitHub picture
-# in the bottom corner. So there, the bottom bar floats a little higher, above them.
-if st.session_state["app_mode"] == False:
-    st.markdown("<style>@media (max-width: 640px) {"
-                " [data-testid='stTabs'] [role='tablist'] {"
-                " bottom: 64px; left: 8px; width: calc(100% - 16px);"
-                " border-radius: 22px; border-width: 1px; padding: 6px 4px; }"
-                " [data-testid='stMainBlockContainer'] { padding-bottom: 170px; } }</style>",
-                unsafe_allow_html=True)
-
 # ---------- Getting the API key ----------
 # My app uses Groq's AI. I keep the key in a file called groq_key.txt (next to app.py),
 # so I don't have to type it every time. The key is never shown on screen.
@@ -1191,9 +1181,6 @@ with help_tab:
     extras.report_helper()
 
 with learn:
-    # What Second Thought is, in one paragraph
-    st.subheader(w("about_title"))
-    st.markdown(w("about_text"))
     extras.slang_of_the_week()
     slang.slang_tab(api_key)
     extras.teacher_mode()

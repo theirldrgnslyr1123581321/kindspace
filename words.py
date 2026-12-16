@@ -320,7 +320,6 @@ WORDS = {
     "pledge_invited": ["Your teacher has invited you to take the class pledge.", "आपके शिक्षक ने आपको कक्षा प्रतिज्ञा लेने के लिए आमंत्रित किया है।"],
 
     # Header
-    "about_title": ["ℹ️ What is Second Thought?", "ℹ️ Second Thought क्या है?"],
     "about_text": ["Second Thought is an AI-powered companion that encourages people to pause and reflect before they "
                    "send or respond to a message online. It identifies hurtful language, predatory approaches by "
                    "strangers, scams and misinformation, and offers kinder alternatives, clear guidance and free "
