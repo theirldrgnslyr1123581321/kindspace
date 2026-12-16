@@ -393,6 +393,8 @@ footer { visibility: hidden; }
 /* Tagline + badges under the top bar (website only) */
 .welcome { margin: 10px 0 6px; }
 .welcome .hero-tag { margin: 0 0 10px; }
+/* What Second Thought is, under the tagline */
+.hero-about { font-size: 15px; line-height: 1.55; color: #C9D3E3; margin: 0 0 12px; max-width: 900px; }
 
 /* Helplines in the 🆘 pop-up: each row is a link that opens the dialer */
 .help-row {
@@ -604,8 +606,9 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   .st-key-topbar .stButton button,
   .st-key-topbar [data-testid="stPopover"] button { width: 38px; height: 38px; min-height: 38px; }
 
-  /* The tagline and badges are hidden on phones */
-  .welcome { display: none; }
+  /* Phones show the tagline and what Second Thought is, but not the badges (to save space) */
+  .welcome .badges { display: none; }
+  .hero-about { font-size: 13.5px; line-height: 1.5; }
 
   /* The tabs stay at the top, the same as on a laptop (swipe them sideways to see them all) */
 

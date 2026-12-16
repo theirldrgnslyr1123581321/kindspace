@@ -23,7 +23,7 @@ import test_safety   # my safety tests (test_safety.py)
 import ui            # cards and my style (ui.py)
 import demo          # saved answers for Demo mode (demo.py)
 import extras        # quiz, challenge, stats, calm-down, checklist... (extras.py)
-import communities   # 👥 The Calm Corner: interest communities on WhatsApp (communities.py)
+import communities   # 👥 The Calm Corner: communities you can join on WhatsApp (communities.py)
 import features      # read aloud, paste, QR code, certificate, class pledge, stories (features.py)
 import talk          # "Talk it out" chat (talk.py)
 from words import w  # my words in English and Hindi (words.py)
@@ -1106,12 +1106,17 @@ with st.sidebar:
 top_bar(api_key)
 features.impact_strip()   # 🌍 how many messages everyone has checked
 
-# On the website (not in my Android app) I also show the tagline and what Second Thought can do.
-# On phones, style.css hides this part to save space.
-if st.session_state["app_mode"] == False:
+# On the website (not in my Android app) I also show the tagline, what Second Thought is, and what it can do.
+# On phones, style.css hides the badges to save space.
+# My Android app already shows the tagline itself, so there I only show what Second Thought is.
+if st.session_state["app_mode"] == True:
+    st.markdown('<div class="welcome"><p class="hero-about">' + w("about_text") + '</p></div>',
+                unsafe_allow_html=True)
+else:
     st.markdown(
         '<div class="welcome">'
         + '<div class="hero-tag">' + w("tagline") + '</div>'
+        + '<p class="hero-about">' + w("about_text") + '</p>'
         + '<div class="badges">'
         + '<span class="badge">' + w("badge_layers") + '</span>'
         + '<span class="badge">' + w("badge_lang").replace("&", "&amp;") + '</span>'
@@ -1176,6 +1181,9 @@ with help_tab:
     extras.report_helper()
 
 with learn:
+    # What Second Thought is, in one paragraph
+    st.subheader(w("about_title"))
+    st.markdown(w("about_text"))
     extras.slang_of_the_week()
     slang.slang_tab(api_key)
     extras.teacher_mode()

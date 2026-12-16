@@ -37,6 +37,7 @@
 .status-off { background: #FCE3CC; color: #8A3F12; border-color: #F2C49B; }
 .badge { background: rgba(255, 255, 255, 0.8); color: #1E2A44; border-color: rgba(30, 42, 68, 0.12); }
 .hero-tag { color: #4A5670; }
+.hero-about { color: #4A5670; }
 
 /* Text boxes, uploader, expander */
 [data-testid="stTextArea"] textarea,
