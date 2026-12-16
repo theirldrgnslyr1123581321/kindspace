@@ -78,7 +78,7 @@
 .stButton > button[kind="tertiary"] { background: transparent; }
 
 /* Tabs */
-[data-testid="stTabs"] [role="tablist"] { background: rgba(255, 255, 255, 0.75); border-color: rgba(30, 42, 68, 0.12); }
+[data-testid="stTabs"] [role="tablist"] { background: rgba(255, 255, 255, 0.95); border-color: rgba(30, 42, 68, 0.12); }
 [data-testid="stTabs"] [role="tab"] p { color: #4A5670; }
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #B5541A; text-shadow: none; }
 

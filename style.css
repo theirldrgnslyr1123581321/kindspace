@@ -246,6 +246,53 @@ footer { visibility: hidden; }
   text-shadow: 0 0 12px rgba(242, 166, 90, 0.7);
 }
 
+/* The tabs are a bar at the BOTTOM of the screen, like a real app (on laptops and phones) */
+[data-testid="stTabs"] [role="tablist"] {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(700px, calc(100vw - 16px));
+  z-index: 100;
+  clip-path: none;
+  border-radius: 22px;
+  padding: 6px 4px;
+  gap: 0;
+  background: rgba(10, 15, 39, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: visible;
+}
+/* When the sidebar is open on a laptop, the bar moves right so the sidebar doesn't cover it */
+@media (min-width: 641px) {
+  body:has([data-testid="stSidebar"][data-collapsed="false"]) [data-testid="stTabs"] [role="tablist"] {
+    left: calc(50% + var(--sidebar-half, 150px));
+    width: min(700px, calc(100vw - 2 * var(--sidebar-half, 150px) - 32px));
+  }
+}
+[data-testid="stTabs"] [role="tab"] {
+  flex: 1;
+  justify-content: center;
+  padding: 6px 0;
+  height: auto;
+}
+/* min-content puts the emoji on top and the word under it */
+[data-testid="stTabs"] [role="tab"] p {
+  width: min-content;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-transform: none;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+[data-baseweb="tab-highlight"], [data-baseweb="tab-border"], .react-aria-SelectionIndicator { display: none; }
+/* The chosen tab gets a soft orange glow behind it */
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] { background: rgba(242, 166, 90, 0.15); border-radius: 14px; }
+/* Space at the end of the page, so the bar never covers the last thing */
+[data-testid="stMainBlockContainer"] { padding-bottom: 120px; }
+
 /* Buttons */
 .stButton > button {
   border-radius: 16px;
@@ -610,7 +657,18 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   .welcome .badges { display: none; }
   .hero-about { font-size: 13.5px; line-height: 1.5; }
 
-  /* The tabs stay at the top, the same as on a laptop (swipe them sideways to see them all) */
+  /* On a phone the bottom bar goes right to the edges, like a real app */
+  [data-testid="stTabs"] [role="tablist"] {
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    border-radius: 22px 22px 0 0;
+    border-width: 1px 0 0 0;
+    padding: 6px 4px 10px;
+  }
+  [data-testid="stTabs"] [role="tab"] p { font-size: 12px; }
+  [data-testid="stMainBlockContainer"] { padding-bottom: 110px; }
 
   /* No sidebar button on phones (everything is in ⚙️ instead) */
   [data-testid="stExpandSidebarButton"] { display: none; }
