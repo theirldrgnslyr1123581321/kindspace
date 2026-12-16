@@ -30,21 +30,20 @@ WORDS = {
     "safety_title": ["🛡️ How Second Thought keeps you safe", "🛡️ Second Thought आपको कैसे सुरक्षित रखता है"],
 
     # Welcome tour (shown the first time)
-    "tour_1_title": ["👋 Welcome to Second Thought", "👋 Second Thought में आपका स्वागत है"],
-    "tour_1": ["Before you send a message, Second Thought helps you understand how it might make the other person feel.",
-               "मैसेज भेजने से पहले Second Thought आपको यह समझने में मदद करता है कि सामने वाले व्यक्ति को कैसा महसूस हो सकता है।"],
-    "tour_2_title": ["📨 Received an unkind message?", "📨 क्या किसी ने आपको बुरा मैसेज भेजा है?"],
-    "tour_2": ["You can also check messages that other people send to you. Second Thought will explain what to do next, and remind you that it is not your fault.",
-               "आप दूसरों के भेजे हुए मैसेज भी जाँच सकते हैं। Second Thought बताएगा कि आगे क्या करना है, और याद दिलाएगा कि इसमें आपकी कोई गलती नहीं है।"],
-    "tour_3_title": ["🔒 How your messages are kept private", "🔒 आपके मैसेज कैसे निजी रखे जाते हैं"],
-    "tour_3": ["When you check a message, Second Thought first hides any phone numbers or email addresses. "
-               "It then sends the message to Groq, the company that runs the AI, which reads it and writes an answer. "
-               "Second Thought does not store your message. Please never type a password or your home address. "
-               "If you need help at any time, tap 🆘.",
-               "जब आप कोई मैसेज जाँचते हैं, तो Second Thought सबसे पहले उसमें से फ़ोन नंबर और ईमेल पते छिपा देता है। "
-               "फिर वह मैसेज Groq नाम की कंपनी को भेजा जाता है, जिसका AI उसे पढ़कर जवाब लिखता है। "
-               "Second Thought आपका मैसेज संग्रहीत (सेव) नहीं करता। कृपया कभी भी पासवर्ड या घर का पता न लिखें। "
-               "किसी भी समय मदद चाहिए तो 🆘 दबाएँ।"],
+    # 4 quotes, then a welcome screen. The quotes stay in English in both languages.
+    "tour_1_title": ["💭 Before you send", "💭 भेजने से पहले"],
+    "tour_1": ["Words take a second to send, and a lifetime to forget.\n\nPause. Think. Then press send.",
+               "Words take a second to send, and a lifetime to forget.\n\nPause. Think. Then press send."],
+    "tour_2_title": ["❤️ Remember", "❤️ याद रखें"],
+    "tour_2": ["Behind every screen is a real person with real feelings.\n\nYou can't unsend a feeling.",
+               "Behind every screen is a real person with real feelings.\n\nYou can't unsend a feeling."],
+    "tour_3_title": ["📸", "📸"],
+    "tour_3": ["A message can be screenshotted and shared forever, even after you delete it.",
+               "A message can be screenshotted and shared forever, even after you delete it."],
+    "tour_4_title": ["🚩", "🚩"],
+    "tour_4": ["A safe adult will never ask a child to keep secrets from their parents.",
+               "A safe adult will never ask a child to keep secrets from their parents."],
+    "tour_5_title": ["👋 Welcome to Second Thought", "👋 Second Thought में आपका स्वागत है"],
     "tour_next": ["Next →", "आगे →"],
     "tour_go": ["Get started 🚀", "शुरू करें 🚀"],
     "tour_skip": ["Skip", "छोड़ें"],

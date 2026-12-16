@@ -958,13 +958,16 @@ def top_bar(api_key):
 
 
 def welcome_tour():
-    # 3 quick screens the very first time someone opens Second Thought
-    steps = [["tour_1_title", "tour_1"], ["tour_2_title", "tour_2"], ["tour_3_title", "tour_3"]]
+    # 5 quick screens the very first time someone opens Second Thought:
+    # 4 quotes, then "Welcome" with just the Get started button (it has no text, so "")
+    steps = [["tour_1_title", "tour_1"], ["tour_2_title", "tour_2"], ["tour_3_title", "tour_3"],
+             ["tour_4_title", "tour_4"], ["tour_5_title", ""]]
     step = st.session_state.get("tour_step", 0)
 
     @st.dialog(w(steps[step][0]), dismissible=False)
     def tour_box():
-        st.write(w(steps[step][1]))
+        if steps[step][1] != "":
+            st.markdown("#### " + w(steps[step][1]).replace("\n\n", "\n\n#### "))
         st.caption("● " * (step + 1) + "○ " * (len(steps) - step - 1))
         finished = False
         if step < len(steps) - 1:
