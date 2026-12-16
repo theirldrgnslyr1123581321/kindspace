@@ -146,6 +146,36 @@ NEWS_WORDS = [
     "बंद रहेंगे", "बंद रहेगा", "सरकार ने",
 ]
 
+# 🚩 Stranger alert: strangers online often use sweet, "sugar-coated" words to trick children.
+# They do 3 things: 1. ask the child to keep SECRETS from their parents,
+#                   2. say very SWEET things (flattery, gifts),
+#                   3. ASK for private things (school, address, photos, meeting up).
+# A secret from parents is always a warning sign on its own.
+# Sweet words alone are not (friends are sweet too), so I need SWEET + ASK, or 2 ASKS.
+SECRET_WORDS = [
+    "dont tell your parents", "dont tell ur parents", "dont tell your mom", "dont tell ur mom", "dont tell your mum", "dont tell your dad",
+    "dont tell your mummy", "dont tell your papa", "dont tell your family", "dont tell your teacher",
+    "your parents dont need to know", "your parents wont understand", "our little secret",
+    "delete this chat", "delete our chat", "delete these messages", "delete my messages",
+    "mummy papa ko mat batana", "parents ko mat batana", "ghar pe mat batana", "ghar par mat batana",
+    "मम्मी पापा को मत बताना", "घर पर मत बताना", "किसी को मत बताना",
+]
+SWEET_WORDS = [
+    "you are so mature", "mature for your age", "you are so special", "you are special to me",
+    "only i understand you", "nobody understands you like i do", "you can trust me",
+    "i will buy you", "i will give you", "i can give you", "free robux", "free skins",
+    "you are so pretty", "you are so cute", "you are my best friend", "i care about you more",
+    "tum bahut special ho", "tum bahut mature ho",
+]
+ASK_WORDS = [
+    "which school", "what school", "where do you live", "your address", "ur address", "send your location",
+    "send me a photo", "send me a pic", "send me a selfie", "send a photo", "send a pic", "send pics",
+    "are you alone", "home alone", "lets meet", "meet me", "can we meet", "meet up",
+    "how old are you", "whats your age", "add me on snapchat", "video call me", "call me at night",
+    "kaunse school", "kahan rehte ho", "photo bhejo", "pic bhejo", "akele ho", "milte hain",
+    "कौन से स्कूल", "कहाँ रहते हो", "फोटो भेजो", "अकेले हो",
+]
+
 # Helplines in India (shown when someone sounds very sad)
 HELPLINES = [
     ["Tele-MANAS (free mental health helpline, 24x7)", "14416"],
@@ -300,6 +330,28 @@ def find_rumour_words(message):
             news.append(phrase)
     if len(forward) > 0 and len(news) > 0:
         return forward + news
+    return []
+
+
+def find_stranger_words(message):
+    # Finds the tricks strangers use on children.
+    # Warning if: a secret from parents, OR sweet words + asking for something, OR 2 asks.
+    # Otherwise it gives back an empty list.
+    text = clean_message(message)
+    secret = []
+    sweet = []
+    ask = []
+    for phrase in SECRET_WORDS:
+        if has_phrase(text, phrase):
+            secret.append(phrase)
+    for phrase in SWEET_WORDS:
+        if has_phrase(text, phrase):
+            sweet.append(phrase)
+    for phrase in ASK_WORDS:
+        if has_phrase(text, phrase):
+            ask.append(phrase)
+    if len(secret) > 0 or (len(sweet) > 0 and len(ask) > 0) or len(ask) >= 2:
+        return secret + sweet + ask
     return []
 
 

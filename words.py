@@ -148,6 +148,23 @@ WORDS = {
                      "3. पैसे या गिफ़्ट कार्ड न भेजें।\n"
                      "4. यह मैसेज अपने माता-पिता को दिखाएँ।\n"
                      "5. cybercrime.gov.in पर रिपोर्ट करें या 1930 पर कॉल करें (मुफ़्त साइबर क्राइम हेल्पलाइन)।"],
+    "r_stranger_title": ["🚩 Be careful: this sounds like a stranger trying to trick you",
+                         "🚩 सावधान: लगता है कोई अजनबी आपको बहला रहा है"],
+    "r_stranger_reason": ["People who want to trick children often use very sweet words first. Asking for secrets from your parents, photos, your school, where you live or to meet are warning signs.",
+                          "बच्चों को बहलाने वाले लोग अक्सर पहले बहुत मीठी बातें करते हैं। माता-पिता से राज़ रखने को कहना, फ़ोटो, आपका स्कूल, घर का पता माँगना या मिलने को कहना खतरे के संकेत हैं।"],
+    "r_stranger_not_fault": ["This is NOT your fault, and you are not in trouble. A safe person never asks a child to keep secrets from their parents.",
+                             "यह आपकी गलती नहीं है, और आप किसी मुसीबत में नहीं हैं। एक सुरक्षित इंसान कभी किसी बच्चे से माता-पिता से राज़ रखने को नहीं कहता।"],
+    "r_stranger_steps_title": ["🛡️ What to do now", "🛡️ अब क्या करें"],
+    "r_stranger_steps": ["1. Stop replying. You don't owe them an answer.\n"
+                         "2. Never share your school, address, photos or when you are alone.\n"
+                         "3. Never meet someone you only know online.\n"
+                         "4. Show this chat to a parent or teacher RIGHT NOW. Don't delete it.\n"
+                         "5. Block and report them. You can call Childline 1098 or the cybercrime helpline 1930.",
+                         "1. जवाब देना बंद करें। आपको उन्हें जवाब देने की ज़रूरत नहीं है।\n"
+                         "2. अपना स्कूल, पता, फ़ोटो या आप कब अकेले हैं, कभी न बताएँ।\n"
+                         "3. जिसे आप सिर्फ़ ऑनलाइन जानते हैं, उससे कभी न मिलें।\n"
+                         "4. यह चैट अभी माता-पिता या शिक्षक को दिखाएँ। इसे डिलीट न करें।\n"
+                         "5. उन्हें ब्लॉक और रिपोर्ट करें। आप चाइल्डलाइन 1098 या साइबर क्राइम हेल्पलाइन 1930 पर कॉल कर सकते हैं।"],
     "r_scam_send": ["Please do not forward this. It could trick your friends into losing money or their accounts.",
                     "कृपया इसे आगे न भेजें। इससे आपके मित्रों के पैसे या अकाउंट खो सकते हैं।"],
     "h_read": ["You are not alone. Please talk to an adult you trust, or call 14416 for free.",
@@ -341,6 +358,7 @@ WORDS = {
     "meter_fake": ["Check first", "पहले जाँचें"],
     "meter_hurtful": ["Hurtful", "दुख पहुँचाने वाला"],
     "meter_scam": ["Scam", "धोखाधड़ी"],
+    "meter_stranger": ["Stranger alert", "अजनबी से सावधान"],
     "you": ["You", "आप"],
     "them": ["Someone", "कोई"],
 

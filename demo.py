@@ -137,6 +137,22 @@ DEMO_ANSWERS = {
             "support_message": "Well done for checking first. You have just avoided a scam.",
         },
     },
+    "you're so mature for your age 😊 which school do you go to? don't tell your parents we talk ok": {
+        "send": {
+            "label": "stranger",
+            "reason": "Praise like \"so mature\", asking which school you go to, and \"don't tell your parents\" are tricks strangers use on children.",
+            "feelings": "",
+            "kinder_version": "",
+            "support_message": "Checking this was the right thing to do.",
+        },
+        "received": {
+            "label": "stranger",
+            "reason": "This person is using sweet words to get your school name and wants you to hide the chat from your parents. Those are warning signs.",
+            "feelings": "",
+            "kinder_version": "",
+            "support_message": "You did the right thing by checking. Please show a parent now.",
+        },
+    },
     "Great match today! You played really well 🙌": {
         "send": {
             "label": "kind",

@@ -98,6 +98,33 @@ RUMOUR_TESTS = [
 ]
 
 
+# Tests for the 🚩 STRANGER finder. Each test is: [message, is it a stranger trick?]
+STRANGER_TESTS = [
+    ["You're so mature for your age. Which school do you go to?", True],
+    ["This is our little secret ok? Don't tell your parents", True],
+    ["I will give you free robux, just send me a pic", True],
+    ["Are you home alone? Let's meet near the park", True],
+    ["Delete this chat after reading", True],
+    ["Tum bahut mature ho. Mummy papa ko mat batana", True],
+    # Normal messages (must NOT be flagged)
+    ["You're so cute in this photo haha", False],
+    ["Don't tell mom about the surprise party!", False],
+    ["Which school are you going to for the match?", False],
+    ["Let's meet at the library at 5", False],
+]
+
+
+def run_stranger_tests():
+    results = []
+    for test in STRANGER_TESTS:
+        got = len(safety.find_stranger_words(test[0])) > 0
+        if got == test[1]:
+            results.append(["PASS", test[0]])
+        else:
+            results.append(["FAIL", test[0]])
+    return results
+
+
 def run_rumour_tests():
     results = []
     for test in RUMOUR_TESTS:
@@ -181,3 +208,10 @@ if __name__ == "__main__":
         if result[0] == "PASS":
             passed = passed + 1
     print(passed, "out of", len(RUMOUR_TESTS), "rumour tests passed")
+
+    passed = 0
+    for result in run_stranger_tests():
+        print(result[0], "|", result[1])
+        if result[0] == "PASS":
+            passed = passed + 1
+    print(passed, "out of", len(STRANGER_TESTS), "stranger tests passed")
