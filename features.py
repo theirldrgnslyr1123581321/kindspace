@@ -169,7 +169,7 @@ def make_certificate(name, streak):
         [575, "made " + str(streak) + " kind choices online with Second Thought", 38, navy],
         [630, "and always thinks before sending.", 38, navy],
         [760, today, 30, navy],
-        [870, "Second Thought  -  Think before you send. Grow up kind online.", 26, orange],
+        [870, "Second Thought  -  Think before you act.", 26, orange],
     ]
     for line in lines:
         pen.text((700, line[0]), line[1], font=font(line[2]), fill=line[3], anchor="mm")
@@ -514,7 +514,7 @@ def make_week_picture(stats, streak):
         pen.text((x + 200, y + 100), str(boxes[i][0]), font=font(110), fill=orange, anchor="mm")
         pen.text((x + 200, y + 190), boxes[i][1], font=font(36), fill=cream, anchor="mm")
 
-    pen.text((540, 960), "Think before you send.  -  Second Thought", font=font(34), fill=orange, anchor="mm")
+    pen.text((540, 960), "Think before you act.  -  Second Thought", font=font(34), fill=orange, anchor="mm")
     file = io.BytesIO()
     picture.save(file, format="PNG")
     return file.getvalue()

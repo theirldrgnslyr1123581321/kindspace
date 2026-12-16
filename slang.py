@@ -1,5 +1,5 @@
 # slang.py - the Slang Decoder tab
-# Parents and teachers often don't know what kids' internet slang means.
+# Parents, grandparents and teachers often don't know what kids' internet slang means.
 # Type a word and Second Thought explains it, and says if it is usually hurtful.
 #
 # I have my own small dictionary (works offline).
@@ -130,7 +130,7 @@ def show_meaning(word, meaning, level, example, tip):
 
 def slang_tab(api_key):
     st.subheader("🔤 Slang Decoder")
-    st.write("For parents and teachers: don't know what a word means? Type it here.")
+    st.write("For parents, grandparents and teachers: don't know what a word means? Type it here.")
 
     st.caption("Common words:")
     columns = st.columns(4)

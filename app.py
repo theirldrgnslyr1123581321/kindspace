@@ -23,7 +23,7 @@ import test_safety   # my safety tests (test_safety.py)
 import ui            # cards and my style (ui.py)
 import demo          # saved answers for Demo mode (demo.py)
 import extras        # quiz, challenge, stats, calm-down, checklist... (extras.py)
-import communities   # 👥 interest groups on WhatsApp (communities.py)
+import communities   # 👥 The Calm Corner: interest communities on WhatsApp (communities.py)
 import features      # read aloud, paste, QR code, certificate, class pledge, stories (features.py)
 import talk          # "Talk it out" chat (talk.py)
 from words import w  # my words in English and Hindi (words.py)
@@ -459,7 +459,7 @@ def show_helplines(about_friend=False):
     )
 
 
-# ---------- Tab 1: Think Before You Send ----------
+# ---------- Tab 1: Think Before You Act ----------
 
 def check_tab(api_key):
     judge_banner()   # only shows while the 🎬 judge demo is playing

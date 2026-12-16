@@ -320,8 +320,8 @@ WORDS = {
     "pledge_invited": ["Your teacher has invited you to take the class pledge.", "आपके शिक्षक ने आपको कक्षा प्रतिज्ञा लेने के लिए आमंत्रित किया है।"],
 
     # Header
-    "tagline": ["Think before you send. Grow up kind online.",
-                "भेजने से पहले सोचें। ऑनलाइन दयालु बनें।"],
+    "tagline": ["Think before you act.",
+                "कुछ करने से पहले सोचें।"],
     "ai_on": ["AI connected", "AI जुड़ा है"],
     "ai_off": ["Offline mode", "ऑफ़लाइन मोड"],
     "badge_layers": ["🛡️ 2 safety layers", "🛡️ 2 सुरक्षा परतें"],
@@ -384,11 +384,13 @@ WORDS = {
     "reset": ["↺ Reset my streak", "↺ मेरी स्ट्रीक फिर से शुरू करें"],
     "nothing_saved": ["🛡️ Second Thought does not store your messages. To check them, it sends them to Groq, the company that runs the AI. Only your streak and settings are kept, on this device.",
                       "🛡️ Second Thought आपके मैसेज सेव नहीं करता। जाँचने के लिए वह उन्हें Groq को भेजता है, जो AI चलाने वाली कंपनी है। केवल आपकी स्ट्रीक और सेटिंग्स इसी डिवाइस पर रखी जाती हैं।"],
-    # 👥 Groups (communities.py)
-    "tab_groups": ["👥 Groups", "👥 समूह"],
-    "groups_title": ["👥 Interest groups", "👥 रुचि समूह"],
-    "groups_intro": ["Join a WhatsApp group for something you enjoy, such as walking, meditation, yoga or cycling. "
+    # 👥 The Calm Corner: our communities (communities.py)
+    "tab_groups": ["👥 Calm Corner", "👥 शांत कोना"],
+    "groups_title": ["👥 The Calm Corner", "👥 शांत कोना"],
+    "groups_intro": ["A place where you come across people with similar, shared interests. "
+                     "Join a WhatsApp community for something you enjoy, such as walking, meditation, yoga or cycling. "
                      "Before you post, write your message here: Second Thought checks it, and then opens WhatsApp with the message ready.",
+                     "एक ऐसी जगह जहाँ आप अपनी जैसी रुचियों वाले लोगों से मिलते हैं। "
                      "अपनी पसंद की किसी चीज़ के WhatsApp समूह से जुड़ें, जैसे सैर, ध्यान, योग या साइकिल चलाना। "
                      "पोस्ट करने से पहले अपना मैसेज यहाँ लिखें: Second Thought उसे जाँचेगा, और फिर WhatsApp में मैसेज तैयार करके खोलेगा।"],
     "groups_rules_title": ["📌 Group rules", "📌 समूह के नियम"],

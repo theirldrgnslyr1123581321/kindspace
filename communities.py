@@ -1,5 +1,5 @@
 # communities.py
-# 👥 Groups: 6 interest communities on WhatsApp (morning walk, meditation, yoga...).
+# 👥 The Calm Corner: 6 interest communities on WhatsApp (morning walk, meditation, yoga...).
 # Step 1: join the group on WhatsApp. Step 2: write a message, Second Thought checks it, then send it.
 #
 # The chatting happens IN WHATSAPP, not in Second Thought. Second Thought never stores

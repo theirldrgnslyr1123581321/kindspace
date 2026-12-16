@@ -1,12 +1,12 @@
 # 💬 Second Thought
 
-**Think before you send. Grow up kind online.**
+**Think before you act.**
 
 My project for Techfest SparkX 2026, theme J2: Digital Safety & Emotional Wellbeing.
 
 ## What it does
 - **✉️ Check a Message:** checks a message (or a chat screenshot) before you send it, or after someone sends it to you. It explains how it might feel, suggests a kinder version, and understands Gen Z slang, emojis, Hindi and Hinglish.
-- **🎮 Life Online:** a game where you grow up online from age 10 to 18. The AI writes a new situation every year.
+- **🎮 Life Online:** a game with 10 online problems. For each one, you choose what to do, and the AI writes a new situation. Anyone can play.
 - **🔤 Slang Decoder:** explains kids' slang to parents and teachers.
 - **🏅 Kindness badges:** for every kind choice.
 
