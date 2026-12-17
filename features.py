@@ -16,6 +16,7 @@ import os
 import random
 import threading
 
+import pandas
 import qrcode
 import requests
 import streamlit as st
@@ -499,6 +500,105 @@ def impact_strip():
         percent = round(100 * board["yes"] / votes)
         parts.append("👍 " + str(percent) + "% " + w("impact_helpful"))
     st.markdown('<div class="impact">' + " · ".join(parts) + '</div>', unsafe_allow_html=True)
+
+
+# ---------- 📊 Live impact chart (in the Feedback tab) ----------
+# Reads my counter Google Sheet and counts the "checked" rows for each day.
+# Only real numbers: nothing here is made up.
+
+@st.cache_data(ttl=300)   # read the sheet again at most every 5 minutes
+def checks_per_day():
+    days = {}   # "12/17/2026": 8
+    if COUNTER_CSV == "":
+        return days
+    try:
+        sheet = requests.get(COUNTER_CSV, timeout=10).text
+    except Exception:
+        return days
+    for row in sheet.splitlines()[1:]:   # skip the column names
+        parts = row.split(",")
+        word = parts[-1].strip().strip('"')
+        day = parts[0].strip().strip('"').split(" ")[0]   # "12/17/2026 16:27:21" -> "12/17/2026"
+        if word == "checked":
+            days[day] = days.get(day, 0) + 1
+    return days
+
+
+def impact_chart():
+    st.subheader(w("chart_title"))
+    st.caption(w("chart_caption"))
+
+    # 3 big numbers
+    board = impact_board()
+    left, middle, right = st.columns(3)
+    left.metric(w("chart_checked"), board["checked"])
+    middle.metric(w("chart_kinder"), board["kinder"])
+    votes = board["yes"] + board["no"]
+    if votes > 0:
+        right.metric(w("chart_helpful"), str(round(100 * board["yes"] / votes)) + "%")
+
+    # A bar for each day
+    days = checks_per_day()
+    if len(days) == 0:
+        st.info(w("chart_empty"))
+        return
+    if len(days) == 1:
+        # One bar alone isn't a useful chart, so it waits for the 2nd day
+        st.caption(w("chart_soon"))
+        return
+    labels = []
+    numbers = []
+    for day in days:   # the sheet is already in time order
+        date = datetime.datetime.strptime(day, "%m/%d/%Y")
+        labels.append(date.strftime("%d %b"))   # "17 Dec"
+        numbers.append(days[day])
+    table = pandas.DataFrame({"Day": labels, w("chart_checked"): numbers})
+    st.bar_chart(table, x="Day", y=w("chart_checked"), color="#F2A65A", sort=False, height=260)
+
+
+# ---------- 🗓️ Tip of the day ----------
+# One short safety tip. It changes every day (everyone sees the same tip on the same day).
+TIPS = [
+    ["Never share your OTP, not even with a friend or someone who says they're from the bank.",
+     "अपना OTP कभी किसी को न बताएँ, दोस्त को भी नहीं, और बैंक वाला बनकर पूछने वाले को भी नहीं।"],
+    ["Angry? Wait 10 minutes before you reply. The message will still be there.",
+     "गुस्सा आ रहा है? जवाब देने से पहले 10 मिनट रुकें। मैसेज कहीं नहीं जाएगा।"],
+    ["A safe adult never asks a child to keep secrets from their parents.",
+     "एक सुरक्षित बड़ा व्यक्ति कभी बच्चे से माता-पिता से बातें छिपाने को नहीं कहता।"],
+    ["Before you forward it, check it. If you're not sure it's true, don't send it.",
+     "फॉरवर्ड करने से पहले जाँचें। अगर पक्का नहीं कि यह सच है, तो न भेजें।"],
+    ["You can't win a lucky draw you never entered.",
+     "जिस लकी ड्रॉ में आपने हिस्सा ही नहीं लिया, उसे आप जीत नहीं सकते।"],
+    ["Use a different password for every app, and never share it.",
+     "हर ऐप के लिए अलग पासवर्ड रखें, और उसे किसी को न बताएँ।"],
+    ["Seen someone being bullied? A kind message to them can mean a lot.",
+     "किसी को परेशान होते देखा? उन्हें भेजा एक प्यार भरा मैसेज बहुत मायने रख सकता है।"],
+    ["Turn off your location in photos before you post them.",
+     "फोटो पोस्ट करने से पहले उसमें लोकेशन बंद कर दें।"],
+    ["Scammed or threatened online? Call 1930 or report at cybercrime.gov.in.",
+     "ऑनलाइन ठगी या धमकी? 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।"],
+    ["Put your phone away an hour before bed. Your mind needs rest too.",
+     "सोने से एक घंटा पहले फ़ोन दूर रख दें। आपके दिमाग को भी आराम चाहिए।"],
+    ["A screenshot lasts forever, even if you delete the message.",
+     "मैसेज डिलीट कर दें, फिर भी उसका स्क्रीनशॉट हमेशा रह सकता है।"],
+    ["Feeling low? Talk to someone you trust, or call Tele-MANAS 14416 for free.",
+     "मन उदास है? किसी भरोसेमंद व्यक्ति से बात करें, या Tele-MANAS 14416 पर मुफ़्त कॉल करें।"],
+    ["Someone online you've never met is still a stranger, however friendly they seem.",
+     "ऑनलाइन कोई जिससे आप कभी मिले नहीं, वह अजनबी ही है, चाहे कितना भी अच्छा लगे।"],
+    ["If a message makes you rush, slow down. Scammers want you to panic.",
+     "अगर कोई मैसेज जल्दबाज़ी करवाए, तो रुकिए। स्कैमर चाहते हैं कि आप घबरा जाएँ।"],
+]
+
+
+def tip_of_the_day():
+    # toordinal() turns today's date into a number that goes up by 1 every day.
+    # % len(TIPS) keeps it inside the list, so after the last tip it starts again.
+    number = datetime.date.today().toordinal() % len(TIPS)
+    tip = TIPS[number][0]
+    if st.session_state.get("lang") == "hi":
+        tip = TIPS[number][1]
+    st.markdown('<div class="tip"><b>' + w("tip_label") + '</b> ' + html.escape(tip) + '</div>',
+                unsafe_allow_html=True)
 
 
 def helpful_vote(key):

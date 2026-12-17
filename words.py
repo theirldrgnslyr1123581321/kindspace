@@ -25,13 +25,40 @@ WORDS = {
     "sq_title": ["🎯 Safe or Stranger?", "🎯 सुरक्षित या अजनबी?"],
     "sq_intro": ["5 messages from someone online. Is each one safe, or a stranger trying to trick you?",
                  "किसी ऑनलाइन व्यक्ति के 5 मैसेज। हर मैसेज सुरक्षित है, या कोई अजनबी आपको धोखा देने की कोशिश कर रहा है?"],
-    "sq_safe": ["✅ Safe", "✅ सुरक्षित"],
-    "sq_stranger": ["🚩 Stranger", "🚩 अजनबी"],
+    "sq_good": ["✅ Safe", "✅ सुरक्षित"],
+    "sq_bad": ["🚩 Stranger", "🚩 अजनबी"],
     "sq_perfect": ["Perfect! You can spot a stranger's tricks.", "बहुत बढ़िया! आप अजनबी की चालें पहचान सकते हैं।"],
     "sq_end": ["Good try! Play again to get 5 out of 5.", "अच्छा प्रयास! 5 में से 5 के लिए फिर से खेलें।"],
     "sq_remember": ["Remember: a safe person never asks you to keep secrets from your parents. If a message feels wrong, show a trusted adult.",
                     "याद रखें: एक सुरक्षित व्यक्ति कभी आपसे माता-पिता से बातें छिपाने को नहीं कहता। अगर कोई मैसेज गलत लगे, तो किसी भरोसेमंद बड़े को दिखाएँ।"],
     "sq_again": ["🔁 Play again (new messages)", "🔁 फिर से खेलें (नए मैसेज)"],
+
+    # 🕵️ Scam or Real? quiz (stranger_quiz.py). The messages stay in English.
+    "play_scam": ["🕵️ Scam or Real?", "🕵️ स्कैम या असली?"],
+    "scam_title": ["🕵️ Scam or Real?", "🕵️ स्कैम या असली?"],
+    "scam_intro": ["5 messages like the ones on your phone. Is each one real, or a scam? Great for parents and grandparents too.",
+                   "आपके फ़ोन जैसे 5 मैसेज। हर मैसेज असली है, या स्कैम? माता-पिता और दादा-दादी के लिए भी बढ़िया।"],
+    "scam_good": ["✅ Real", "✅ असली"],
+    "scam_bad": ["🚩 Scam", "🚩 स्कैम"],
+    "scam_perfect": ["Perfect! Scammers can't fool you.", "बहुत बढ़िया! स्कैमर आपको धोखा नहीं दे सकते।"],
+    "scam_end": ["Good try! Play again to get 5 out of 5.", "अच्छा प्रयास! 5 में से 5 के लिए फिर से खेलें।"],
+    "scam_remember": ["Remember: never share an OTP, never pay to \"claim a prize\", and if you are scammed, call 1930 straight away.",
+                      "याद रखें: कभी OTP न बताएँ, \"इनाम पाने\" के लिए कभी पैसे न दें, और ठगी हो जाए तो तुरंत 1930 पर कॉल करें।"],
+    "scam_again": ["🔁 Play again (new messages)", "🔁 फिर से खेलें (नए मैसेज)"],
+
+    # 🗓️ Tip of the day (features.py)
+    "tip_label": ["🗓️ Tip of the day", "🗓️ आज की सलाह"],
+
+    # 📊 Live impact chart (features.py, in the Feedback tab)
+    "chart_title": ["📊 Second Thought so far", "📊 अब तक Second Thought"],
+    "chart_caption": ["Real numbers: every message checked with Second Thought, day by day. Only numbers are saved, never messages.",
+                      "असली आँकड़े: Second Thought से हर दिन जाँचे गए मैसेज। सिर्फ़ गिनती सेव होती है, मैसेज कभी नहीं।"],
+    "chart_checked": ["Messages checked", "जाँचे गए मैसेज"],
+    "chart_kinder": ["Made kinder", "नरम बनाए गए"],
+    "chart_helpful": ["Found it helpful", "मददगार लगा"],
+    "chart_soon": ["📈 A day-by-day chart appears here from the 2nd day.",
+                   "📈 दूसरे दिन से यहाँ हर दिन का चार्ट दिखेगा।"],
+    "chart_empty": ["No numbers yet. Check a message and come back!", "अभी कोई आँकड़े नहीं। एक मैसेज जाँचें और फिर आएँ!"],
 
     # 🖼️ Life Online results card (life.py)
     "card_title": ["🖼️ My results card", "🖼️ मेरा रिज़ल्ट कार्ड"],

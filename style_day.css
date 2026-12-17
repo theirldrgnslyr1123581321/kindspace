@@ -38,6 +38,8 @@
 .badge { background: rgba(255, 255, 255, 0.8); color: #1E2A44; border-color: rgba(30, 42, 68, 0.12); }
 .hero-tag { color: #4A5670; }
 .hero-about { color: #4A5670; }
+.tip { background: #FFF3E6; border-color: #F2C08F; color: #1E2A44; }
+.tip b { color: #B85F12; }
 
 /* Text boxes, uploader, expander */
 [data-testid="stTextArea"] textarea,

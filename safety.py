@@ -180,6 +180,7 @@ ASK_WORDS = [
 HELPLINES = [
     ["Tele-MANAS (free mental health helpline, 24x7)", "14416"],
     ["Childline (for anyone under 18)", "1098"],
+    ["Cyber Crime helpline (scams, threats, blackmail)", "1930"],
     ["Emergency", "112"],
 ]
 

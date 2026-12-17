@@ -633,6 +633,18 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
   margin: -4px 0 8px 0;
 }
 
+/* 🗓️ Tip of the day: a soft orange box at the top of the Check tab */
+.tip {
+  background: rgba(242, 166, 90, 0.12);
+  border: 1px solid rgba(242, 166, 90, 0.35);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tip b { color: #F2A65A; margin-right: 4px; }
+
 
 /* =========================================================
    9. PHONES (narrow screens)
