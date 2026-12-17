@@ -981,7 +981,7 @@ def welcome_tour():
             if st.button(w("tour_skip"), use_container_width=True):
                 finished = True
         else:
-            st.html('<div class="clouds"><div class="cloud big-cloud"><b>' + w("tour_5_title") + '</b></div></div>')
+            st.html('<p class="welcome-big">' + w("tour_5_title") + '</p>')
             if st.button(w("tour_go"), type="primary", use_container_width=True):
                 finished = True
         if finished:

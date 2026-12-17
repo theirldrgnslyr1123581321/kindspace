@@ -710,9 +710,10 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
 .cloud b { position: relative; z-index: 1; display: block; font-family: 'Fredoka', sans-serif;
            font-size: 16px; color: #E07B2E; margin-bottom: 4px; }
 .cloud span { position: relative; z-index: 1; display: block; font-size: 14.5px; line-height: 1.45; }
-.big-cloud { grid-column: 1 / 3; padding: 30px 20px; }
-.big-cloud b { font-size: 24px; margin: 0; }
+/* The last pop-up: just "Welcome to Second Thought" in big letters (no cloud) */
+.welcome-big { font-family: 'Fredoka', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2;
+               text-align: center; color: #F2A65A; margin: 24px 0 20px; }
 @media (max-width: 640px) {
   .clouds { grid-template-columns: 1fr; gap: 58px; padding: 28px 18px 40px; }
-  .big-cloud { grid-column: 1; }
+  .welcome-big { font-size: 32px; }
 }
