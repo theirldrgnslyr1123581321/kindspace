@@ -14,8 +14,10 @@ import io
 import json
 import os
 import random
+import threading
 
 import qrcode
+import requests
 import streamlit as st
 from PIL import Image, ImageDraw, ImageFont
 
@@ -443,15 +445,49 @@ def story_mode():
 
 # ---------- 🌍 Impact counter + 👍👎 "Was this helpful?" ----------
 # ONE set of numbers shared by everyone using Second Thought (only numbers, never messages).
-# They start again at 0 when the server restarts.
+#
+# The numbers are saved in my Google Sheet, so they don't go back to 0 when the app restarts:
+#   - every time something happens, the app sends ONE word ("checked", "kinder", "yes" or "no")
+#     to my "counter" Google Form, and the form adds it as a new row in my Google Sheet
+#   - when the app starts, it reads the sheet (published as a CSV file) and counts the rows
+# If these 3 settings are empty, the counter still works, but starts at 0 after a restart.
+COUNTER_FORM_ID = "1FAIpQLSdGxdiWpSfxc5z-nif7WDaPaTlvEcwjs_sp1M5LkV3fJ-cQgQ"   # my counter form
+COUNTER_ENTRY = "228443200"   # the entry number of its one question ("Event")
+COUNTER_CSV = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vS-d_DNm9cNpmPRigu6jio9JCFKUIP5REHgFCKRXXZiLM5ej52L1xw4sgqEmiH8LqeZMprdOcHz6O-w"
+               "/pub?gid=695994692&single=true&output=csv")   # my counter sheet, published as CSV
+
 
 @st.cache_resource
 def impact_board():
-    return {"checked": 0, "kinder": 0, "yes": 0, "no": 0}
+    board = {"checked": 0, "kinder": 0, "yes": 0, "no": 0}
+    # Start from the numbers saved in my Google Sheet
+    if COUNTER_CSV != "":
+        try:
+            sheet = requests.get(COUNTER_CSV, timeout=10).text
+            for row in sheet.splitlines()[1:]:   # [1:] skips the first row (the column names)
+                word = row.split(",")[-1].strip().strip('"')   # the last column is the word
+                if word in board:
+                    board[word] = board[word] + 1
+        except Exception:
+            pass   # no internet: start from 0, the app still works
+    return board
+
+
+def save_to_sheet(name):
+    # Sends one word to my counter form (which adds a row to my Google Sheet)
+    if COUNTER_FORM_ID == "":
+        return
+    try:
+        url = "https://docs.google.com/forms/d/e/" + COUNTER_FORM_ID + "/formResponse"
+        requests.post(url, data={"entry." + COUNTER_ENTRY: name}, timeout=10)
+    except Exception:
+        pass   # if it fails, only this one row is missed
 
 
 def count(name):
     impact_board()[name] = impact_board()[name] + 1
+    # Save it in the background, so the app doesn't have to wait for Google
+    threading.Thread(target=save_to_sheet, args=[name]).start()
 
 
 def impact_strip():
