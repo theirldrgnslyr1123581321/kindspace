@@ -964,7 +964,7 @@ def welcome_tour():
     step = st.session_state.get("tour_step", 0)
 
     # " " = no title on top, because the words are in the clouds
-    @st.dialog(" ", width="medium", dismissible=False)
+    @st.dialog(" ", width="large", dismissible=False)
     def tour_box():
         finished = False
         if step == 0:

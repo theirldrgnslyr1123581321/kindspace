@@ -691,29 +691,32 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
 /* 👥 Groups: the group's picture is round, like in WhatsApp */
 .st-key-group_icon img { border-radius: 50%; box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
 
-/* 💭 Welcome pop-ups: each quote sits in a white thought cloud.
-   ::before = lots of round puffs (big and small circles) all around the edge, so it looks fluffy.
-   ::after  = 2 little bubbles under the cloud, like in a cartoon thought bubble. */
-.clouds { display: grid; grid-template-columns: 1fr 1fr; gap: 66px 40px; padding: 34px 24px 52px; }
-.cloud { position: relative; background: #FFFFFF; color: #1E2A44; border-radius: 80px;
-         padding: 12px 14px; text-align: center; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.28)); }
-.cloud::before { content: ""; position: absolute; inset: -22px -20px; z-index: 0; border-radius: 90px;
-  background:
-    radial-gradient(circle, #FFFFFF 29px, transparent 30px) 0 0 / 80px 60px repeat-x,
-    radial-gradient(circle, #FFFFFF 22px, transparent 23px) 40px 8px / 80px 48px repeat-x,
-    radial-gradient(circle, #FFFFFF 26px, transparent 27px) 24px 100% / 74px 54px repeat-x,
-    radial-gradient(circle, #FFFFFF 20px, transparent 21px) 60px calc(100% - 8px) / 74px 44px repeat-x,
-    radial-gradient(circle, #FFFFFF 26px, transparent 27px) 0 50% / 52px 56px repeat-y,
-    radial-gradient(circle, #FFFFFF 26px, transparent 27px) 100% 50% / 52px 56px repeat-y; }
-.cloud::after { content: ""; position: absolute; left: 30px; bottom: -40px; width: 20px; height: 20px;
-  border-radius: 50%; background: #FFFFFF; box-shadow: -16px 22px 0 -4px #FFFFFF; }
+/* 💭 Welcome pop-ups: each quote sits in a cloud (rainbow colours).
+   The cloud shape is a drawing (an SVG "mask"): a smooth, bumpy cloud outline, like cloud pictures online.
+   ::before = the coloured cloud, cut into the cloud shape by the mask
+   ::after  = 2 little bubbles under the cloud, like in a cartoon thought bubble */
+.clouds { display: grid; grid-template-columns: 1fr 1fr; gap: 46px 26px; padding: 10px 0 40px;
+          filter: drop-shadow(0 8px 12px rgba(0,0,0,0.30)); }
+.cloud { position: relative; color: #1E2A44; padding: 84px 76px 56px; text-align: center; }
+.cloud::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--cloud);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'><path d='M30 100 C6 100 0 74 20 68 C8 48 30 34 50 42 C54 12 102 2 120 30 C136 14 166 22 162 46 C188 44 200 72 182 84 C194 104 170 118 150 106 C138 120 110 120 101 108 C88 120 60 120 56 106 C44 114 24 112 30 100 Z'/></svg>") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'><path d='M30 100 C6 100 0 74 20 68 C8 48 30 34 50 42 C54 12 102 2 120 30 C136 14 166 22 162 46 C188 44 200 72 182 84 C194 104 170 118 150 106 C138 120 110 120 101 108 C88 120 60 120 56 106 C44 114 24 112 30 100 Z'/></svg>") center / 100% 100% no-repeat; }
+.cloud::after { content: ""; position: absolute; left: 40px; bottom: -22px; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--cloud); box-shadow: -16px 18px 0 -4px var(--cloud); }
 .cloud b { position: relative; z-index: 1; display: block; font-family: 'Fredoka', sans-serif;
-           font-size: 16px; color: #E07B2E; margin-bottom: 4px; }
-.cloud span { position: relative; z-index: 1; display: block; font-size: 14.5px; line-height: 1.45; }
+           font-size: 16px; color: var(--cloud-title); margin-bottom: 4px; }
+.cloud span { position: relative; z-index: 1; display: block; font-size: 14.5px; line-height: 1.45; }/* Rainbow pop: --cloud is the cloud's colour, --cloud-title is its title colour */
+.cloud { --cloud: #FFB3B3; --cloud-title: #791F1F; }                        /* 1. red */
+.cloud:nth-child(2) { --cloud: #FFE08A; --cloud-title: #633806; }           /* 2. yellow */
+.cloud:nth-child(3) { --cloud: #B8EBC1; --cloud-title: #27500A; }           /* 3. green */
+.cloud:nth-child(4) { --cloud: #B5D4F4; --cloud-title: #0C447C; }           /* 4. blue */
 /* The last pop-up: just "Welcome to Second Thought" in big letters (no cloud) */
 .welcome-big { font-family: 'Fredoka', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2;
                text-align: center; color: #F2A65A; margin: 24px 0 20px; }
 @media (max-width: 640px) {
-  .clouds { grid-template-columns: 1fr; gap: 58px; padding: 28px 18px 40px; }
+  .clouds { grid-template-columns: 1fr; gap: 44px; padding: 10px 0 36px; }
+  .cloud { padding: 86px 60px 56px; margin: 0 -8px; }
+  .cloud b { font-size: 14.5px; }
+  .cloud span { font-size: 13.5px; }
   .welcome-big { font-size: 32px; }
 }
