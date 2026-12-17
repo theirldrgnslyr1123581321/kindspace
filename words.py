@@ -437,6 +437,42 @@ WORDS = {
                      "समुदाय के मैसेज WhatsApp में ही रहते हैं; Second Thought उन्हें न पढ़ता है, न सेव करता है। "
                      "किसी मैसेज को जाँचने के लिए, WhatsApp में उसे दबाकर रखें और Share दबाएँ, फिर Second Thought चुनें "
                      "(Second Thought फ़ोन ऐप में)। या उसे कॉपी करें और जाँचें टैब में पेस्ट करके जाँचें।"],
+
+    # 📝 Feedback form (feedback.py)
+    "fb_title": ["📝 Tell me what you think", "📝 मुझे अपनी राय बताएँ"],
+    "fb_intro": ["Your feedback helps me make Second Thought better. It takes about 1 minute.",
+                 "आपकी राय से Second Thought और बेहतर बनेगा। इसमें लगभग 1 मिनट लगता है।"],
+    "fb_name": ["Your name", "आपका नाम"],
+    "fb_email": ["Your email (only if you want a reply)", "आपका ईमेल (केवल अगर आप जवाब चाहते हैं)"],
+    "fb_email_note": ["Your email is only used to reply to you. If you are under 13, please ask a parent first.",
+                      "आपका ईमेल केवल आपको जवाब देने के लिए उपयोग होगा। अगर आपकी उम्र 13 से कम है, तो पहले माता-पिता से पूछें।"],
+    "fb_rating": ["How would you rate Second Thought? ⭐", "आप Second Thought को कितने स्टार देंगे? ⭐"],
+    "fb_liked": ["Which part did you like the most? ⭐", "आपको कौन-सा हिस्सा सबसे अच्छा लगा? ⭐"],
+    "fb_liked_0": ["✉️ Message checker", "✉️ मैसेज जाँच"],
+    "fb_liked_1": ["🚩 Stranger alert", "🚩 अजनबी चेतावनी"],
+    "fb_liked_2": ["🧒 Life Online game", "🧒 लाइफ़ ऑनलाइन गेम"],
+    "fb_liked_3": ["🔤 Slang Decoder", "🔤 स्लैंग डिकोडर"],
+    "fb_liked_4": ["👥 The Calm Corner", "👥 शांत कोना"],
+    "fb_liked_5": ["💬 Talk it out", "💬 बात करें"],
+    "fb_liked_6": ["Something else", "कुछ और"],
+    "fb_think": ["Did it make you think before sending a message? ⭐", "क्या इससे आपने मैसेज भेजने से पहले सोचा? ⭐"],
+    "fb_think_0": ["Yes", "हाँ"],
+    "fb_think_1": ["A little", "थोड़ा"],
+    "fb_think_2": ["No", "नहीं"],
+    "fb_tell": ["Would you recommend Second Thought to a friend or family member?", "क्या आप Second Thought के बारे में किसी दोस्त या परिवार को बताएँगे?"],
+    "fb_tell_0": ["Yes", "हाँ"],
+    "fb_tell_1": ["Maybe", "शायद"],
+    "fb_tell_2": ["No", "नहीं"],
+    "fb_box": ["Your feedback", "आपकी राय"],
+    "fb_box_hint": ["What did you like? What should I change or add?",
+                    "आपको क्या अच्छा लगा? मुझे क्या बदलना या जोड़ना चाहिए?"],
+    "fb_send": ["Send feedback", "राय भेजें"],
+    "fb_need": ["Please write your name, give a star rating, answer the 2 questions with a ⭐ and write your feedback.", "कृपया अपना नाम लिखें, स्टार दें, ⭐ वाले 2 सवालों के जवाब दें और अपनी राय लिखें।"],
+    "fb_bad_email": ["That email doesn't look right. Please check it, or leave it empty.",
+                     "यह ईमेल सही नहीं लग रहा। कृपया इसे जाँचें, या खाली छोड़ दें।"],
+    "fb_thanks": ["Thank you! Your feedback has been sent. 💛", "धन्यवाद! आपकी राय भेज दी गई है। 💛"],
+    "fb_not_saved": ["Thank you! Saving feedback is not switched on yet, so this answer was not saved.",
+                     "धन्यवाद! राय सेव करना अभी चालू नहीं है, इसलिए यह जवाब सेव नहीं हुआ।"],
 }
 
 

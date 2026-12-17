@@ -26,6 +26,7 @@ import extras        # quiz, challenge, stats, calm-down, checklist... (extras.p
 import communities   # 👥 The Calm Corner: communities you can join on WhatsApp (communities.py)
 import features      # read aloud, paste, QR code, certificate, class pledge, stories (features.py)
 import talk          # "Talk it out" chat (talk.py)
+import feedback      # 📝 the feedback form, sent to my Google Form (feedback.py)
 from words import w  # my words in English and Hindi (words.py)
 
 
@@ -1187,6 +1188,8 @@ with help_tab:
     extras.calm_button("calm_help")
     extras.bully_checklist()
     extras.report_helper()
+    st.divider()
+    feedback.feedback_form()
 
 with learn:
     extras.slang_of_the_week()
