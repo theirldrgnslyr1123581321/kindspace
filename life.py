@@ -6,12 +6,16 @@
 # The AI writes a new story every time.
 # If there is no AI, I use my own backup stories (written below).
 
+import io
 import random
 import streamlit as st
+from PIL import Image, ImageDraw
 
 import safety
 import ai_helper
 import ui
+import features      # for the font of my results card
+from words import w
 
 # A colour for each meter
 METER_COLORS = {"kindness": "#E8A33D", "wellbeing": "#8E6CCF",
@@ -219,6 +223,51 @@ def get_ending(meters):
     return "⭐ The Role Model", "Others looked up to how you behaved online."
 
 
+# ---------- 🖼️ My results card ----------
+
+def make_results_card(name, title, text, meters):
+    # Draws a picture of my results (like the certificate in features.py) and gives back a PNG file.
+    navy = (14, 20, 48)
+    white = (240, 243, 250)
+    grey = (150, 160, 185)
+    orange = (242, 166, 90)
+    picture = Image.new("RGB", (1080, 1350), navy)
+    pen = ImageDraw.Draw(picture)
+    font = features.font
+
+    # The title has an emoji at the start (like "🌟 Digital Hero"). My font can't draw emojis,
+    # so I only keep the words after the first space.
+    words_only = title
+    if " " in title:
+        words_only = title.split(" ", 1)[1]
+
+    # anchor="mm" puts the MIDDLE of the text at that point, so it's centred
+    pen.text((540, 110), "LIFE ONLINE  -  MY RESULTS", font=font(40), fill=orange, anchor="mm")
+    pen.text((540, 230), name, font=font(70), fill=white, anchor="mm")
+    pen.text((540, 330), words_only, font=font(78), fill=orange, anchor="mm")
+    pen.text((540, 420), text, font=font(30), fill=grey, anchor="mm")
+
+    # The 4 meters as coloured bars
+    top = 520
+    for meter in METERS:
+        value = meters[meter]
+        label = METER_NAMES[meter].split(" ", 1)[-1]   # the name without its emoji
+        pen.text((140, top), label, font=font(40), fill=white, anchor="lm")
+        pen.text((940, top), str(value), font=font(40), fill=white, anchor="rm")
+        colour = METER_COLORS[meter]
+        pen.rounded_rectangle([140, top + 40, 940, top + 80], radius=20, fill=(40, 48, 84))
+        if value > 0:
+            pen.rounded_rectangle([140, top + 40, 140 + 8 * value, top + 80], radius=20, fill=colour)
+        top = top + 160
+
+    pen.text((540, 1200), "Second Thought  -  Think before you act.", font=font(34), fill=orange, anchor="mm")
+    pen.text((540, 1260), "second-thought-sparkx.streamlit.app", font=font(28), fill=grey, anchor="mm")
+
+    file = io.BytesIO()
+    picture.save(file, format="PNG")
+    return file.getvalue()
+
+
 # ---------- The game screen ----------
 
 def game_tab(api_key):
@@ -267,6 +316,14 @@ def game_tab(api_key):
             st.balloons()
             game["party_done"] = True
         ui.card(game["name"] + ": " + title, text, "dark")
+
+        # 🖼️ My results card: a picture to save and share
+        st.markdown("#### " + w("card_title"))
+        picture = make_results_card(game["name"], title, text, game["meters"])
+        st.image(picture, use_container_width=True)
+        st.download_button(w("card_download"), picture, file_name="my_life_online_results.png",
+                           mime="image/png", use_container_width=True)
+
         st.markdown("#### 📖 Your story")
         for past in game["history"]:
             st.write("**Problem " + str(past["number"]) + ", " + past["title"] + ":** " + past["choice"])

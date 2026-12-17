@@ -19,6 +19,23 @@ WORDS = {
     "play_life": ["🧒 Life Online", "🧒 लाइफ़ ऑनलाइन"],
     "play_quiz": ["🃏 Spot the Hurt", "🃏 दुख पहचानें"],
     "play_story": ["📖 Stories", "📖 कहानियाँ"],
+    "play_stranger": ["🎯 Safe or Stranger?", "🎯 सुरक्षित या अजनबी?"],
+
+    # 🎯 Safe or Stranger? quiz (stranger_quiz.py). The messages stay in English.
+    "sq_title": ["🎯 Safe or Stranger?", "🎯 सुरक्षित या अजनबी?"],
+    "sq_intro": ["5 messages from someone online. Is each one safe, or a stranger trying to trick you?",
+                 "किसी ऑनलाइन व्यक्ति के 5 मैसेज। हर मैसेज सुरक्षित है, या कोई अजनबी आपको धोखा देने की कोशिश कर रहा है?"],
+    "sq_safe": ["✅ Safe", "✅ सुरक्षित"],
+    "sq_stranger": ["🚩 Stranger", "🚩 अजनबी"],
+    "sq_perfect": ["Perfect! You can spot a stranger's tricks.", "बहुत बढ़िया! आप अजनबी की चालें पहचान सकते हैं।"],
+    "sq_end": ["Good try! Play again to get 5 out of 5.", "अच्छा प्रयास! 5 में से 5 के लिए फिर से खेलें।"],
+    "sq_remember": ["Remember: a safe person never asks you to keep secrets from your parents. If a message feels wrong, show a trusted adult.",
+                    "याद रखें: एक सुरक्षित व्यक्ति कभी आपसे माता-पिता से बातें छिपाने को नहीं कहता। अगर कोई मैसेज गलत लगे, तो किसी भरोसेमंद बड़े को दिखाएँ।"],
+    "sq_again": ["🔁 Play again (new messages)", "🔁 फिर से खेलें (नए मैसेज)"],
+
+    # 🖼️ Life Online results card (life.py)
+    "card_title": ["🖼️ My results card", "🖼️ मेरा रिज़ल्ट कार्ड"],
+    "card_download": ["⬇️ Save my results card", "⬇️ मेरा रिज़ल्ट कार्ड सेव करें"],
     "story_title": ["📖 What would you do?", "📖 आप क्या करेंगे?"],
     "story_intro": ["Read the story and then choose what to do. There is no score; you will simply see what happens next.",
                     "कहानी पढ़िए और फिर चुनिए कि आप क्या करेंगे। इसमें कोई अंक नहीं हैं; आप बस देखेंगे कि आगे क्या होता है।"],

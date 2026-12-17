@@ -668,6 +668,10 @@ a.helpline { color: inherit !important; text-decoration: none !important; }
     padding: 6px 4px 10px;
   }
   [data-testid="stTabs"] [role="tab"] p { font-size: 12px; }
+}
+/* Very small phones: 8 tabs have to fit, so the words are a bit smaller */
+@media (max-width: 380px) {
+  [data-testid="stTabs"] [role="tab"] p { font-size: 10px; letter-spacing: 0; }
   [data-testid="stMainBlockContainer"] { padding-bottom: 110px; }
 
   /* No sidebar button on phones (everything is in ⚙️ instead) */

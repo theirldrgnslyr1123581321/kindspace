@@ -27,6 +27,7 @@ import communities   # 👥 The Calm Corner: communities you can join on WhatsAp
 import features      # read aloud, paste, QR code, certificate, class pledge, stories (features.py)
 import talk          # "Talk it out" chat (talk.py)
 import feedback      # 📝 the feedback form, sent to my Google Form (feedback.py)
+import stranger_quiz # 🎯 Safe or Stranger? quiz in the Play tab (stranger_quiz.py)
 from words import w  # my words in English and Hindi (words.py)
 
 
@@ -1156,10 +1157,12 @@ with groups:
     communities.community_tab(api_key, CHECK_PROMPT, offline_check, show_helplines)
 
 with play:
-    game = st.segmented_control(" ", ["life", "quiz", "story"], default="life", key="play_choice",
+    game = st.segmented_control(" ", ["life", "quiz", "stranger", "story"], default="life", key="play_choice",
                                 format_func=lambda name: w("play_" + name), label_visibility="collapsed")
     if game == "quiz":
         extras.spot_the_hurt()
+    elif game == "stranger":
+        stranger_quiz.stranger_quiz()
     elif game == "story":
         features.story_mode()
     else:
