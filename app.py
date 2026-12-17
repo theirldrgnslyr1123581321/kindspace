@@ -958,25 +958,30 @@ def top_bar(api_key):
 
 
 def welcome_tour():
-    # 5 quick screens the very first time someone opens Second Thought:
-    # 4 quotes, then "Welcome" with just the Get started button (it has no text, so "")
-    steps = [["tour_1_title", "tour_1"], ["tour_2_title", "tour_2"], ["tour_3_title", "tour_3"],
-             ["tour_4_title", "tour_4"], ["tour_5_title", ""]]
+    # 2 quick screens the very first time someone opens Second Thought:
+    #   screen 1: my 4 quotes, each one in a cloud
+    #   screen 2: "Welcome to Second Thought" in a cloud, and the Get started button
     step = st.session_state.get("tour_step", 0)
 
-    @st.dialog(w(steps[step][0]), dismissible=False)
+    # " " = no title on top, because the words are in the clouds
+    @st.dialog(" ", width="medium", dismissible=False)
     def tour_box():
-        if steps[step][1] != "":
-            st.markdown("#### " + w(steps[step][1]).replace("\n\n", "\n\n#### "))
-        st.caption("● " * (step + 1) + "○ " * (len(steps) - step - 1))
         finished = False
-        if step < len(steps) - 1:
+        if step == 0:
+            clouds = '<div class="clouds">'
+            for number in ["1", "2", "3", "4"]:
+                title = w("tour_" + number + "_title")
+                text = w("tour_" + number).replace("\n\n", "<br>")
+                clouds = clouds + '<div class="cloud"><b>' + title + '</b><span>' + text + '</span></div>'
+            clouds = clouds + '</div>'
+            st.html(clouds)
             if st.button(w("tour_next"), type="primary", use_container_width=True):
-                st.session_state["tour_step"] = step + 1
+                st.session_state["tour_step"] = 1
                 st.rerun()   # run the whole page again, so the next screen shows
             if st.button(w("tour_skip"), use_container_width=True):
                 finished = True
         else:
+            st.html('<div class="clouds"><div class="cloud big-cloud"><b>' + w("tour_5_title") + '</b></div></div>')
             if st.button(w("tour_go"), type="primary", use_container_width=True):
                 finished = True
         if finished:
