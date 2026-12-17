@@ -1,4 +1,4 @@
-# feedback.py - 📝 the feedback form (in the Help tab)
+# feedback.py - 📝 the feedback form (in its own 📝 Feedback tab)
 # People type their name, their email (only if they want to), answer 4 quick questions,
 # and write their feedback in a box.
 #

@@ -15,6 +15,7 @@ WORDS = {
     "tab_help": ["🛟 Help", "🛟 मदद"],
     "tab_learn": ["📚 Learn", "📚 सीखें"],
     "tab_future": ["🚀 Future", "🚀 भविष्य"],
+    "tab_feedback": ["📝 Feedback", "📝 राय"],
     "play_life": ["🧒 Life Online", "🧒 लाइफ़ ऑनलाइन"],
     "play_quiz": ["🃏 Spot the Hurt", "🃏 दुख पहचानें"],
     "play_story": ["📖 Stories", "📖 कहानियाँ"],

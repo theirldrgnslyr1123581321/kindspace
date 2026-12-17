@@ -1144,9 +1144,9 @@ elif st.session_state["seen_tour"] != "1":
     welcome_tour()
 
 # On phones, style.css moves these tabs to the bottom of the screen, like a real app
-check, groups, play, me, help_tab, learn, future = st.tabs([w("tab_check"), w("tab_groups"), w("tab_play"),
+check, groups, play, me, help_tab, learn, future, feedback_tab = st.tabs([w("tab_check"), w("tab_groups"), w("tab_play"),
                                                             w("tab_me"), w("tab_help"), w("tab_learn"),
-                                                            w("tab_future")])
+                                                            w("tab_future"), w("tab_feedback")])
 
 with check:
     check_tab(api_key)
@@ -1188,8 +1188,6 @@ with help_tab:
     extras.calm_button("calm_help")
     extras.bully_checklist()
     extras.report_helper()
-    st.divider()
-    feedback.feedback_form()
 
 with learn:
     extras.slang_of_the_week()
@@ -1203,6 +1201,9 @@ with learn:
 
 with future:
     features.future_page()
+
+with feedback_tab:
+    feedback.feedback_form()
 
 # 🎬 The judge demo's timer (only while the demo is playing)
 if st.session_state.get("judge_step") is not None:
