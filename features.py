@@ -129,7 +129,6 @@ def qr_picture(address):
 
 
 def share_card():
-    st.subheader(w("share_title"))
     st.caption(w("share_intro"))
     left, middle, right = st.columns([1, 2, 1])
     middle.image(qr_picture(QR_SITE), use_container_width=True)
@@ -188,7 +187,6 @@ def make_certificate(name, streak):
 
 
 def certificate(streak):
-    st.subheader(w("cert_title"))
     if streak < CERTIFICATE_STREAK:
         st.caption("🔒 " + w("cert_locked").replace("{n}", str(CERTIFICATE_STREAK - streak)))
         st.progress(streak / CERTIFICATE_STREAK)
@@ -315,7 +313,6 @@ def teacher_pledge():
 
 
 def class_pledge():
-    st.subheader(w("pledge_title"))
     st.caption(w("pledge_intro"))
     who = st.segmented_control(" ", ["join", "teacher"], default="join", key="pledge_who",
                                format_func=lambda name: w("pledge_" + name), label_visibility="collapsed")
@@ -688,7 +685,7 @@ PARENT_GUIDE = """
 
 **✅ What to do**
 1. Save screenshots as proof.
-2. Block and report the account in the app (see 🛟 Help → How to report or block).
+2. Block and report the account in the app (see ☰ More → 🛟 Help → How to report or block).
 3. Tell the class teacher or school counsellor.
 4. For threats, scams or very serious cases: report at **cybercrime.gov.in** or call **1930**.
 5. If your child seems very low: **Tele-MANAS 14416** (free, 24x7) or **Childline 1098**.

@@ -4,11 +4,11 @@
 # How to run it:   streamlit run app.py
 #
 # My app has 5 tabs:
-#   1. ✉️ Check - checks a message I'm sending, or one someone sent me
-#   2. 🎮 Play  - Life Online game (life.py), Spot the Hurt quiz (extras.py), stories (features.py)
-#   3. 🌱 Me    - kindness buddy, my week, daily challenge, badges and my certificate
-#   4. 🛟 Help  - helplines, calm-down circle, "am I being bullied?" and how to report
-#   5. 📚 Learn - slang, teacher activity, class pledge, QR code to share, how it works
+#   1. ✉️ Check        - checks a message I'm sending, or one someone sent me
+#   2. 🎮 Play         - Life Online game (life.py), 3 quick quizzes, stories (features.py)
+#   3. 👥 Calm Corner  - communities you can join (communities.py)
+#   4. 🌱 Me           - kindness buddy, badges, daily challenge, my week and my certificate
+#   5. ☰ More          - 🛟 Help, 📚 Learn, 💡 About (about.py), 🚀 Future and 📝 Feedback
 
 import os
 import time
@@ -28,6 +28,7 @@ import features      # read aloud, paste, QR code, certificate, class pledge, st
 import talk          # "Talk it out" chat (talk.py)
 import feedback      # 📝 the feedback form, sent to my Google Form (feedback.py)
 import stranger_quiz # 🎯 Safe or Stranger? and 🕵️ Scam or Real? quizzes in the Play tab (stranger_quiz.py)
+import about         # 💡 why people use Second Thought, and how it can earn money (about.py)
 from words import w  # my words in English and Hindi (words.py)
 
 
@@ -309,6 +310,21 @@ If a message uses slang, the "reason" MUST explain what the slang means
 in simple words, for example: ("mid" means boring or not good).
 "kms" or "unalive myself" means the writer may want to hurt themselves: label "sad".
 
+WHEN IS IT "sad"? (be careful, a wrong "sad" scares people)
+Only when the writer talks about THEIR OWN feelings or life: hopeless, wanting to hurt themselves,
+feeling alone or unsafe. A scary WORD alone is NOT enough. These are NOT "sad":
+- general facts or opinions: "hell is a bad place", "war is terrible", "death is part of life"
+- everyday sayings: "this homework is killing me", "I'm dead 💀", "I'd die for pizza"
+- games, films and books: "I died in the last level", "the hero dies at the end"
+If the writer only talks about a place, a story or a thing, it is not "sad".
+
+STRONG WORDS AND SAYINGS:
+Some sayings use a rude word but mean something nice: "you're a hell of a person" means
+"you're an amazing person", "damn, you're good" means "you're really good".
+Judge the MEANING, not just one word. If the meaning is friendly, the label is "kind",
+BUT in "reason" also say that the word (like "hell") can sound rude to some people
+(teachers, parents, grandparents), and make "kinder_version" the same nice message without it.
+
 Rules:
 - Be gentle. Never use mean words yourself.
 - When you explain slang, use soft words. Do not write phrases like "get a life",
@@ -363,6 +379,18 @@ GEN Z SLANG: understand internet slang and emojis ("L + ratio", "mid", "NPC", "t
 "skill issue", "who asked", "no rizz", "pick me", "chapri", 🤡 🗑️ 🤓☝️ aimed at a person).
 If the message uses slang, the "reason" MUST explain what it means in simple words.
 "kms" or "unalive myself" means the sender may want to hurt themselves: label "sad".
+
+WHEN IS IT "sad"? (be careful, a wrong "sad" scares people)
+Only when the sender talks about THEIR OWN feelings or life: hopeless, wanting to hurt themselves,
+feeling alone or unsafe. A scary WORD alone is NOT enough. These are NOT "sad":
+- general facts or opinions: "hell is a bad place", "war is terrible", "death is part of life"
+- everyday sayings: "this homework is killing me", "I'm dead 💀", "I'd die for pizza"
+- games, films and books: "I died in the last level", "the hero dies at the end"
+
+STRONG WORDS AND SAYINGS:
+Some sayings use a rude word but mean something nice: "you're a hell of a person" means
+"you're an amazing person". Judge the MEANING, not just one word. If the meaning is friendly,
+the label is "kind", and in "reason" explain what the saying means and that the word can sound rude to some people.
 
 Rules:
 - Be gentle. Never use mean words yourself. Never tell the student to be mean back.
@@ -1116,25 +1144,12 @@ with st.sidebar:
 top_bar(api_key)
 features.impact_strip()   # 🌍 how many messages everyone has checked
 
-# On the website (not in my Android app) I also show the tagline, what Second Thought is, and what it can do.
-# On phones, style.css hides the badges to save space.
-# My Android app already shows the tagline itself, so there I only show what Second Thought is.
-if st.session_state["app_mode"] == True:
-    st.markdown('<div class="welcome"><p class="hero-about">' + w("about_text") + '</p></div>',
+# The jury said the screen was crowded, so the top only shows my tagline now.
+# What Second Thought is (the long definition) moved to ☰ More → 💡 About.
+# My Android app already shows the tagline itself, so there I show nothing here.
+if st.session_state["app_mode"] != True:
+    st.markdown('<div class="welcome"><div class="hero-tag">' + w("tagline") + '</div></div>',
                 unsafe_allow_html=True)
-else:
-    st.markdown(
-        '<div class="welcome">'
-        + '<div class="hero-tag">' + w("tagline") + '</div>'
-        + '<p class="hero-about">' + w("about_text") + '</p>'
-        + '<div class="badges">'
-        + '<span class="badge">' + w("badge_layers") + '</span>'
-        + '<span class="badge">' + w("badge_lang").replace("&", "&amp;") + '</span>'
-        + '<span class="badge">' + w("badge_shots") + '</span>'
-        + '<span class="badge">' + w("badge_saved") + '</span>'
-        + '</div></div>',
-        unsafe_allow_html=True,
-    )
 
 # A student who scanned the teacher's class pledge QR code sees the pledge first.
 # Otherwise: the welcome tour, only the very first time.
@@ -1145,35 +1160,37 @@ elif st.session_state["seen_tour"] != "1":
     welcome_tour()
 
 # On phones, style.css moves these tabs to the bottom of the screen, like a real app
-check, groups, play, me, help_tab, learn, future, feedback_tab = st.tabs([w("tab_check"), w("tab_groups"), w("tab_play"),
-                                                            w("tab_me"), w("tab_help"), w("tab_learn"),
-                                                            w("tab_future"), w("tab_feedback")])
+# 5 tabs (the jury said 8 was crowded). Help, Learn, About, Future and Feedback are inside ☰ More.
+check, play, groups, me, more = st.tabs([w("tab_check"), w("tab_play"), w("tab_groups"),
+                                         w("tab_me"), w("tab_more")])
 
 with check:
     features.tip_of_the_day()   # 🗓️ one safety tip, new every day
     check_tab(api_key)
     features.privacy_story()   # 🔒 What happens to your message? (step by step)
 
-with groups:
-    communities.community_tab(api_key, CHECK_PROMPT, offline_check, show_helplines)
-
 with play:
-    game = st.segmented_control(" ", ["life", "quiz", "stranger", "scam", "story"], default="life", key="play_choice",
+    # 3 choices instead of 5: the 3 short quizzes are together under "Quick quizzes"
+    game = st.segmented_control(" ", ["life", "quizzes", "story"], default="life", key="play_choice",
                                 format_func=lambda name: w("play_" + name), label_visibility="collapsed")
-    if game == "quiz":
-        extras.spot_the_hurt()
-    elif game == "stranger" or game == "scam":
-        stranger_quiz.quick_quiz(game)
+    if game == "quizzes":
+        quiz = st.radio(" ", ["quiz", "stranger", "scam"], key="quiz_choice", horizontal=True,
+                        format_func=lambda name: w("play_" + name), label_visibility="collapsed")
+        if quiz == "quiz":
+            extras.spot_the_hurt()
+        else:
+            stranger_quiz.quick_quiz(quiz)
     elif game == "story":
         features.story_mode()
     else:
         life.game_tab(api_key)
 
+with groups:
+    communities.community_tab(api_key, CHECK_PROMPT, offline_check, show_helplines)
+
 with me:
+    # The 2 main things first: my buddy and my badges. Everything else is in tap-to-open boxes.
     features.kindness_buddy(st.session_state["streak"])
-    extras.weekly_report(st.session_state["streak"])
-    features.share_week(st.session_state["streak"])
-    extras.daily_challenge()
     st.subheader(w("badges_title"))
     left, right = st.columns(2)
     with left:
@@ -1182,34 +1199,47 @@ with me:
         extras.show_special_badges()
     if st.session_state["streak"] > 0:
         st.button(w("reset"), on_click=reset_streak, type="tertiary", key="reset_me")
-    features.certificate(st.session_state["streak"])
+    with st.expander(w("challenge_title")):
+        extras.daily_challenge()
+    with st.expander(w("report_title")):
+        extras.weekly_report(st.session_state["streak"])
+    features.share_week(st.session_state["streak"])
+    with st.expander(w("cert_title")):
+        features.certificate(st.session_state["streak"])
     st.caption(w("nothing_saved"))
 
-with help_tab:
-    talk.talk_it_out(api_key, show_helplines)
-    show_helplines()
-    st.subheader(w("calm_title"))
-    extras.calm_button("calm_help")
-    extras.bully_checklist()
-    extras.report_helper()
-
-with learn:
-    extras.slang_of_the_week()
-    slang.slang_tab(api_key)
-    extras.teacher_mode()
-    features.parent_guide()
-    features.class_pledge()
-    features.share_card()
-    with st.expander(w("safety_title")):
-        how_it_works_tab(api_key)
-
-with future:
-    features.future_page()
-
-with feedback_tab:
-    features.impact_chart()   # 📊 real numbers from my Google Sheet
-    st.divider()
-    feedback.feedback_form()
+with more:
+    page = st.segmented_control(" ", ["help", "learn", "about", "future", "feedback"], default="help",
+                                key="more_choice", format_func=lambda name: w("tab_" + name),
+                                label_visibility="collapsed")
+    if page == "learn":
+        extras.slang_of_the_week()
+        slang.slang_tab(api_key)
+        extras.teacher_mode()
+        features.parent_guide()
+        with st.expander(w("pledge_title")):
+            features.class_pledge()
+        with st.expander(w("share_title")):
+            features.share_card()
+        with st.expander(w("safety_title")):
+            how_it_works_tab(api_key)
+    elif page == "about":
+        about.about_page()   # 💡 what it is, why people use it, and how it can earn money
+    elif page == "future":
+        features.future_page()
+    elif page == "feedback":
+        features.impact_chart()   # 📊 real numbers from my Google Sheet
+        st.divider()
+        feedback.feedback_form()
+    else:
+        talk.talk_it_out(api_key, show_helplines)
+        show_helplines()
+        st.subheader(w("calm_title"))
+        extras.calm_button("calm_help")
+        with st.expander(w("checklist_title")):
+            extras.bully_checklist()
+        with st.expander(w("report_help_title")):
+            extras.report_helper()
 
 # 🎬 The judge demo's timer (only while the demo is playing)
 if st.session_state.get("judge_step") is not None:

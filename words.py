@@ -16,6 +16,17 @@ WORDS = {
     "tab_learn": ["📚 Learn", "📚 सीखें"],
     "tab_future": ["🚀 Future", "🚀 भविष्य"],
     "tab_feedback": ["📝 Feedback", "📝 राय"],
+    "tab_more": ["☰ More", "☰ और"],
+    "tab_about": ["💡 About", "💡 परिचय"],
+    "play_quizzes": ["⚡ Quick quizzes", "⚡ छोटे क्विज़"],
+
+    # 💡 About page (about.py)
+    "about_what": ["💬 What is Second Thought?", "💬 Second Thought क्या है?"],
+    "about_why": ["🙋 Why people use it", "🙋 लोग इसे क्यों इस्तेमाल करते हैं"],
+    "about_problem": ["The problem:", "समस्या:"],
+    "about_helps": ["How it helps:", "यह कैसे मदद करता है:"],
+    "about_earn": ["🤝 How Second Thought can earn", "🤝 Second Thought कैसे कमा सकता है"],
+    "about_never": ["🛡️ What we will never do", "🛡️ हम क्या कभी नहीं करेंगे"],
     "play_life": ["🧒 Life Online", "🧒 लाइफ़ ऑनलाइन"],
     "play_quiz": ["🃏 Spot the Hurt", "🃏 दुख पहचानें"],
     "play_story": ["📖 Stories", "📖 कहानियाँ"],

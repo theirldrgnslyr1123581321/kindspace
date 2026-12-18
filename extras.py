@@ -112,7 +112,6 @@ def show_special_badges():
 
 def weekly_report(streak):
     stats = st.session_state["stats"]
-    st.subheader(w("report_title"))
     st.caption(w("report_note"))
 
     tiles = [
@@ -170,7 +169,6 @@ def finish_challenge():
 
 
 def daily_challenge():
-    st.subheader(w("challenge_title"))
     done = (st.session_state.get("challenge_day") == str(datetime.date.today()))
     st.markdown('<div class="card card-dark"><div class="card-title">🎯 ' + w("challenge_today") + '</div>'
                 + '<div class="card-text">' + html.escape(todays_challenge()) + '</div></div>',
@@ -299,7 +297,6 @@ CHECKLIST = [
 
 
 def bully_checklist():
-    st.subheader(w("checklist_title"))
     st.caption(w("checklist_intro"))
     yes = 0
     for i in range(len(CHECKLIST)):
@@ -344,7 +341,6 @@ REPORT_STEPS = {
 
 
 def report_helper():
-    st.subheader(w("report_help_title"))
     app_name = st.selectbox(w("report_which_app"), list(REPORT_STEPS.keys()))
     steps = REPORT_STEPS[app_name]
     for i in range(len(steps)):
@@ -392,7 +388,7 @@ In ✉️ Check, try the 😠 Mean and 💀 Gen Z examples. Read the "How they m
 Ask: *"Which kinder version would YOU actually send?"* Try the different tones.
 
 **4. Be an upstander (3 min)**
-Open 🛟 Help and read the report steps for one app. Ask: *"If you saw this happening to a friend, what would you do?"*
+Open ☰ More → 🛟 Help and read the report steps for one app. Ask: *"If you saw this happening to a friend, what would you do?"*
 
 **Discussion questions**
 - Why can a joke hurt even if you didn't mean it?
